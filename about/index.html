@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About CRS Estimator — Who Runs This Site &amp; How the Scores Are Validated</title>
+<meta name="description" content="CRS Estimator is an independent, privately operated tool site. How the CRS calculator was built from IRCC's official criteria, how it was validated against the official tool's published results, and what it is not.">
+<link rel="canonical" href="https://crsestimator.com/about/">
+<meta property="og:title" content="About CRS Estimator">
+<meta property="og:description" content="An independent CRS calculator: how it was built from IRCC's criteria, how it was validated, and what it is not.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crsestimator.com/about/">
+<meta property="og:site_name" content="CRS Estimator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About CRS Estimator">
+<meta name="twitter:description" content="An independent CRS calculator: how it was built from IRCC's criteria, how it was validated, and what it is not.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "AboutPage", "name": "About CRS Estimator", "url": "https://crsestimator.com/about/", "isPartOf": {"@type": "WebSite", "name": "CRS Estimator", "url": "https://crsestimator.com/"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../"><svg width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="12" fill="#22304a"/><rect x="12" y="40" width="9" height="12" fill="#ffffff"/><rect x="27" y="30" width="9" height="22" fill="#ffffff"/><rect x="42" y="18" width="9" height="34" fill="#d80621"/></svg>CRS <span>Estimator</span></a>
+    <nav class="main">
+      <a href="../">Calculator</a>
+      <a href="../express-entry-draws/">Draws</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="./" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head">
+  <h1>About CRS Estimator</h1>
+  <p>An independent calculator and draw tracker for Canada's Express Entry system — built to be fast, free, and honest about its own accuracy.</p>
+</div>
+
+<section class="card">
+  <h2>Who runs this site</h2>
+  <p>CRS Estimator is operated by <strong>Zero to One LLC</strong>, a small independent publisher of web tools. The site is maintained with automated tooling under human supervision: the draw data refreshes from IRCC's official feed after each round, and the scoring tables are re-checked against IRCC's published criteria whenever they change.</p>
+  <p>We are not immigration consultants or lawyers, and this site does not offer immigration services. If you need advice about your own case, consult a licensed Canadian immigration consultant (a member of the College of Immigration and Citizenship Consultants) or an immigration lawyer.</p>
+</section>
+
+<div class="disclaimer">
+  <strong>Not the Government of Canada.</strong> CRS Estimator is an independent, privately operated informational platform. It is not affiliated with, endorsed by, approved by, or operated by the Government of Canada, Immigration, Refugees and Citizenship Canada (IRCC), or any other federal, provincial, or territorial government authority. References to IRCC, Express Entry, and the Comprehensive Ranking System are made solely for informational purposes and do not imply any official endorsement, partnership, or association. Express Entry invitations are issued by IRCC, not by us, and nothing on this site can improve your chances, speed up your application, or get you an invitation.
+</div>
+
+<section class="card">
+  <h2>How the calculator was validated</h2>
+  <p>Immigration scores are decisions people plan their lives around, so we publish our method instead of asking for trust:</p>
+  <ul class="tight">
+    <li><strong>Built from the source.</strong> Every points table in the scoring engine was transcribed from IRCC's official page, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html" rel="noopener">“Express Entry: Comprehensive Ranking System (CRS) criteria”</a> (Canada.ca), for the grid in force since November 3, 2026. Last verified against that page: <strong>December 15, 2026</strong>.</li>
+    <li><strong>Checked against the official tool's results.</strong> We compared the engine against published outputs of IRCC's own CRS tool and two independent calculators across 15 documented profiles covering the factor space — age and CLB thresholds, the Labour Market Integration route choice in both directions, all three high-wage tiers, the French 25- and 50-point cases, the second-language cap, spouse variants, and the section caps. <strong>14 of 15 cases match on every section subtotal and the total (73 of 75 published figures).</strong></li>
+    <li><strong>The one exception, disclosed.</strong> The remaining published case claims a transferability subtotal of 100 for a profile with no foreign work experience and no trade certificate. Under IRCC's own tables that subtotal cannot exceed 50 for such a profile — the case's written description evidently omits an input (restoring 3+ years of foreign work reproduces its published total exactly). We classify it as an error in the source's narration, not in the scoring rules, and we say so rather than quietly dropping the case.</li>
+    <li><strong>Consistency-tested.</strong> The engine was also run over 6,000 generated profiles: no section ever exceeds its cap, no total exceeds 1,270, and both theoretical maximum profiles (with and without a spouse) score exactly 1,270.</li>
+    <li><strong>One open item, disclosed.</strong> IRCC's text on the high-wage bonus can be read two ways for profiles that mix wage tiers (for example, 6 months at ≥2× plus 6 months at ≥1.5×). We implement the cumulative reading — higher-tier months count toward lower-tier totals — which matches the criteria text and the official tool's question wording. No published comparison case distinguishes the two readings, so this remains the one interpretation we flag rather than claim as settled.</li>
+  </ul>
+  <p>Found a result that disagrees with IRCC's official tool? That is exactly the kind of report we want — the official tool governs, and we will fix and document any real discrepancy.</p>
+</section>
+
+<section class="card">
+  <h2>What this site is not</h2>
+  <ul class="tight">
+    <li>It is <strong>not official</strong>: only IRCC's tools at canada.ca produce the score tied to your real profile.</li>
+    <li>It is <strong>not advice</strong>: scores here are estimates for planning. Eligibility for the Federal Skilled Worker, Canadian Experience Class and Federal Skilled Trades programs is assessed separately from CRS points.</li>
+    <li>It does <strong>not</strong> collect your profile: the calculator runs entirely in your browser, with no account and no email field.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="../">Calculator</a>
+      <a href="../express-entry-draws/">Express Entry draws</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="./">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
+    </nav>
+    <p>CRS Estimator is an independent, privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada or IRCC. Scores are unofficial estimates, not immigration advice. Draw data: IRCC, Open Government Licence – Canada.</p>
+  </div>
+</footer>
+<script src="../assets/consent.js"></script>
+</body>
+</html>

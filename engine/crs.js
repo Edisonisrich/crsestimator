@@ -1,0 +1,329 @@
+/*
+ * CRS scoring engine — JavaScript port of the validated Python prototype
+ * (~/workspace/crs-prototype/engine/crs_engine.py).
+ *
+ * Implements the IRCC grid in force since 2026-11-03.
+ * Source of truth for EVERY table below:
+ *   IRCC, "Express Entry: Comprehensive Ranking System (CRS) criteria", Canada.ca
+ *   https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html
+ *   Retrieved 2026-12-15.
+ *
+ * Validated against published IRCC official-tool outputs and two independent
+ * incumbent calculators — see tests/cases.js and BUILD.md. 14 of 15 ground-truth
+ * cases match on every section subtotal; the one exception (IG-634) is a
+ * documented source-narration error, not an engine defect.
+ *
+ * Profile object schema (mirrors the Python prototype):
+ * {
+ *   age: int,
+ *   spouseCounts: bool,          // accompanying spouse/partner who is not a CA citizen/PR
+ *   education: <EDU key>,
+ *   firstLang:  { lang: "en"|"fr", clb: {reading,writing,listening,speaking} },
+ *   secondLang: same or null,
+ *   canExpYears: int,            // years of skilled work experience in Canada
+ *   hwMonths2x: int,             // months of that Canadian experience in occupations at
+ *   hwMonths1p5: int,            //   >=2x / >=1.5x (but <2x) / >=1.3x (but <1.5x) the
+ *   hwMonths1p3: int,            //   national median wage — each bucket is that tier only
+ *   jobOfferTier: null | "1.3x" | "1.5x" | "2x",
+ *   foreignExpYears: int,
+ *   certQualification: bool,
+ *   spouse: { education, langClb: {reading,writing,listening,speaking}, canExpYears } | null,
+ *   siblingInCanada: bool,
+ *   canadianCredential: "none" | "1-2yr" | "3yr+",
+ *   pnp: bool
+ * }
+ *
+ * Pure functions, no I/O. Works in the browser (window.CRS) and Node (module.exports).
+ */
+(function (global) {
+  "use strict";
+
+  var ABILITIES = ["reading", "writing", "listening", "speaking"];
+
+  /* ------------------------------------------------------ A. Core: age
+   * IRCC criteria page, Age table. [withSpouse, withoutSpouse] */
+  var AGE_POINTS = {
+    18: [90, 99], 19: [95, 105],
+    30: [95, 105], 31: [90, 99], 32: [85, 94], 33: [80, 88], 34: [75, 83],
+    35: [70, 77], 36: [65, 72], 37: [60, 66], 38: [55, 61], 39: [50, 55],
+    40: [45, 50], 41: [35, 39], 42: [25, 28], 43: [15, 17], 44: [5, 6]
+  };
+
+  function agePoints(age, withSpouse) {
+    if (age <= 17 || age >= 45) return 0;
+    if (age >= 20 && age <= 29) return withSpouse ? 100 : 110;
+    var row = AGE_POINTS[age];
+    return row[withSpouse ? 0 : 1];
+  }
+
+  /* ------------------------------------------------------ A. Core: education
+   * [withSpouse, withoutSpouse, spouseFactorPoints] */
+  var EDU_POINTS = {
+    less_than_secondary: [0, 0, 0],
+    secondary:           [28, 30, 2],
+    one_year:            [84, 90, 6],
+    two_year:            [91, 98, 7],
+    bachelor:            [112, 120, 8],
+    two_or_more:         [119, 128, 9],
+    master_prof:         [126, 135, 10],
+    phd:                 [140, 150, 10]
+  };
+
+  var EDU_LABELS = {
+    less_than_secondary: "Less than secondary school",
+    secondary: "Secondary school diploma",
+    one_year: "One-year post-secondary credential",
+    two_year: "Two-year post-secondary credential",
+    bachelor: "Bachelor's degree (or three-year credential)",
+    two_or_more: "Two or more credentials (one at least 3 years)",
+    master_prof: "Master's / professional degree",
+    phd: "Doctoral degree (PhD)"
+  };
+
+  /* --------------------------------------- A. Core: first official language
+   * Per ability. IRCC criteria page, first official language table. */
+  function firstLangPointsPerAbility(clb, withSpouse) {
+    if (clb < 4) return 0;
+    if (clb <= 5) return 6;
+    if (clb === 6) return withSpouse ? 8 : 9;
+    if (clb === 7) return withSpouse ? 16 : 17;
+    if (clb === 8) return withSpouse ? 22 : 23;
+    if (clb === 9) return withSpouse ? 29 : 31;
+    return withSpouse ? 32 : 34; // CLB 10+
+  }
+
+  /* -------------------------------------- A. Core: second official language
+   * Per ability; combined cap 22 (with spouse) / 24 (without). */
+  function secondLangPointsPerAbility(clb) {
+    if (clb <= 4) return 0;
+    if (clb <= 6) return 1;
+    if (clb <= 8) return 3;
+    return 6; // CLB 9+
+  }
+
+  /* -------------------------------------- A. Core: Labour Market Integration
+   * Work-length points (the pre-2026 Canadian work experience table, now
+   * inside LMI). [withSpouse, withoutSpouse] by full years, 5 = 5 or more. */
+  var LMI_LENGTH_POINTS = {
+    0: [0, 0], 1: [35, 40], 2: [46, 53], 3: [56, 64], 4: [63, 72], 5: [70, 80]
+  };
+
+  function lmiLengthPoints(years, withSpouse) {
+    var y = Math.min(parseInt(years, 10) || 0, 5);
+    if (y < 0) y = 0;
+    return LMI_LENGTH_POINTS[y][withSpouse ? 0 : 1];
+  }
+
+  /* High-wage occupation points on the experience route (max 70, same in both
+   * columns). Tier wording on the IRCC page: 70 needs >=12 months in >=2x
+   * occupations; 40 needs >=12 months *combined* in occupations >=1.5x (a 2x
+   * occupation is also >=1.5x, so 2x months count toward the combined totals);
+   * 20 likewise for >=1.3x.
+   * NOTE (residual ambiguity, see VALIDATION.md item 1): no ground-truth sample
+   * distinguishes this cumulative reading from a strict per-tier reading
+   * (e.g. 6 months at 2x + 6 at 1.5x -> 40 cumulative, 0 strict). An
+   * interactive run of IRCC's official tool is still owed before launch. */
+  function lmiHighWageBonus(hwMonths2x, hwMonths1p5, hwMonths1p3) {
+    if (hwMonths2x >= 12) return 70;
+    if (hwMonths2x + hwMonths1p5 >= 12) return 40;
+    if (hwMonths2x + hwMonths1p5 + hwMonths1p3 >= 12) return 20;
+    return 0;
+  }
+
+  var JOB_OFFER_POINTS = { "2x": 100, "1.5x": 70, "1.3x": 50 };
+
+  function jobOfferPoints(tier) {
+    return Object.prototype.hasOwnProperty.call(JOB_OFFER_POINTS, tier)
+      ? JOB_OFFER_POINTS[tier] : 0;
+  }
+
+  function lmiPoints(p, withSpouse) {
+    var expRoute = lmiLengthPoints(p.canExpYears || 0, withSpouse) + lmiHighWageBonus(
+      p.hwMonths2x || 0, p.hwMonths1p5 || 0, p.hwMonths1p3 || 0);
+    var offerRoute = jobOfferPoints(p.jobOfferTier);
+    // IRCC: points for EITHER the experience route OR a job offer, not both -> max.
+    return {
+      total: Math.max(expRoute, offerRoute),
+      experienceRoute: expRoute,
+      jobOfferRoute: offerRoute
+    };
+  }
+
+  /* ------------------------------------------------------------- B. Spouse */
+  function spouseLangPointsPerAbility(clb) {
+    if (clb <= 4) return 0;
+    if (clb <= 6) return 1;
+    if (clb <= 8) return 3;
+    return 5; // CLB 9+, max 5 per ability / 20 total
+  }
+
+  var SPOUSE_CAN_EXP = { 0: 0, 1: 5, 2: 7, 3: 8, 4: 9, 5: 10 };
+
+  /* ------------------------------------------- C. Skill transferability
+   * Education class for transferability tables:
+   *   secondary_or_less -> 0/0 ; postsec (>=1yr credential incl. a lone
+   *   bachelor) -> 13/25 ; two_or_more / master_prof / phd -> 25/50 */
+  var TRANSFER_EDU_CLASS = {
+    less_than_secondary: "secondary_or_less",
+    secondary: "secondary_or_less",
+    one_year: "postsec",
+    two_year: "postsec",
+    bachelor: "postsec",
+    two_or_more: "high",
+    master_prof: "high",
+    phd: "high"
+  };
+  var TRANSFER_EDU_VALUES = { // [lower tier, higher tier]
+    secondary_or_less: [0, 0],
+    postsec: [13, 25],
+    high: [25, 50]
+  };
+
+  function langBand(firstClb) {
+    var vals = ABILITIES.map(function (a) { return firstClb[a]; });
+    if (vals.every(function (v) { return v >= 9; })) return "clb9";
+    if (vals.every(function (v) { return v >= 7; })) return "clb7";
+    if (vals.every(function (v) { return v >= 5; })) return "clb5";
+    return "low";
+  }
+
+  function transferabilityPoints(p) {
+    var eduClass = TRANSFER_EDU_CLASS[p.education];
+    var vals = TRANSFER_EDU_VALUES[eduClass];
+    var lo = vals[0], hi = vals[1];
+    var band = langBand(p.firstLang.clb);
+    var canYears = parseInt(p.canExpYears, 10) || 0;
+    var foreignYears = parseInt(p.foreignExpYears, 10) || 0;
+
+    // Education group (cap 50)
+    var eduLang = 0;
+    if (band === "clb9") eduLang = hi;
+    else if (band === "clb7") eduLang = lo;
+    var eduCan = 0;
+    if (canYears === 1) eduCan = lo;
+    else if (canYears >= 2) eduCan = hi;
+    var eduGroup = Math.min(eduLang + eduCan, 50);
+
+    // Foreign work group (cap 50)
+    var fRows;
+    if (foreignYears === 0) fRows = [0, 0];
+    else if (foreignYears <= 2) fRows = [13, 25];
+    else fRows = [25, 50];
+    var fwLang = 0;
+    if (band === "clb9") fwLang = fRows[1];
+    else if (band === "clb7") fwLang = fRows[0];
+    var fwCan = 0;
+    if (canYears === 1) fwCan = fRows[0];
+    else if (canYears >= 2) fwCan = fRows[1];
+    var foreignGroup = Math.min(fwLang + fwCan, 50);
+
+    // Certificate of qualification (gate: CLB 5+ on all first-language abilities)
+    var cert = 0;
+    if (p.certQualification) {
+      if (band === "clb7" || band === "clb9") cert = 50;
+      else if (band === "clb5") cert = 25;
+    }
+
+    var total = Math.min(eduGroup + foreignGroup + cert, 100);
+    return {
+      eduLang: eduLang, eduCan: eduCan, eduGroup: eduGroup,
+      fwLang: fwLang, fwCan: fwCan, foreignGroup: foreignGroup,
+      cert: cert, total: total
+    };
+  }
+
+  /* ------------------------------------------------------- D. Additional points */
+  function langScores(p, lang) {
+    var entries = [p.firstLang, p.secondLang];
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i] && entries[i].lang === lang) return entries[i].clb;
+    }
+    return null;
+  }
+
+  function additionalPoints(p) {
+    var sibling = p.siblingInCanada ? 15 : 0;
+
+    var french = 0;
+    var fr = langScores(p, "fr");
+    if (fr && ABILITIES.every(function (a) { return fr[a] >= 7; })) {
+      var en = langScores(p, "en");
+      if (en && ABILITIES.every(function (a) { return en[a] >= 5; })) {
+        french = 50;
+      } else {
+        // NCLC 7+ French with English CLB 4 or lower (any ability below 5
+        // fails the 50-point test) or no English test at all -> 25.
+        french = 25;
+      }
+    }
+
+    var canCred = { "none": 0, "1-2yr": 15, "3yr+": 30 }[p.canadianCredential || "none"];
+    var pnp = p.pnp ? 600 : 0;
+    var total = Math.min(sibling + french + canCred + pnp, 600);
+    return { sibling: sibling, french: french, canadianCredential: canCred, pnp: pnp, total: total };
+  }
+
+  /* ------------------------------------------------------------- Main entry */
+  function scoreProfile(p) {
+    var withSpouse = !!p.spouseCounts;
+    var col = withSpouse ? 0 : 1;
+
+    var aAge = agePoints(parseInt(p.age, 10), withSpouse);
+    var aEdu = EDU_POINTS[p.education][col];
+    var fl = p.firstLang.clb;
+    var aLangFirst = ABILITIES.reduce(function (sum, a) {
+      return sum + firstLangPointsPerAbility(fl[a], withSpouse);
+    }, 0);
+    var aLangSecond = 0;
+    if (p.secondLang) {
+      var sl = p.secondLang.clb;
+      var raw = ABILITIES.reduce(function (sum, a) {
+        return sum + secondLangPointsPerAbility(sl[a]);
+      }, 0);
+      aLangSecond = Math.min(raw, withSpouse ? 22 : 24);
+    }
+    var lmi = lmiPoints(p, withSpouse);
+    var aTotal = aAge + aEdu + aLangFirst + aLangSecond + lmi.total;
+
+    var b = { education: 0, language: 0, canExp: 0, total: 0 };
+    if (withSpouse && p.spouse) {
+      var sp = p.spouse;
+      b.education = EDU_POINTS[sp.education][2];
+      b.language = ABILITIES.reduce(function (sum, a) {
+        return sum + spouseLangPointsPerAbility(sp.langClb[a]);
+      }, 0);
+      b.canExp = SPOUSE_CAN_EXP[Math.min(parseInt(sp.canExpYears, 10) || 0, 5)];
+      b.total = b.education + b.language + b.canExp;
+    }
+
+    var c = transferabilityPoints(p);
+    var d = additionalPoints(p);
+
+    return {
+      A: {
+        age: aAge, education: aEdu, firstLanguage: aLangFirst,
+        secondLanguage: aLangSecond, lmi: lmi.total,
+        lmiExperienceRoute: lmi.experienceRoute, lmiJobOfferRoute: lmi.jobOfferRoute,
+        total: aTotal
+      },
+      B: b,
+      C: c,
+      D: d,
+      total: aTotal + b.total + c.total + d.total
+    };
+  }
+
+  var CRS = {
+    ABILITIES: ABILITIES,
+    EDU_LABELS: EDU_LABELS,
+    scoreProfile: scoreProfile,
+    agePoints: agePoints,
+    firstLangPointsPerAbility: firstLangPointsPerAbility,
+    secondLangPointsPerAbility: secondLangPointsPerAbility,
+    lmiLengthPoints: lmiLengthPoints,
+    lmiHighWageBonus: lmiHighWageBonus
+  };
+
+  global.CRS = CRS;
+  if (typeof module !== "undefined" && module.exports) module.exports = CRS;
+})(typeof window !== "undefined" ? window : globalThis);

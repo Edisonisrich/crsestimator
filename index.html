@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRS Calculator — Express Entry Points Calculator (2026 Grid, out of 1,270)</title>
+<meta name="description" content="Free CRS calculator for Canada Express Entry using the November 3, 2026 grid (maximum 1,270 points). Instant score with a full section breakdown, the latest draw cutoffs, and your best improvement moves. No sign-up, no email — answers never leave your browser.">
+<link rel="canonical" href="https://crsestimator.com/">
+<meta property="og:title" content="CRS Calculator — Express Entry Points Calculator (2026 Grid)">
+<meta property="og:description" content="Instant CRS score out of 1,270 with a full breakdown, latest draw cutoffs and improvement moves. No sign-up; answers stay in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crsestimator.com/">
+<meta property="og:site_name" content="CRS Estimator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CRS Calculator — Express Entry Points Calculator (2026 Grid)">
+<meta name="twitter:description" content="Instant CRS score out of 1,270 with a full breakdown, latest draw cutoffs and improvement moves. No sign-up; answers stay in your browser.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "CRS Estimator — CRS Calculator", "url": "https://crsestimator.com/", "description": "Free CRS calculator for Canada Express Entry using the November 3, 2026 grid (maximum 1,270 points), with a full section breakdown and the latest draw cutoffs.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "Is this the official CRS calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. CRS Estimator is an independent website and is not affiliated with the Government of Canada or IRCC. Only IRCC's official tool at canada.ca produces the score tied to your real Express Entry profile. This calculator is an unofficial estimate for planning."}},
+{"@type": "Question", "name": "What is the maximum CRS score in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "1,270 points. IRCC's November 3, 2026 revision restructured the grid: the old Canadian work experience factor was replaced by a Labour Market Integration factor worth up to 150 points, and high-wage job-offer points (50, 70 or 100) were restored without an LMIA requirement."}},
+{"@type": "Question", "name": "How accurate is this CRS calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The scoring engine was built directly from IRCC's published CRS criteria and validated against published outputs of IRCC's official tool and two independent calculators: 14 of 15 documented comparison cases match on every section subtotal. The single exception is a published case whose stated inputs cannot produce its stated result under IRCC's own tables (a source narration error). See the About page for the full validation summary."}},
+{"@type": "Question", "name": "Do I need an account or email to use this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no sign-up and no email field. The calculation runs entirely in your browser and your answers are never transmitted or stored on a server."}},
+{"@type": "Question", "name": "What changed in the November 2026 CRS revision?", "acceptedAnswer": {"@type": "Answer", "text": "Three things: the maximum total rose from 1,200 to 1,270; Canadian work experience now scores inside a new Labour Market Integration factor that also rewards work in high-wage occupations; and arranged employment in a high-wage occupation again earns 50, 70 or 100 points (at 1.3x, 1.5x or 2x the national median wage), with no LMIA required. You receive points for either the experience route or the job-offer route, whichever is higher — not both."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="./"><svg width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="12" fill="#22304a"/><rect x="12" y="40" width="9" height="12" fill="#ffffff"/><rect x="27" y="30" width="9" height="22" fill="#ffffff"/><rect x="42" y="18" width="9" height="34" fill="#d80621"/></svg>CRS <span>Estimator</span></a>
+    <nav class="main">
+      <a href="./" aria-current="page">Calculator</a>
+      <a href="express-entry-draws/">Draws</a>
+      <a href="how-to-improve-crs-score/">Improve your score</a>
+      <a href="crs-calculator-guide/">How CRS works</a>
+      <a href="about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="hero">
+  <h1>CRS Calculator — Express Entry Points, 2026 Grid</h1>
+  <p>Your Comprehensive Ranking System score out of <strong>1,270</strong>, calculated instantly with a full section-by-section breakdown — then compared against the latest real draw cutoffs, with the biggest improvement moves for your profile. No sign-up, no email. Your answers never leave your browser.</p>
+  <p><span class="stamp">Last verified against IRCC criteria: December 15, 2026</span></p>
+</div>
+
+<div class="disclaimer">
+  <strong>Independent tool — not the Government of Canada.</strong> CRS Estimator is a privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada or Immigration, Refugees and Citizenship Canada (IRCC). Scores here are unofficial estimates for planning only; only IRCC's official tools at canada.ca can produce the score tied to your real profile. Nothing on this site is immigration advice.
+</div>
+
+<noscript><div class="noscript-note"><strong>JavaScript is required for the calculator.</strong> The scoring runs entirely in your browser, so the calculator cannot work without it. You can use <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score.html" rel="noopener">IRCC's official tool at canada.ca</a> instead, or read <a href="crs-calculator-guide/">how CRS works</a>.</div></noscript>
+
+<div class="score-chip" aria-hidden="true">Your CRS score <b id="score-chip-num">—</b> <span>/ 1,270 · updates as you answer</span></div>
+
+<div class="calc-layout">
+<form id="crs-form" autocomplete="off">
+  <fieldset>
+    <legend>1 · About you</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-status">Marital status</label>
+        <select id="f-status" name="f-status">
+          <option value="single">Single, or spouse not accompanying / is a citizen or PR</option>
+          <option value="spouse">Accompanying spouse or partner (not a citizen/PR)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-age">Age</label>
+        <input type="number" inputmode="numeric" id="f-age" min="14" max="60" step="1" value="30" name="f-age">
+      </div>
+      <div class="full">
+        <label class="fl" for="f-edu">Highest level of education</label>
+        <select id="f-edu" name="f-edu">
+          <option value="less_than_secondary">Less than secondary school</option>
+          <option value="secondary">Secondary school diploma</option>
+          <option value="one_year">One-year post-secondary credential</option>
+          <option value="two_year">Two-year post-secondary credential</option>
+          <option value="bachelor" selected>Bachelor's degree (or three-year credential)</option>
+          <option value="two_or_more">Two or more credentials (one at least 3 years)</option>
+          <option value="master_prof">Master's / professional degree</option>
+          <option value="phd">Doctoral degree (PhD)</option>
+        </select>
+        <p class="hint">Use the level your Educational Credential Assessment (ECA) confirms, if you have one.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2 · First official language</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-fl-lang">Language</label>
+        <select id="f-fl-lang" name="f-fl-lang">
+          <option value="en" selected>English</option>
+          <option value="fr">French</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-fl-test">Test / score type</label>
+        <select id="f-fl-test" name="f-fl-test">
+          <option value="ielts" selected>IELTS General Training</option>
+          <option value="celpip">CELPIP-General</option>
+          <option value="clb">I know my CLB / NCLC levels</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-fl-reading">Reading</label>
+        <input type="number" inputmode="decimal" id="f-fl-reading" value="7" min="0" max="9" step="0.5" name="f-fl-reading">
+      </div>
+      <div>
+        <label class="fl" for="f-fl-writing">Writing</label>
+        <input type="number" inputmode="decimal" id="f-fl-writing" value="7" min="0" max="9" step="0.5" name="f-fl-writing">
+      </div>
+      <div>
+        <label class="fl" for="f-fl-listening">Listening</label>
+        <input type="number" inputmode="decimal" id="f-fl-listening" value="7" min="0" max="9" step="0.5" name="f-fl-listening">
+      </div>
+      <div>
+        <label class="fl" for="f-fl-speaking">Speaking</label>
+        <input type="number" inputmode="decimal" id="f-fl-speaking" value="7" min="0" max="9" step="0.5" name="f-fl-speaking">
+      </div>
+    </div>
+    <p class="hint" id="fl-test-hint">Enter your IELTS General Training band scores; we convert them to CLB.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>3 · Second official language (optional)</legend>
+    <label class="check"><input type="checkbox" id="f-sl-enable" name="f-sl-enable"> I have also been tested in <span id="sl-lang-label">French</span></label>
+    <div class="grid" id="sl-fields" style="display:none">
+      <div>
+        <label class="fl" for="f-sl-reading">Reading (CLB/NCLC)</label>
+        <select id="f-sl-reading" name="f-sl-reading"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sl-writing">Writing (CLB/NCLC)</label>
+        <select id="f-sl-writing" name="f-sl-writing"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sl-listening">Listening (CLB/NCLC)</label>
+        <select id="f-sl-listening" name="f-sl-listening"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sl-speaking">Speaking (CLB/NCLC)</label>
+        <select id="f-sl-speaking" name="f-sl-speaking"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      </div>
+    </div>
+    <p class="hint">Second-language points are capped at 22 (with an accompanying spouse) or 24 (without). Strong French can also earn up to 50 additional points — see section D.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>4 · Work experience &amp; job offer</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-canexp">Skilled work in Canada (years)</label>
+        <select id="f-canexp" name="f-canexp">
+          <option value="0" selected>None / less than 1 year</option>
+          <option value="1">1 year</option>
+          <option value="2">2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years or more</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-foreign">Skilled work outside Canada (years)</label>
+        <select id="f-foreign" name="f-foreign">
+          <option value="0" selected>None / less than 1 year</option>
+          <option value="1">1–2 years</option>
+          <option value="3">3 years or more</option>
+        </select>
+      </div>
+      <div class="full">
+        <p class="fl-label">Of your Canadian experience, months in a high-wage occupation</p>
+        <p class="hint" style="margin:0 0 8px">IRCC publishes occupation lists by wage relative to the national median. Enter months in each band (a month counts in exactly one band). Leave at 0 if none or unsure.</p>
+      </div>
+      <div>
+        <label class="fl" for="f-hw2">Months at ≥ 2× median</label>
+        <input type="number" inputmode="numeric" id="f-hw2" value="0" min="0" max="120" step="1" name="f-hw2">
+      </div>
+      <div>
+        <label class="fl" for="f-hw15">Months at ≥ 1.5× (below 2×)</label>
+        <input type="number" inputmode="numeric" id="f-hw15" value="0" min="0" max="120" step="1" name="f-hw15">
+      </div>
+      <div>
+        <label class="fl" for="f-hw13">Months at ≥ 1.3× (below 1.5×)</label>
+        <input type="number" inputmode="numeric" id="f-hw13" value="0" min="0" max="120" step="1" name="f-hw13">
+      </div>
+      <div>
+        <label class="fl" for="f-offer">Job offer in a high-wage occupation</label>
+        <select id="f-offer" name="f-offer">
+          <option value="" selected>No qualifying job offer</option>
+          <option value="1.3x">Yes — occupation pays ≥ 1.3× the median wage (50 pts)</option>
+          <option value="1.5x">Yes — ≥ 1.5× the median wage (70 pts)</option>
+          <option value="2x">Yes — ≥ 2× the median wage (100 pts)</option>
+        </select>
+        <p class="hint">Since November 3, 2026, no LMIA is required for these points. Labour Market Integration counts your experience route <em>or</em> your job-offer route, whichever is higher — not both.</p>
+      </div>
+      <div>
+        <label class="check"><input type="checkbox" id="f-cert" name="f-cert"> I hold a certificate of qualification (trade) from a Canadian province/territory</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5 · Additional factors</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-cancred">Post-secondary education in Canada</label>
+        <select id="f-cancred" name="f-cancred">
+          <option value="none" selected>None</option>
+          <option value="1-2yr">Credential of 1 or 2 years (15 pts)</option>
+          <option value="3yr+">Credential of 3 years or more (30 pts)</option>
+        </select>
+      </div>
+      <div>
+        <label class="check"><input type="checkbox" id="f-sibling" name="f-sibling"> I have a sibling (citizen or PR) living in Canada (+15)</label>
+        <label class="check"><input type="checkbox" id="f-pnp" name="f-pnp"> I have a provincial nomination (+600)</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="spouse-fields" style="display:none">
+    <legend>6 · Your spouse / partner</legend>
+    <div class="grid">
+      <div class="full">
+        <label class="fl" for="f-sp-edu">Spouse's highest education</label>
+        <select id="f-sp-edu" name="f-sp-edu">
+          <option value="less_than_secondary">Less than secondary school</option>
+          <option value="secondary">Secondary school diploma</option>
+          <option value="one_year">One-year post-secondary credential</option>
+          <option value="two_year">Two-year post-secondary credential</option>
+          <option value="bachelor" selected>Bachelor's degree</option>
+          <option value="two_or_more">Two or more credentials</option>
+          <option value="master_prof">Master's / professional degree</option>
+          <option value="phd">Doctoral degree (PhD)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-sp-reading">Spouse reading (CLB)</label>
+        <select id="f-sp-reading" name="f-sp-reading"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sp-writing">Spouse writing (CLB)</label>
+        <select id="f-sp-writing" name="f-sp-writing"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sp-listening">Spouse listening (CLB)</label>
+        <select id="f-sp-listening" name="f-sp-listening"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sp-speaking">Spouse speaking (CLB)</label>
+        <select id="f-sp-speaking" name="f-sp-speaking"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div>
+        <label class="fl" for="f-sp-canexp">Spouse's skilled work in Canada (years)</label>
+        <select id="f-sp-canexp" name="f-sp-canexp">
+          <option value="0" selected>None / less than 1 year</option>
+          <option value="1">1 year</option>
+          <option value="2">2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years or more</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">Set your spouse's language levels to 0 if they have not taken a test.</p>
+  </fieldset>
+</form>
+
+<aside class="results">
+  <div class="card score-card">
+    <div class="score-head">
+      <p class="kicker">Your CRS score</p>
+      <div class="score-big" id="score-total" aria-live="polite">—</div>
+    </div>
+    <div class="score-body">
+      <table class="breakdown"><tbody id="breakdown-body"></tbody></table>
+      <p style="margin:14px 0 0"><button type="button" class="btn ghost small" id="copy-link-btn">Copy a link to this result</button></p>
+      <p class="small">Calculated in your browser. Nothing is sent to a server.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Against the latest cutoffs</h3>
+    <div id="compare-list"></div>
+    <p class="small" id="draw-note"></p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Your biggest improvement moves</h3>
+    <div id="moves-list"></div>
+    <p class="small">Computed live from your answers by the same scoring engine. Full guide: <a href="how-to-improve-crs-score/">how to improve your CRS score</a>.</p>
+  </div>
+</aside>
+</div>
+
+<div class="ad-slot" data-ad-slot="calculator-below" aria-hidden="true">Advertisement</div>
+
+<section class="card">
+  <h2>How this calculator works</h2>
+  <p>The Comprehensive Ranking System ranks Express Entry candidates out of 1,270 points across four sections: <strong>A</strong> core human capital (age, education, official languages, and the Labour Market Integration factor), <strong>B</strong> spouse factors, <strong>C</strong> skill transferability combinations, and <strong>D</strong> additional points (provincial nomination, French skills, Canadian study, a sibling in Canada). This calculator implements IRCC's published criteria for the grid in force since <strong>November 3, 2026</strong> — including the Labour Market Integration route choice and the restored high-wage job-offer points that no longer require an LMIA.</p>
+  <p><strong>Accuracy, stated plainly:</strong> the engine was built directly from IRCC's official criteria page and validated against published outputs of IRCC's own tool and two independent calculators — 14 of 15 documented comparison cases match on every section subtotal, and the one exception is a published case whose stated inputs cannot produce its stated result under IRCC's own tables. The full method is on the <a href="about/">About page</a>. For the official word, always confirm with IRCC's tool at canada.ca.</p>
+  <p>New to the system? Read <a href="crs-calculator-guide/">how CRS works</a>, then check <a href="express-entry-draws/">the latest draw cutoffs</a> to see where your score stands.</p>
+</section>
+
+<section class="card faq">
+  <h2>Common questions</h2>
+  <h3>Is this the official CRS calculator?</h3>
+  <p>No. This is an independent tool. Only IRCC's official calculator at canada.ca produces the score tied to your real profile; treat this result as a planning estimate.</p>
+  <h3>What is the maximum CRS score in 2026?</h3>
+  <p>1,270 points, since the November 3, 2026 revision. The previous maximum was 1,200.</p>
+  <h3>Do I need an account or email?</h3>
+  <p>No — there is no sign-up and no email field, and your answers never leave your browser.</p>
+  <h3>What changed in November 2026?</h3>
+  <p>Canadian work experience moved into a new Labour Market Integration factor (up to 150 points) that also rewards high-wage occupations, and job offers in high-wage occupations again earn 50/70/100 points without an LMIA. You score the higher of the experience route or the job-offer route, not both.</p>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="./">Calculator</a>
+      <a href="express-entry-draws/">Express Entry draws</a>
+      <a href="how-to-improve-crs-score/">Improve your score</a>
+      <a href="crs-calculator-guide/">How CRS works</a>
+      <a href="about/">About</a>
+      <a href="privacy/">Privacy</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
+    </nav>
+    <p>CRS Estimator is an independent, privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada or IRCC. Scores are unofficial estimates, not immigration advice. Draw data: IRCC, Open Government Licence – Canada.</p>
+  </div>
+</footer>
+<script src="engine/crs.js"></script>
+<script src="assets/draws.js"></script>
+<script src="assets/calculator.js"></script>
+<script src="assets/consent.js"></script>
+</body>
+</html>

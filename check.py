@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Build/check for the CRS Estimator static site.
+
+Verifies:
+  1. Every page in PAGES exists on disk.
+  2. The JS engine ground-truth tests pass (node tests/cases.js).
+  3. sitemap.xml lists exactly the PAGES set (canonical trailing-slash URLs).
+  4. The calculator page carries the non-affiliation disclaimer.
+  5. No page loads an external dependency (script src / stylesheet / font
+     over http) — anchor links to canada.ca etc. are fine.
+  6. Each page has exactly one <h1>, a canonical link, and JSON-LD.
+  7. The baked draw data file exists and names a latest draw.
+
+Run: python3 check.py   (exit 0 = all checks pass)
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+BASE = "https://crsestimator.com"
+LASTMOD = "2026-12-15"
+
+# (path relative to root, canonical URL path)
+PAGES = [
+    ("index.html", "/"),
+    ("express-entry-draws/index.html", "/express-entry-draws/"),
+    ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
+    ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
+    ("about/index.html", "/about/"),
+    ("privacy/index.html", "/privacy/"),
+]
+
+failures = []
+
+
+def check(ok, label, detail=""):
+    print(f"[{'PASS' if ok else 'FAIL'}] {label}" + (f" — {detail}" if detail and not ok else ""))
+    if not ok:
+        failures.append(label)
+
+
+def write_sitemap():
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for _, url_path in PAGES:
+        lines.append(f"<url><loc>{BASE}{url_path}</loc><lastmod>{LASTMOD}</lastmod></url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    # 1. pages exist
+    for rel, _ in PAGES:
+        check((ROOT / rel).is_file(), f"page exists: {rel}")
+
+    # 2. engine tests
+    proc = subprocess.run(["node", "tests/cases.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    tail = [ln for ln in proc.stdout.splitlines() if "cases match" in ln]
+    check(proc.returncode == 0, "engine tests (node tests/cases.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    if tail:
+        print("       " + tail[0])
+
+    # 3. sitemap matches the page list exactly
+    write_sitemap()
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+    expected = [BASE + url_path for _, url_path in PAGES]
+    check(locs == expected, "sitemap.xml matches page list",
+          f"got {locs}, expected {expected}")
+
+    # 4. disclaimer on the calculator page
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for phrase in ["not affiliated with", "Government of Canada", "unofficial estimates",
+                   "not immigration advice", "Last verified against IRCC criteria"]:
+        check(phrase in index_html, f"calculator page contains: {phrase!r}")
+
+    # 5/6. per-page hygiene
+    # External *dependencies* = remote scripts and stylesheets. Canonical,
+    # icon and og: meta URLs are not dependencies and are expected.
+    ext_dep = re.compile(
+        r'<script[^>]+src\s*=\s*"https?://'
+        r'|<link[^>]+rel\s*=\s*"stylesheet"[^>]+href\s*=\s*"https?://'
+        r'|<link[^>]+href\s*=\s*"https?://[^"]*"[^>]+rel\s*=\s*"stylesheet"', re.I)
+    for rel, url_path in PAGES:
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        check(not ext_dep.search(html), f"no external dependencies: {rel}")
+        check(len(re.findall(r"<h1[\s>]", html)) == 1, f"exactly one h1: {rel}")
+        check(f'<link rel="canonical" href="{BASE}{url_path}">' in html,
+              f"canonical URL: {rel}")
+        check('type="application/ld+json"' in html, f"JSON-LD present: {rel}")
+        check('property="og:title"' in html and 'name="twitter:card"' in html
+              and 'name="theme-color"' in html, f"OG/Twitter/theme-color: {rel}")
+
+    # 7. baked draw data
+    draws_js = ROOT / "assets" / "draws.js"
+    check(draws_js.is_file(), "baked draw data exists: assets/draws.js")
+    if draws_js.is_file():
+        text = draws_js.read_text(encoding="utf-8")
+        m = re.search(r"window\.CRS_DRAWS = (\{.*\});\s*$", text, re.S)
+        ok = False
+        if m:
+            try:
+                data = json.loads(m.group(1))
+                ok = data["latestDraw"]["number"] > 0 and len(data["recentDraws"]) > 0
+                print(f"       latest draw #{data['latestDraw']['number']} "
+                      f"({data['latestDraw']['date']}), baked {data['bakedAt']}")
+            except (ValueError, KeyError):
+                ok = False
+        check(ok, "draw data parses with a latest draw")
+
+    print()
+    if failures:
+        print(f"{len(failures)} check(s) FAILED")
+        return 1
+    print("All checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

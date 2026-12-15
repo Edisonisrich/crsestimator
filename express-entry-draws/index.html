@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express Entry Draws — Latest Results &amp; Cutoffs by Category</title>
+<meta name="description" content="The latest Express Entry draw results: CRS cutoffs by category (CEC, PNP, French, healthcare and more), invitations issued, tie-breaking rules and the current pool distribution — from IRCC's official rounds data.">
+<link rel="canonical" href="https://crsestimator.com/express-entry-draws/">
+<meta property="og:title" content="Express Entry Draws — Latest Results &amp; Cutoffs by Category">
+<meta property="og:description" content="Latest Express Entry CRS cutoffs by category, invitations issued and pool distribution, from IRCC's official rounds data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crsestimator.com/express-entry-draws/">
+<meta property="og:site_name" content="CRS Estimator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Express Entry Draws — Latest Results &amp; Cutoffs by Category">
+<meta name="twitter:description" content="Latest Express Entry CRS cutoffs by category, invitations issued and pool distribution, from IRCC's official rounds data.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Express Entry Draws — Latest Results & Cutoffs by Category", "url": "https://crsestimator.com/express-entry-draws/", "description": "Latest Express Entry draw results and CRS cutoffs by category, from IRCC's official rounds data (Open Government Licence – Canada).", "isPartOf": {"@type": "WebSite", "name": "CRS Estimator", "url": "https://crsestimator.com/"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../"><svg width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="12" fill="#22304a"/><rect x="12" y="40" width="9" height="12" fill="#ffffff"/><rect x="27" y="30" width="9" height="22" fill="#ffffff"/><rect x="42" y="18" width="9" height="34" fill="#d80621"/></svg>CRS <span>Estimator</span></a>
+    <nav class="main">
+      <a href="../">Calculator</a>
+      <a href="./" aria-current="page">Draws</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head">
+  <h1>Express Entry Draws — Latest Results &amp; Cutoffs</h1>
+  <p>Every round below is taken from IRCC's official rounds-of-invitations data. The cutoff is the CRS score of the lowest-ranked candidate invited in that round; if several candidates share the cutoff score, the tie-breaking rule (profile submission time) decides who is invited.</p>
+  <p class="small" id="draws-asof">Loading draw data…</p>
+</div>
+
+<noscript><div class="noscript-note">The draw tables on this page are rendered with JavaScript from IRCC's published data, so they cannot be shown without it. See <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html" rel="noopener">IRCC's rounds of invitations page</a> for the official results.</div></noscript>
+
+<div class="disclaimer" id="score-hook" style="display:none"></div>
+
+<section class="card">
+  <h2>Latest cutoff by category</h2>
+  <p class="small">The most recent round held in each category, and the score that was needed. Category rounds are where most candidates outside the general pool are invited — a score that is far below a Canadian Experience Class cutoff can still clear a French-language or occupation round.</p>
+  <div class="cat-cards" id="cat-cards"></div>
+  <p>Don't know your score yet? <a href="../">Calculate it now</a> — the calculator compares your result against these same cutoffs automatically.</p>
+</section>
+
+<section class="card">
+  <h2>Recent draws</h2>
+  <div class="table-scroll">
+  <table class="draws">
+    <thead><tr><th>Date</th><th>Round</th><th>Category</th><th>Invitations</th><th>CRS cutoff</th><th>Tie-breaking rule (UTC)</th></tr></thead>
+    <tbody id="draws-body"></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Who is in the pool</h2>
+  <p class="small" id="pool-meta"></p>
+  <div id="pool-bars"></div>
+  <p class="small">Distribution of candidates by CRS score range, as published by IRCC with the latest round. Ranges 451–500 are also broken into 10-point bands.</p>
+</section>
+
+<div class="ad-slot" data-ad-slot="draws-below" aria-hidden="true">Advertisement</div>
+
+<section class="card">
+  <h2>How to read these numbers</h2>
+  <ul class="tight">
+    <li><strong>Cutoffs move.</strong> A category's cutoff depends on how many invitations IRCC issues and who is in the pool that week. One round is a snapshot, not a promise — look at the trend across several rounds of your category.</li>
+    <li><strong>Category rounds reward specific profiles.</strong> French-language proficiency rounds have recently cleared at scores far below general or CEC rounds; occupation rounds (healthcare, trades, STEM, transport and others) work the same way. If your profile fits a category, its cutoff — not the headline one — is your real target.</li>
+    <li><strong>Tie-breaking matters at the line.</strong> When your score equals the cutoff, the time you submitted your profile decides. Creating a profile early costs nothing and can be the difference at the margin.</li>
+    <li><strong>Data source.</strong> All figures come from IRCC's official rounds feed and are republished under the Open Government Licence – Canada. This page is refreshed from that feed after each new round; the as-of line at the top states the latest round included.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="../">Calculator</a>
+      <a href="./">Express Entry draws</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
+    </nav>
+    <p>CRS Estimator is an independent, privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada or IRCC. Scores are unofficial estimates, not immigration advice. Draw data: IRCC, Open Government Licence – Canada.</p>
+  </div>
+</footer>
+<script src="../assets/draws.js"></script>
+<script src="../assets/draws-page.js"></script>
+<script src="../assets/consent.js"></script>
+</body>
+</html>
