@@ -11,8 +11,9 @@ Verifies:
   6. Each page has exactly one <h1>, a canonical link, and JSON-LD.
   7. The baked draw data file exists and names a latest draw.
   8. consent.js is wired to the GA4 property and the approved Adsterra
-     Social Bar script, and keeps the legal-page guard (ads never load
-     on /privacy/ or /about/).
+     Social Bar script, has the Cloudflare Web Analytics loader (token
+     still a TODO), and keeps the legal-page guard on every loader
+     (nothing loads on /privacy/ or /about/).
 
 Run: python3 check.py   (exit 0 = all checks pass)
 """
@@ -116,8 +117,8 @@ def main():
                 ok = False
         check(ok, "draw data parses with a latest draw")
 
-    # 8. consent wiring: GA4 + Adsterra Social Bar connected,
-    #    consent-gated, and blocked on legal pages.
+    # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
+    #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"
     check(consent_js.is_file(), "consent loader exists: assets/consent.js")
     if consent_js.is_file():
@@ -128,6 +129,19 @@ def main():
               in ctext, "consent.js wired to Adsterra Social Bar script")
         check("LEGAL" in ctext and "!AD_NETWORK_SRC" in ctext,
               "consent.js keeps consent + legal-page guards for ads")
+
+        def fn_body(name):
+            m = re.search(r"function " + name + r"\(\) \{(.*?)\n  \}", ctext, re.S)
+            return m.group(1) if m else ""
+
+        check("function loadWA()" in ctext and "loadWA();" in fn_body("grant"),
+              "consent.js has loadWA() and grant() calls it")
+        check("LEGAL" in fn_body("loadGA"),
+              "loadGA() excludes legal pages")
+        check("LEGAL" in fn_body("loadAds"),
+              "loadAds() excludes legal pages")
+        check("LEGAL" in fn_body("loadWA"),
+              "loadWA() excludes legal pages")
 
     print()
     if failures:
