@@ -2,19 +2,20 @@
    Fleet pattern (mirrors citationgen): stored choice with expiry, GPC
    honored, legal pages (/privacy/, /about/) never load ads or analytics.
 
-   LAUNCH STATE: no ad network is connected and GA4 is not configured yet.
-   - GA4_ID is a TODO constant: leave it "" until the property exists.
-   - AD_NETWORK_SRC is a TODO constant: leave it "" until an ad network is
-     approved for this domain. While it is "", .ad-slot placeholders stay
-     hidden and nothing ad-related is requested. When it is set, granted
-     consent injects the script once and marks the slots as configured.
-   Nothing in this file contacts a third party while both constants are "". */
+   LAUNCH STATE: GA4 (property 570027964) and the Adsterra Social Bar
+   (website 6282909, placement 32878760) are both wired. Both load ONLY
+   after the visitor grants consent; legal pages load neither.
+   - GA4_ID holds the GA4 measurement ID for crsestimator.com.
+   - AD_NETWORK_SRC holds the approved Adsterra Social Bar script URL.
+     Granted consent injects the script once (never on legal pages) and
+     marks the .ad-slot placeholders as configured. Nothing in this file
+     contacts a third party before consent is granted. */
 (function () {
   "use strict";
   var KEY = "crsestimator-consent-v1";
   var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
-  var GA4_ID = ""; // TODO(launch): GA4 measurement ID for crsestimator.com
-  var AD_NETWORK_SRC = ""; // TODO(launch): approved ad network script URL
+  var GA4_ID = "G-WPZV3GFZV5"; // GA4 measurement ID for crsestimator.com (property 570027964)
+  var AD_NETWORK_SRC = "https://bauval.org/14/cde811f4ad22efe8fe6cb3f4ff560302"; // Adsterra Social Bar (website 6282909, placement 32878760)
   var LEGAL = /^\/(privacy|about)(\/|$)/.test(location.pathname);
   var loaded = { ga: false, ads: false };
 
@@ -56,6 +57,7 @@
     var s = document.createElement("script");
     s.async = true;
     s.src = AD_NETWORK_SRC;
+    s.setAttribute("data-cfasync", "false");
     s.setAttribute("data-crse-ad-script", "1");
     document.body.appendChild(s);
     var slots = document.querySelectorAll(".ad-slot");

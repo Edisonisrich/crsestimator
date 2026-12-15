@@ -10,6 +10,9 @@ Verifies:
      over http) — anchor links to canada.ca etc. are fine.
   6. Each page has exactly one <h1>, a canonical link, and JSON-LD.
   7. The baked draw data file exists and names a latest draw.
+  8. consent.js is wired to the GA4 property and the approved Adsterra
+     Social Bar script, and keeps the legal-page guard (ads never load
+     on /privacy/ or /about/).
 
 Run: python3 check.py   (exit 0 = all checks pass)
 """
@@ -112,6 +115,19 @@ def main():
             except (ValueError, KeyError):
                 ok = False
         check(ok, "draw data parses with a latest draw")
+
+    # 8. consent wiring: GA4 + Adsterra Social Bar connected,
+    #    consent-gated, and blocked on legal pages.
+    consent_js = ROOT / "assets" / "consent.js"
+    check(consent_js.is_file(), "consent loader exists: assets/consent.js")
+    if consent_js.is_file():
+        ctext = consent_js.read_text(encoding="utf-8")
+        check('GA4_ID = "G-WPZV3GFZV5"' in ctext,
+              "consent.js wired to GA4 measurement ID")
+        check('AD_NETWORK_SRC = "https://bauval.org/14/cde811f4ad22efe8fe6cb3f4ff560302"'
+              in ctext, "consent.js wired to Adsterra Social Bar script")
+        check("LEGAL" in ctext and "!AD_NETWORK_SRC" in ctext,
+              "consent.js keeps consent + legal-page guards for ads")
 
     print()
     if failures:
