@@ -14,3 +14,6 @@
 - GSC: skipped per rule (device Chrome only, no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
 
+- IndexNow: created per-host key file `60807d6a-ddd8-40c3-bcb4-c7eddbea73b6.txt` (commit 22f0019), verified live at https://crsestimator.com/60807d6a-ddd8-40c3-bcb4-c7eddbea73b6.txt (200, exact key). Submitted https://crsestimator.com/express-entry-draws/ — api.indexnow.org 200, Bing 200, Yandex 202 (first submission).
+- Commits: 5be6ec3 (queue a), 22f0019 (IndexNow key). Live verification: draws page serves new heading/filters and draws.js contains allDraws (509 "number" entries total incl. recent/category/latest copies).
+- Note: pre-existing dirty state left untouched by this loop: BUILD.md modified, README.md deleted, COMPETITORS.md untracked (from the 2026-12-16 competitor research work).
