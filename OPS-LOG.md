@@ -1,5 +1,23 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-17 05:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 461 rounds) — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results current as of 2026-12-16 (auskingvisa, widen, iexcelgroup, visaplan) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-17 04:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 461 rounds) — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — multiple sources current as of 2026-12-16 (scholarhub, migroo, auskingvisa — which checked every instrument registered on the Federal Register after 2026-12-13 — delta, visaology) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-17 01:25 CST — Quiet check: no new draw; AU instruments still unpublished
 - Draw check: direct curl to IRCC feed timed out again (exit 28); verified via browser fetch of the official feed — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results current as of 2026-12-16 (auskingvisa, widen) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
@@ -197,6 +215,15 @@
 ## 2026-12-17 02:25 CST — Quiet check: no new draw; AU instruments still unpublished
 - Draw check: direct curl to IRCC feed timed out again (exit 124 after 60s timeout, as in earlier runs); verified via browser fetch of the official feed — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results current as of 2026-12-16 (genuineanalysis, widen, delta, visaplan, auskingvisa) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-17 03:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: direct curl to IRCC feed timed out again (exit 124 after 30s timeout); verified via browser fetch of the official feed — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results current as of 2026-12-16 (auskingvisa, widen, delta) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
 - Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
 - Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
 - GSC: skipped per rule (device Chrome only, no Google login attempted).
