@@ -161,3 +161,6 @@ ul.tight li{margin:6px 0}
 .sys-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .sys-new{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #eccdd2}
 .sys-old{background:#eef1f6;color:var(--muted);border:1px solid var(--line)}
+
+/* personalised score x pool x category view (queue item b, 2026-12-16) */
+.personal-score{font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}

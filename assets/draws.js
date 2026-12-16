@@ -5624,10 +5624,6 @@ window.CRS_DRAWS = {
     "count": 44212
    },
    {
-    "label": "451–500",
-    "count": 66908
-   },
-   {
     "label": "491–500",
     "count": 11333
    },
@@ -5648,38 +5644,38 @@ window.CRS_DRAWS = {
     "count": 13022
    },
    {
-    "label": "401–450",
-    "count": 53775
-   },
-   {
-    "label": "391–400",
+    "label": "441–450",
     "count": 11861
    },
    {
-    "label": "381–390",
+    "label": "431–440",
     "count": 11422
    },
    {
-    "label": "371–380",
+    "label": "421–430",
     "count": 10415
    },
    {
-    "label": "361–370",
+    "label": "411–420",
     "count": 10100
    },
    {
-    "label": "351–360",
+    "label": "401–410",
     "count": 9977
    },
    {
-    "label": "301–350",
+    "label": "351–400",
     "count": 45479
    },
    {
-    "label": "0–300",
+    "label": "301–350",
     "count": 16253
+   },
+   {
+    "label": "0–300",
+    "count": 7042
    }
   ],
-  "otherBands": -113641
+  "otherBands": 0
  }
 };

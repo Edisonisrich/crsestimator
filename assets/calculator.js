@@ -195,8 +195,18 @@
     }).join("") : "<p class=\"small\">No single change improves this profile further — it is at or near the practical maximum for its factor combination.</p>";
 
     try {
+      var french7 = [p.firstLang, p.secondLang].some(function (e) {
+        return e && e.lang === "fr" && ABILITIES.every(function (a) { return e.clb[a] >= 7; });
+      });
       localStorage.setItem("crsestimator-last-score",
-        JSON.stringify({ score: r.total, ts: Date.now() }));
+        JSON.stringify({
+          score: r.total, ts: Date.now(),
+          canExpYears: p.canExpYears || 0,
+          foreignExpYears: p.foreignExpYears || 0,
+          pnp: !!p.pnp,
+          certQualification: !!p.certQualification,
+          french7: french7
+        }));
     } catch (e) {}
     return p;
   }

@@ -106,27 +106,87 @@
       }).join("");
     }
 
-    // Personal hook: the visitor's last calculated score, if they used the
-    // calculator on this device (stored locally, never transmitted).
-    var hook = el("score-hook");
+    // Personalised chaining (competitor queue item b): the visitor's saved
+    // score x pool position x gap to the latest cutoff in every category,
+    // with the categories their calculator answers make likely highlighted.
+    // Everything is read from their own localStorage; nothing is transmitted.
+    var section = el("personal-section");
     try {
       var saved = JSON.parse(localStorage.getItem("crsestimator-last-score") || "null");
-      if (saved && typeof saved.score === "number") {
-        var cec = null;
-        D.latestByCategory.forEach(function (d) {
-          if (d.category === "Canadian Experience Class") cec = d;
-        });
-        var line = "Your last calculated score on this device: <strong>" + fmt(saved.score) + "</strong>.";
-        if (cec) {
-          var diff = saved.score - cec.crs;
-          line += " The latest Canadian Experience Class cutoff (draw #" + cec.number +
-            ") was " + fmt(cec.crs) + " — you are " +
-            (diff >= 0 ? "<strong>" + fmt(diff) + " points above</strong> it."
-                       : "<strong>" + fmt(-diff) + " points below</strong> it.");
+      if (section && saved && typeof saved.score === "number") {
+        var score = saved.score;
+        el("personal-summary").innerHTML =
+          "<p>Your last calculated score on this device: <strong class=\"personal-score\">" +
+          fmt(score) + "</strong> / 1,270.</p>";
+
+        // Pool position from the baked finest non-overlapping bands (they
+        // sum exactly to the published pool total — see build_draws.py).
+        if (D.pool && D.pool.bands) {
+          var aboveFull = 0, ownBand = null;
+          D.pool.bands.forEach(function (b) {
+            var parts = b.label.split("–");
+            var lo = parseInt(parts[0], 10), hi = parseInt(parts[1], 10);
+            if (lo > score) aboveFull += b.count || 0;
+            else if (score >= lo && score <= hi) ownBand = { lo: lo, hi: hi, count: b.count || 0 };
+          });
+          var poolHtml = "";
+          if (ownBand) {
+            var width = ownBand.hi - ownBand.lo + 1;
+            var estAbove = Math.round(aboveFull + ownBand.count * (ownBand.hi - score) / width);
+            var pct = D.pool.total ? (estAbove / D.pool.total * 100) : 0;
+            poolHtml = "<p><strong>Where you stand in the pool</strong> (as of " +
+              esc(D.pool.asOn) + ", " + fmt(D.pool.total) + " candidates): an estimated <strong>" +
+              fmt(estAbove) + " candidates are ahead of you</strong> — roughly the top " +
+              (pct < 0.1 ? "<0.1" : pct.toFixed(1)) + "% of the pool. Exact bound: at least " +
+              fmt(aboveFull) + " candidates (everyone in a higher score range) are ahead of you, " +
+              "and at most " + fmt(aboveFull + ownBand.count) + " could be (everyone in your " +
+              esc(ownBand.lo + "–" + ownBand.hi) + " range included).</p>";
+          } else if (score > 1200) {
+            poolHtml = "<p><strong>Where you stand in the pool:</strong> your score is above the " +
+              "highest published pool range (601–1200) — no candidate in the published distribution " +
+              "is ahead of you on score alone.</p>";
+          }
+          el("personal-pool").innerHTML = poolHtml;
         }
-        line += " <a href=\"../\">Recalculate or try improvements</a>.";
-        hook.innerHTML = line;
-        hook.style.display = "";
+
+        // Likely eligibility from the signals the calculator saved with the
+        // score (added 2026-12-16; older saved scores have no signals, in
+        // which case only the general rounds are marked likely).
+        function likelyFor(d) {
+          var c = d.category.toLowerCase();
+          if (c === "general" || c === "no program specified" || c === "federal skilled worker")
+            return "General rounds invite candidates from across the pool.";
+          if (c === "canadian experience class" && (saved.canExpYears || 0) >= 1)
+            return "Your answers include 1+ year of skilled work in Canada.";
+          if (c === "provincial nominee program" && saved.pnp)
+            return "Your answers include a provincial nomination.";
+          if (c.indexOf("french") === 0 && saved.french7)
+            return "Your answers include French at NCLC 7+ in every ability.";
+          if (c.indexOf("trade") === 0 && saved.certQualification)
+            return "Your answers include a certificate of qualification (trade).";
+          return null;
+        }
+        function gapRow(d, reason) {
+          var diff = score - d.crs;
+          return "<div class=\"move\"><span>" + esc(d.category) +
+            " — draw #" + d.number + " (" + esc(d.dateFull) + "), cutoff " + fmt(d.crs) +
+            (reason ? "<br><span class=\"small\">Likely eligible: " + esc(reason) + "</span>" : "") +
+            "</span><b class=\"" + (diff >= 0 ? "diff-up" : "diff-down") + "\">" +
+            (diff >= 0 ? "+" : "−") + fmt(Math.abs(diff)) + "</b></div>";
+        }
+        var sorted = D.latestByCategory.slice().sort(function (a, b) {
+          return (score - b.crs) - (score - a.crs);
+        });
+        var eligible = sorted.filter(function (d) { return likelyFor(d); });
+        el("personal-eligible").innerHTML = eligible.length
+          ? eligible.map(function (d) { return gapRow(d, likelyFor(d)); }).join("")
+          : "<p class=\"small\">No category can be marked likely from a saved score alone. " +
+            "Recalculate with your current answers so your Canadian experience, French and " +
+            "nomination answers are saved with the score.</p>";
+        el("personal-categories").innerHTML = sorted.map(function (d) {
+          return gapRow(d, null);
+        }).join("");
+        section.style.display = "";
       }
     } catch (e) {}
   });

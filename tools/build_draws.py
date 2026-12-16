@@ -24,14 +24,22 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "draws.js"
 RECENT_COUNT = 25
 
-# Pool distribution bands as labelled on IRCC's rounds page (dd1..dd16).
+# Pool distribution bands (dd1..dd17 in IRCC's feed). The feed carries two
+# aggregate bands — dd3 = 451–500 total and dd9 = 401–450 total — whose
+# 10-point sub-bands follow them (dd4..dd8 and dd10..dd14 respectively).
+# Only the finest non-overlapping bands are baked here, so the counts sum
+# exactly to the published pool total (dd18); verified against IRCC's
+# rounds page and CIC News' 2026-12-13 distribution table on 2026-12-16.
+# The previous mapping mislabelled dd9..dd17 (it treated dd9 as a fine
+# band, shifted dd10..dd16 down by one range, and dropped dd17 = 0–300
+# into an "other" residual) — the displayed bars never reconciled.
 POOL_BANDS = [
-    ("601–1200", "dd1"), ("501–600", "dd2"), ("451–500", "dd3"),
+    ("601–1200", "dd1"), ("501–600", "dd2"),
     ("491–500", "dd4"), ("481–490", "dd5"), ("471–480", "dd6"),
-    ("461–470", "dd7"), ("451–460", "dd8"), ("401–450", "dd9"),
-    ("391–400", "dd10"), ("381–390", "dd11"), ("371–380", "dd12"),
-    ("361–370", "dd13"), ("351–360", "dd14"), ("301–350", "dd15"),
-    ("0–300", "dd16"),
+    ("461–470", "dd7"), ("451–460", "dd8"),
+    ("441–450", "dd10"), ("431–440", "dd11"), ("421–430", "dd12"),
+    ("411–420", "dd13"), ("401–410", "dd14"),
+    ("351–400", "dd15"), ("301–350", "dd16"), ("0–300", "dd17"),
 ]
 
 VERSION_SUFFIX = re.compile(r",?\s*\d{4}-Version\s*\d+\s*$")
@@ -99,14 +107,14 @@ def main() -> int:
     if total:
         bands = [{"label": label, "count": num(latest.get(key))} for label, key in POOL_BANDS]
         band_sum = sum(b["count"] or 0 for b in bands)
-        other = num(latest.get("dd17")) or 0
         pool = {
             "asOn": latest.get("drawDistributionAsOn"),
             "total": total,
             "bands": bands,
-            # dd17 is an unlabelled residual in the feed; kept explicit so the
-            # numbers on the page always reconcile with the official total.
-            "otherBands": other if band_sum + other == total else total - band_sum,
+            # The finest bands above sum to the published total; any
+            # residual (feed changes) stays explicit so the page numbers
+            # always reconcile with the official total.
+            "otherBands": total - band_sum,
         }
 
     data = {

@@ -45,7 +45,17 @@
 
 <noscript><div class="noscript-note">The draw tables on this page are rendered with JavaScript from IRCC's published data, so they cannot be shown without it. See <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html" rel="noopener">IRCC's rounds of invitations page</a> for the official results.</div></noscript>
 
-<div class="disclaimer" id="score-hook" style="display:none"></div>
+<section class="card" id="personal-section" style="display:none">
+  <h2>Your score, your pool position, your categories</h2>
+  <p class="small">One view built from the last score you calculated on this device (stored only in your browser, never transmitted), the latest pool distribution published by IRCC, and the most recent cutoff in every category. Occupation categories (STEM, healthcare, trades and similar) are shown for everyone — whether you qualify for one depends on your actual occupation and work history, which this site does not ask for.</p>
+  <div id="personal-summary"></div>
+  <div id="personal-pool"></div>
+  <h3>Your likely categories — gap to the latest cutoff</h3>
+  <div id="personal-eligible"></div>
+  <h3>Every category — gap to the latest cutoff</h3>
+  <div id="personal-categories"></div>
+  <p class="small">Pool position is an estimate: IRCC publishes only score-range counts, so candidates inside your own range are assumed to be spread evenly across it. The range shown is the exact bound — at least the candidates in higher ranges are ahead of you, and at most everyone in your range could be. <a href="../">Recalculate or try improvements</a>.</p>
+</section>
 
 <section class="card">
   <h2>Latest cutoff by category</h2>
@@ -84,7 +94,7 @@
   <h2>Who is in the pool</h2>
   <p class="small" id="pool-meta"></p>
   <div id="pool-bars"></div>
-  <p class="small">Distribution of candidates by CRS score range, as published by IRCC with the latest round. Ranges 451–500 are also broken into 10-point bands.</p>
+  <p class="small">Distribution of candidates by CRS score range, as published by IRCC with the latest round, shown in the finest non-overlapping ranges IRCC publishes (10-point ranges between 401 and 500) — the ranges sum to the pool total above.</p>
 </section>
 
 <div class="ad-slot" data-ad-slot="draws-below" aria-hidden="true">Advertisement</div>
