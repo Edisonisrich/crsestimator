@@ -167,6 +167,14 @@ def main():
                 ok = False
         check(ok, "verification data parses: 15 unique cases, IG-634 published 634 vs expected 584")
 
+    # 7d. old-vs-new takeover section (COMPETITORS.md §6 item 5): the guide
+    #     carries the dedicated 1,200 vs 1,270 comparison so old-grid pages
+    #     ranking on long-tail queries are answered on this page.
+    guide_html = (ROOT / "crs-calculator-guide" / "index.html").read_text(encoding="utf-8")
+    for phrase in ['id="old-vs-new"', "1,200 vs 1,270", "Old grid", "New grid",
+                   "scores exactly the same under both grids"]:
+        check(phrase in guide_html, f"guide old-vs-new section contains: {phrase!r}")
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"
