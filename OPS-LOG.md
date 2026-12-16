@@ -1,5 +1,18 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 21:25 CST — §6 item 8 step 3 DONE — Australia validation pass (published worked examples)
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild. (Direct curl timed out this run; verified via browser fetch of the official feed.)
+- Item: §6 item 8 step 3 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — validation pass.
+- Sources (all read live this run, ≥2 required, 3 used): Settlica calculator page "The Same Profile Under Both Points Tests" (5 profiles), CCL Ready guide "Two worked examples" (2), A2Z NAATI calculator page "Worked examples" (3) — 10 published examples reproduced as cases S1–S5 / C1–C2 / A1–A3 in `australia/tests.js`, with per-case source notes and encoding notes (e.g. master's = bachelor-or-higher in both tables).
+- Bug found & fixed: case S2 (partner with competent English, no degree) initially failed — `partnerNew` in `australia/au-points.js` mapped partnerEnglish only for superior/proficient/none, so "competent" indexed undefined and returned undefined/NaN for the new total and 0 instead of 5 for the current total path expectation. Fix: "competent" now maps to the competent-or-less column (index 2) in the new matrix. This is exactly the class of bug the validation pass exists to catch.
+- Verification: `node australia/tests.js` **14/14 PASS** (was 4/4); `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS.
+- IndexNow: NOT submitted — no live page changed (AU page is staging/noindex; engine file is not linked from live pages yet).
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 step 4 — placement decision gate (section on crsestimator.com vs own domain/subdomain; no domain purchase without explicit approval).
+
 ## 2026-12-16 20:25 CST — §6 item 8 step 2 DONE — Australia calculator page skeleton (staging)
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
 - Item: §6 item 8 step 2 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — calculator page skeleton.

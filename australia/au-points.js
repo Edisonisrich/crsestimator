@@ -96,7 +96,10 @@ function partnerCurrent(p) {
 function partnerNew(p) {
   if (p.partnerStatus === "single" || p.partnerStatus === "citizen-pr") return 20;
   const degree = { doctorate: [20, 15, 10], bachelor: [15, 10, 5], none: [10, 5, 0] }[p.partnerDegree || "none"];
-  const idx = { superior: 0, proficient: 1, none: 2 }[p.partnerEnglish || "none"];
+  // New-table columns are Superior / Proficient / Competent-or-less, so
+  // "competent" maps to the same column as "none" (found by validation
+  // case S2, 2026-12-16: previously it indexed undefined and returned NaN).
+  const idx = { superior: 0, proficient: 1, competent: 2, none: 2 }[p.partnerEnglish || "none"];
   return degree[idx];
 }
 

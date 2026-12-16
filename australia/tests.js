@@ -49,6 +49,90 @@ const cases = [
     // new:     16 age + 40 eng + 20 emp + 50 edu + 20 single = 146
     expect: { current: 110, new: 146 },
   },
+  // --- Step 3 validation pass (2026-12-16): published worked examples ---
+  // Reproduced verbatim from >=2 independent sources (three used).
+  // Settlica calculator page, "The Same Profile Under Both Points Tests"
+  // (settlica.com/en/tools/australia-points-calculator/, read 2026-12-16):
+  {
+    name: "S1 Settlica: 30 prof bachelor 5y abroad single 189",
+    profile: { age: 30, english: "proficient", overseasExpYears: 5, australianExpYears: 0,
+      employmentMonths: 60, employmentSkillLevel: 1, education: "bachelor",
+      partnerStatus: "single", visa: "189" },
+    expect: { current: 75, new: 112 },
+  },
+  {
+    name: "S2 Settlica: 35 superior bachelor 8y abroad partner competent/no-degree",
+    profile: { age: 35, english: "superior", overseasExpYears: 8, australianExpYears: 0,
+      employmentMonths: 96, employmentSkillLevel: 1, education: "bachelor",
+      partnerStatus: "partner", partnerDegree: "none", partnerEnglish: "competent", visa: "189" },
+    // Current: partner competent English = 5. New: competent-or-less column = 0 for no-degree.
+    expect: { current: 80, new: 104 },
+  },
+  {
+    name: "S3 Settlica: 41 prof doctorate 3y abroad+3y AU partner skilled degree+proficient",
+    profile: { age: 41, english: "proficient", overseasExpYears: 3, australianExpYears: 3,
+      employmentMonths: 72, employmentSkillLevel: 1, education: "doctorate",
+      partnerStatus: "skilled", partnerDegree: "bachelor", partnerEnglish: "proficient", visa: "189" },
+    expect: { current: 70, new: 108 },
+  },
+  {
+    name: "S4 Settlica: 26 competent AU bachelor PY no work single",
+    profile: { age: 26, english: "competent", overseasExpYears: 0, australianExpYears: 0,
+      employmentMonths: 0, employmentSkillLevel: 1, education: "bachelor",
+      australianStudy: true, professionalYear: true,
+      partnerStatus: "single", visa: "189" },
+    expect: { current: 65, new: 85 },
+  },
+  {
+    name: "S5 Settlica: 38 competent AU trade 8y AU Skill Level 3 single",
+    profile: { age: 38, english: "competent", overseasExpYears: 0, australianExpYears: 8,
+      employmentMonths: 96, employmentSkillLevel: 3, education: "trade",
+      partnerStatus: "single", visa: "189" },
+    expect: { current: 65, new: 46 },
+  },
+  // CCL Ready guide, "Two worked examples"
+  // (cclready.com.au/guides/new-points-test-2027, read 2026-12-16):
+  {
+    name: "C1 CCLReady: 30 prof bachelor 3y overseas SL1 CCL single 189",
+    profile: { age: 30, english: "proficient", overseasExpYears: 3, australianExpYears: 0,
+      employmentMonths: 36, employmentSkillLevel: 1, education: "bachelor",
+      communityLanguage: true, partnerStatus: "single", visa: "189" },
+    expect: { current: 75, new: 117 },
+  },
+  {
+    name: "C2 CCLReady: 38 superior bachelor 8y AU SL1 PY CCL single",
+    profile: { age: 38, english: "superior", overseasExpYears: 0, australianExpYears: 8,
+      employmentMonths: 96, employmentSkillLevel: 1, education: "bachelor",
+      professionalYear: true, communityLanguage: true,
+      partnerStatus: "single", visa: "189" },
+    expect: { current: 100, new: 121 },
+  },
+  // A2Z NAATI calculator page, "Worked examples"
+  // (a2znaati.com/new-points-test-calculator, read 2026-12-16):
+  {
+    name: "A1 A2Z: 27 prof bachelor 3y overseas CCL single 189 engineer",
+    profile: { age: 27, english: "proficient", overseasExpYears: 3, australianExpYears: 0,
+      employmentMonths: 36, employmentSkillLevel: 1, education: "bachelor",
+      communityLanguage: true, partnerStatus: "single", visa: "189" },
+    expect: { current: 75, new: 125 },
+  },
+  {
+    name: "A2 A2Z: 38 superior master 6y partner bachelor+proficient 190 Group 3 nurse",
+    profile: { age: 38, english: "superior", overseasExpYears: 6, australianExpYears: 0,
+      employmentMonths: 72, employmentSkillLevel: 1, education: "bachelor",
+      partnerStatus: "skilled", partnerDegree: "bachelor", partnerEnglish: "proficient",
+      visa: "190", stateGroup: 3 },
+    // "master's" encodes as bachelor-or-higher in both tables (15 current / 20 new)
+    expect: { current: 85, new: 121 },
+  },
+  {
+    name: "A3 A2Z: 43 prof AU diploma 2y AU SL2 AU study CCL single 491 Group 5",
+    profile: { age: 43, english: "proficient", overseasExpYears: 0, australianExpYears: 2,
+      employmentMonths: 24, employmentSkillLevel: 2, education: "diploma",
+      australianStudy: true, communityLanguage: true,
+      partnerStatus: "single", visa: "491", stateGroup: 5 },
+    expect: { current: 75, new: 99 },
+  },
 ];
 
 let fails = 0;
