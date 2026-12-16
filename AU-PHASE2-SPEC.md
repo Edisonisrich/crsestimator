@@ -1,7 +1,7 @@
 # Phase 2 — Australia dual-system points tool: spec & skeleton record
 
 - Queue source: COMPETITORS.md §5 / §6 item 8; BUILD.md item 8. **Hard deadline: live before the 2027-04 SkillSelect EOI wave** (EOI updates for the new test open 2027-04-02), otherwise deprioritise.
-- Status 2026-12-16: **step 1 (skeleton) done** — dual-system engine + hand-computed tests in `australia/` (staging only: not linked from the live site, not in the sitemap). Remaining steps below.
+- Status 2026-12-16: **steps 1–2 done** — dual-system engine + hand-computed tests, and the calculator page skeleton at `australia/index.html` (staging: noindex, not linked from the live site, not in the sitemap; one form → both totals + per-part diff table; conditional wording for the two unpublished instruments baked in and guarded by `check.py` check 7f). Remaining steps below.
 
 ## The two tables (verified 2026-12-16)
 
@@ -37,7 +37,7 @@ Cross-checked this run across five independent reproductions of the new Schedule
 
 ## Remaining steps (one verifiable step per ops-loop run)
 
-2. Calculator page skeleton (staging path, noindex, not in sitemap): one form → both totals side by side + per-part diff table; conditional wording for the two unknown instruments baked into the copy.
+2. ~~Calculator page skeleton (staging path, noindex, not in sitemap): one form → both totals side by side + per-part diff table; conditional wording for the two unknown instruments baked into the copy.~~ **DONE 2026-12-16 (ops loop 20:25 run)** — `australia/index.html` + `australia/au-page.js`; DOM-stub smoke: 11 diff rows rendered, default profile totals 55 current / 72 new reconcile by hand.
 3. Validation pass: reproduce published worked examples from ≥2 independent AU sources as additional test cases (the fleet's ground-truth discipline, cf. the CRS 15).
 4. Placement decision gate (needs a user-visible decision only if it costs money): section on crsestimator.com vs its own domain/subdomain. No domain purchase without explicit approval.
 5. Go-live gate: publish + sitemap + IndexNow **before 2027-04-02**; after 2027-07-01, evaluate an invitation-rounds tracker (AU draws analogue — the unoccupied position identified in COMPETITORS.md §5).

@@ -1,5 +1,21 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 20:25 CST — §6 item 8 step 2 DONE — Australia calculator page skeleton (staging)
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
+- Item: §6 item 8 step 2 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — calculator page skeleton.
+- Changes:
+  - `australia/index.html` (new, staging): `noindex, nofollow`, not linked from any live page, not in sitemap. One form covering both tables' inputs (age/English/visa/education, employment split into current-test years + new-test months×skill-level, partner status/degree/English, state group) → both totals side by side + 11-row per-part difference table; removed items (specialist education, Professional Year) shown explicitly so the diff reconciles. Conditional wording baked in: priority skills = "if your occupation is on the priority skills list" + "not been published yet"; nomination = "if your state is in Group N" + "No state or territory has been assigned to a group yet"; pass mark 65 both tables with the "not directly comparable" caveat. No consent/analytics loader on the staging page.
+  - `australia/au-page.js` (new): form → `AU_POINTS.scoreBoth` → live totals + diff rendering.
+  - `check.py`: new check 7f guards the staging page (exists, noindex, both conditional phrases, not-in-sitemap).
+  - `AU-PHASE2-SPEC.md`: status updated to steps 1–2 done.
+- Verification: `node tests/cases.js` 15/15 PASS; `node australia/tests.js` 4/4 PASS; `python3 check.py` all PASS (incl. new 7f). Node DOM-stub smoke: 11 diff rows rendered; default profile (30, competent, bachelor, single, 189) totals 55 current / 72 new, reconciled by hand against the engine parts. Live verification after push (below).
+- IndexNow: NOT submitted — staging noindex page, per spec.
+- Bing: site verified; pages/traffic APIs returned empty arrays again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 step 3 — validation pass: reproduce published worked examples from ≥2 independent AU sources as additional test cases.
+
 ## 2026-12-16 19:25 CST — §6 item 8 STARTED — Phase 2 Australia dual-system skeleton (step 1)
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
 - Item: §6 item 8 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8) — Phase 2 Australia tool, step 1 of the staged plan in `AU-PHASE2-SPEC.md`: dual-system engine skeleton. Hard deadline stands: live before the 2027-04-02 SkillSelect EOI wave.

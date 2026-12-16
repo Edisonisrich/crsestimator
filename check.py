@@ -187,6 +187,22 @@ def main():
                    "French-Language%20proficiency"]:
         check(phrase in fr_html, f"french guide contains: {phrase!r}")
 
+    # 7f. Australia Phase 2 staging page (COMPETITORS.md §6 item 8, step 2):
+    #     exists, is noindex, carries the conditional wording for the two
+    #     unpublished instruments, and is NOT in the sitemap / PAGES list.
+    au_html_path = ROOT / "australia" / "index.html"
+    check(au_html_path.is_file(), "AU staging page exists: australia/index.html")
+    if au_html_path.is_file():
+        au_html = au_html_path.read_text(encoding="utf-8")
+        for phrase in ['content="noindex, nofollow"',
+                       "If your occupation is on the priority skills list",
+                       "not been published yet",
+                       "If your state is in Group",
+                       "No state or territory has been assigned to a group yet",
+                       "not directly comparable"]:
+            check(phrase in au_html, f"AU staging page contains: {phrase!r}")
+        check("/australia/" not in sitemap, "AU staging page not in sitemap")
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

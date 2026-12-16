@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia Points Calculator — Current vs 2027 New Test (Preview)</title>
+<meta name="description" content="Preview: score one profile under both Australian skilled migration points tables — the current Schedule 6D and the new test applying to applications lodged from 1 July 2027.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Australia Points Calculator — Current vs 2027 New Test (Preview)">
+<meta property="og:description" content="One profile, both totals side by side, with a per-part difference table. Preview build — not yet linked or indexed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crsestimator.com/australia/">
+<meta property="og:site_name" content="CRS Estimator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Australia Points Calculator — Current vs 2027 (Preview)">
+<meta name="twitter:description" content="One profile scored under both Australian points tables, side by side.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Australia Points Calculator — Current vs 2027 New Test (Preview)", "url": "https://crsestimator.com/australia/", "description": "Staging preview of a dual-system Australian skilled migration points calculator: current Schedule 6D vs the points test applying from 1 July 2027 (F2026L01742)."}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../"><svg width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="12" fill="#22304a"/><rect x="12" y="40" width="9" height="12" fill="#ffffff"/><rect x="27" y="30" width="9" height="22" fill="#ffffff"/><rect x="42" y="18" width="9" height="34" fill="#d80621"/></svg>CRS <span>Estimator</span></a>
+    <nav class="main">
+      <a href="../">Canada calculator</a>
+      <a href="../express-entry-draws/">Draws</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head">
+  <h1>Australia points: current test vs the 2027 new test</h1>
+  <p>Australia is replacing its skilled migration points test. Applications lodged <strong>up to 30 June 2027</strong> use the current Schedule 6D; applications lodged <strong>from 1 July 2027</strong> use the new test made by the Migration Amendment (Points Test Reform) Regulations 2026 (F2026L01742). Enter one profile below and see both totals side by side, part by part.</p>
+  <p class="small">Preview build: this page is not linked from the rest of the site and is excluded from search indexes while two parts of the new test are still unpublished (see the notes under the form). The pass mark is 65 points under both tables — but the totals are <strong>not directly comparable</strong>: the new table awards more points for the same profile in several parts, so a higher new-test total does not by itself mean a better chance of invitation.</p>
+</div>
+
+<noscript><div class="noscript-note">This calculator runs entirely in your browser with JavaScript, so it cannot score a profile without it. The official points table is published by the Department of Home Affairs.</div></noscript>
+
+<form id="au-form">
+  <fieldset>
+    <legend>1 · You</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-age">Age</label>
+        <input type="number" id="f-age" name="age" inputmode="numeric" min="18" max="44" value="30">
+        <p class="hint">Points are assessed at the time of invitation. Applicants must be under 45.</p>
+      </div>
+      <div>
+        <label class="fl" for="f-english">English language ability</label>
+        <select id="f-english" name="english">
+          <option value="competent" selected>Competent</option>
+          <option value="proficient">Proficient</option>
+          <option value="superior">Superior</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-visa">Visa subclass</label>
+        <select id="f-visa" name="visa">
+          <option value="189" selected>189 — Skilled Independent (no nomination)</option>
+          <option value="190">190 — Skilled Nominated (state nomination)</option>
+          <option value="491">491 — Skilled Work Regional (state nomination)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-education">Highest qualification</label>
+        <select id="f-education" name="education">
+          <option value="doctorate">Doctorate</option>
+          <option value="bachelor" selected>Bachelor degree or higher</option>
+          <option value="diploma">Australian diploma</option>
+          <option value="trade">Australian trade qualification</option>
+          <option value="assessing">Qualification recognised by the assessing authority</option>
+          <option value="none">None of the above</option>
+        </select>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="f-priority" name="prioritySkills"> <span><strong>Priority skills (new test only, conditional).</strong> If your occupation is on the priority skills list, the new test awards 50 points for this part. That list has <strong>not been published yet</strong> — no occupation list exists as of December 2026, so treat any total that includes these 50 points as conditional, not confirmed.</span></label>
+    <label class="check"><input type="checkbox" id="f-specialist" name="specialistEducation"> <span>Specialist education qualification (Australian STEM research master&rsquo;s or doctorate) — current test only; this item is <strong>removed</strong> in the new test.</span></label>
+    <label class="check"><input type="checkbox" id="f-austudy" name="australianStudy"> <span>Australian study requirement met</span></label>
+    <label class="check"><input type="checkbox" id="f-regional" name="regionalStudy"> <span>Study in regional Australia — under the new test this counts only for subclasses 190 and 491, not 189.</span></label>
+    <label class="check"><input type="checkbox" id="f-ccl" name="communityLanguage"> <span>Credentialled community language (CCL) qualification</span></label>
+    <label class="check"><input type="checkbox" id="f-py" name="professionalYear"> <span>Professional Year completed in Australia — current test only; this item is <strong>removed</strong> in the new test.</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>2 · Skilled employment</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-overseas">Overseas skilled employment (years, last 10 years)</label>
+        <input type="number" id="f-overseas" name="overseasExpYears" inputmode="numeric" min="0" max="10" value="0">
+        <p class="hint">Current test only: overseas and Australian years are scored separately, capped at 20 points combined.</p>
+      </div>
+      <div>
+        <label class="fl" for="f-australian">Australian skilled employment (years, last 10 years)</label>
+        <input type="number" id="f-australian" name="australianExpYears" inputmode="numeric" min="0" max="10" value="0">
+      </div>
+      <div>
+        <label class="fl" for="f-months">Employment in your nominated (or a closely related) occupation — months in the last 10 years</label>
+        <input type="number" id="f-months" name="employmentMonths" inputmode="numeric" min="0" max="120" value="0">
+        <p class="hint">New test only: a single threshold. 24 months or more scores; extra years add nothing. Australian and overseas employment count the same.</p>
+      </div>
+      <div>
+        <label class="fl" for="f-skill">Skill level of that occupation (ANZSCO)</label>
+        <select id="f-skill" name="employmentSkillLevel">
+          <option value="1" selected>Skill Level 1</option>
+          <option value="2">Skill Level 2</option>
+          <option value="0">Skill Level 3–5 / not applicable</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3 · Partner and nomination</legend>
+    <div class="grid">
+      <div>
+        <label class="fl" for="f-pstatus">Partner status</label>
+        <select id="f-pstatus" name="partnerStatus">
+          <option value="single" selected>I have no partner (single)</option>
+          <option value="citizen-pr">My partner is an Australian citizen or permanent resident</option>
+          <option value="partner">My partner is applying with me (same subclass, under 45, not a citizen/PR)</option>
+          <option value="skilled">My partner is applying with me and has a skills assessment (current-test skilled partner)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-pdegree">Partner&rsquo;s highest degree (new test)</label>
+        <select id="f-pdegree" name="partnerDegree">
+          <option value="doctorate">Doctorate</option>
+          <option value="bachelor">Bachelor degree or higher</option>
+          <option value="none" selected>No degree</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-penglish">Partner&rsquo;s English (new test matrix; current test: competent or above earns 5)</label>
+        <select id="f-penglish" name="partnerEnglish">
+          <option value="superior">Superior</option>
+          <option value="proficient">Proficient</option>
+          <option value="competent">Competent</option>
+          <option value="none" selected>Below competent / no test</option>
+        </select>
+      </div>
+      <div>
+        <label class="fl" for="f-group">State group for nomination (new test, conditional)</label>
+        <select id="f-group" name="stateGroup">
+          <option value="1">If your state is in Group 1 — 5 points</option>
+          <option value="2">If your state is in Group 2 — 10 points</option>
+          <option value="3" selected>If your state is in Group 3 — 15 points</option>
+          <option value="4">If your state is in Group 4 — 20 points</option>
+          <option value="5">If your state is in Group 5 — 25 points</option>
+        </select>
+        <p class="hint">No state or territory has been assigned to a group yet — the grouping instrument has not been made as of December 2026. Read the new-test nomination points as &ldquo;if your state is in Group N&rdquo;, never as a fact about a specific state. Under the current test, nomination is a flat 5 points (190) or 15 points (491).</p>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<section class="card" aria-live="polite">
+  <h2>Your two totals</h2>
+  <div class="table-scroll">
+  <table class="breakdown">
+    <thead><tr><th>Part</th><th>Current test (lodged to 30 Jun 2027)</th><th>New test (lodged from 1 Jul 2027)</th><th>Difference</th></tr></thead>
+    <tbody id="au-body"></tbody>
+    <tfoot><tr class="section"><td>Total (pass mark 65 under both)</td><td id="au-total-current">–</td><td id="au-total-new">–</td><td id="au-total-diff">–</td></tr></tfoot>
+  </table>
+  </div>
+  <p class="small">Totals are not directly comparable across the two tables: the new test reweights almost every part. Items marked &ldquo;removed&rdquo; score under the current test only. Priority-skills and state-group points are conditional on instruments that have not been published yet, as described above.</p>
+</section>
+
+<section class="card">
+  <h2>What is not known yet</h2>
+  <ul class="tight">
+    <li><strong>Priority skills list.</strong> The new test gives 50 points if your occupation is listed, but the instrument listing those occupations has not been made. This page models it as a yes/no question and labels the points conditional; it does not invent a list.</li>
+    <li><strong>State groups.</strong> Nomination points under the new test run from 5 to 25 depending on which group (1–5) the nominating state is placed in. No assignments have been published, so this page asks which group to assume instead of naming states.</li>
+    <li><strong>Pass mark.</strong> The pass mark stays at 65 points in the law as made. Whether invitation scores settle higher under the new table will only be known once invitations are issued under it.</li>
+  </ul>
+  <p class="small">Sources: Migration Amendment (Points Test Reform) Regulations 2026 (F2026L01742), registered 15 December 2026; current Schedule 6D points table as published by the Department of Home Affairs. This site is not affiliated with the Australian Government. Scores are unofficial estimates, not migration advice.</p>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="../">Canada CRS calculator</a>
+      <a href="../express-entry-draws/">Express Entry draws</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+    <p>CRS Estimator is an independent, privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada, IRCC, or the Australian Government. Scores are unofficial estimates, not immigration advice.</p>
+  </div>
+</footer>
+<script src="./au-points.js"></script>
+<script src="./au-page.js"></script>
+</body>
+</html>
