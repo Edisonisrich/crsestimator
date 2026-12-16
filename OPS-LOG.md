@@ -1,5 +1,17 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 22:25 CST — §6 item 8 step 4 DONE — Australia placement decision gate
+- Draw check: IRCC feed fetched live this run (HTTP 200) — latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), 460 rounds total, matching baked data — no new draw, no rebuild.
+- Item: §6 item 8 step 4 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — placement decision gate.
+- Decision (full record in `AU-PLACEMENT-DECISION.md`): **publish as a section at crsestimator.com/australia/** — $0, staging skeleton already at that path, inherits existing Pages/consent/GA4/Adsterra/ops wiring, and is the only option whose remaining work is the go-live gate alone before the 2027-04-02 deadline. Subdomain rejected (splits a 1-day-old domain's authority, extra project wiring, no user benefit). Own domain **deferred, not rejected**: revisit only on sustained AU traffic, an approved AU rounds tracker, or a brand-confusion signal — and any purchase still needs explicit user approval. No money spent this run.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS.
+- IndexNow: NOT submitted — no live page changed (decision is a repo document; AU page remains staging/noindex).
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 step 5 — go-live gate (publish + sitemap + IndexNow before 2027-04-02). Timing note: go-live is deadline-driven, not urgent this week; interim loop runs should watch for the reg 2.29 / reg 2.30 instruments and otherwise stay quiet.
+
 ## 2026-12-16 21:25 CST — §6 item 8 step 3 DONE — Australia validation pass (published worked examples)
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild. (Direct curl timed out this run; verified via browser fetch of the official feed.)
 - Item: §6 item 8 step 3 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — validation pass.
