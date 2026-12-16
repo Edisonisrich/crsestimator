@@ -1,5 +1,19 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 17:25 CST — §6 item 6 COMPLETE — French-language draws guide
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
+- Item: §6 item 6 (COMPETITORS.md §4 gap 5 / §6 item 6) — French-category guide page, English-written per spec.
+- Changes (commit 58e8c89):
+  - `french-language-draws/index.html` (new): the NCLC 7-in-all-four-abilities category requirement; cutoff record baked from the site's own draw data (13 French rounds in 2026, cutoffs 382–435, 66,500 invitations; latest #455 Nov 25 cutoff 401 vs CEC #458 at 550 and PNP #457 at 688/717 invitations — one initially-drafted PNP invitation figure was caught against the baked data and corrected before publish); the three-way points payoff (second-language ≤24, Section D 50/25, category access) with the engine-computed worked example 355 → 417 at NCLC 7 / 429 at NCLC 9; full TEF Canada (Équivalence ancien score — with the explicit warning not to use Score /699) and TCF Canada NCLC 4–10 conversion tables, cross-checked across multiple independent reproductions of IRCC's “Language test results” tables; realistic-prep section; FAQ JSON-LD. Deep link into the draws tracker pre-filtered to the French category (`?category=French-Language%20proficiency`).
+  - Inbound links: improve-guide §2 and CRS-guide Section D now link to the guide; footers of both pages add it; `check.py` adds the page to PAGES (sitemap now 9 URLs) + check 7e asserting the requirement phrase, both tables' NCLC 7 rows and the filtered-draws link stay present.
+- Verification: `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS. Live: https://crsestimator.com/french-language-draws/ 200 with the new H1 and tables, live sitemap includes the URL, live improve page serves the new links.
+- IndexNow: submitted the new page + improve + guide pages — api.indexnow.org 200, Bing 200, Yandex 200.
+- Bing: site verified; pages/crawl APIs returned empty arrays again (site launched 2026-12-15) — recorded as “no data yet”, not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next §6 item: 7 PNP draws feasibility assessment; then Phase 2 Australia dual-system tool (hard deadline: live before 2027-04).
+
 ## 2026-12-16 16:25 CST — §6 item 5 COMPLETE — 1,200 vs 1,270 takeover section
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data (460 rounds) — no new draw, no rebuild.
 - Item: §6 item 5 (COMPETITORS.md §4 gap 6 / §6 item 5) — after queue (a)–(d) finished last run, this is the next §6 priority.
