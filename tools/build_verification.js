@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+/*
+ * Bake the public verification data (assets/verification.js) from the
+ * ground-truth test cases in tests/cases.js.
+ *
+ * The verification page re-runs the live scoring engine (engine/crs.js)
+ * in the visitor's browser against the profiles baked here and compares
+ * the output with the published expected figures, case by case. This
+ * script is the only place the human-readable profile summaries live;
+ * the profiles, sources, notes and expected figures themselves come
+ * straight from tests/cases.js so the public page can never drift from
+ * the test suite.
+ *
+ * Usage: node tools/build_verification.js
+ * Exit 1 if the cases do not reproduce their expected figures (the same
+ * assertion node tests/cases.js makes), so a broken engine cannot bake
+ * a verification page that claims success.
+ */
+"use strict";
+
+var fs = require("fs");
+var path = require("path");
+
+var ROOT = path.resolve(__dirname, "..");
+var OUT = path.join(ROOT, "assets", "verification.js");
+
+var CRS = require(path.join(ROOT, "engine", "crs.js"));
+var suite = require(path.join(ROOT, "tests", "cases.js"));
+var CASES = suite.CASES;
+var KNOWN_MISMATCH = suite.KNOWN_MISMATCH;
+
+/* Concise, human-readable profile summaries for the public table.
+ * Written from each case's full note in tests/cases.js; keep them in
+ * sync when a case changes. */
+var SUMMARIES = {
+  "RL-EX1": "Single, 29, master's, CLB 9 in all abilities, 3 years foreign work, no Canadian work",
+  "RL-EX2": "Couple, 31, bachelor's, CLB 8, 1 year Canadian + 1–2 years foreign work; spouse bachelor's / CLB 7; 1–2-year Canadian credential",
+  "RL-EX3": "Single, 35, master's, CLB 9, 1 year Canadian + 3 years foreign work, job offer at the 2× wage level",
+  "RL-T04": "Scored as single (spouse not accompanying), 25, master's, CLB 10, 3 years foreign work, job offer at 1.3×, sibling in Canada",
+  "RL-T05": "Single, 29, PhD, English CLB 10/8/8/6, 5 years Canadian work incl. 24 months at 2×, job offer at 1.3×",
+  "RL-T06": "Single, 29, master's, CLB 9, job offer at 1.3×, sibling in Canada, 3+ year Canadian credential, provincial nomination",
+  "RL-T07": "Single, 33, bachelor's, French CLB 8 as first language, English CLB 8 as second, 1 year Canadian work",
+  "RL-T08": "Single, 38, bachelor's, French CLB 7 as first language, English CLB 9/9/9/4 as second, 1 year Canadian work",
+  "RL-T09": "Couple, maximum profile: 25, PhD, CLB 10 plus French CLB 9 as second language, 5 years Canadian work incl. 24 months at 2×, 3 years foreign work; spouse PhD / CLB 9 / 5 years Canadian work",
+  "RL-T10": "Single, 30, master's, CLB 10, 3 years Canadian work incl. 12 months at 1.3×, 3 years foreign work, certificate of qualification",
+  "RL-T11": "Single, 36, secondary school, CLB 6/6/5/5, 2 years Canadian + 3 years foreign work, certificate of qualification",
+  "RL-T12": "Couple, 41, bachelor's, CLB 8/8/7/7, 2 years foreign work; spouse PhD with no language test; sibling in Canada",
+  "PC-EX1": "Couple, 34, master's, CLB 8, 2 years Canadian + 3 years foreign work; spouse bachelor's / CLB 7 / 1 year Canadian work",
+  "FB-576": "Single, 28, two or more credentials, CLB 10/10/9/9, 2 years Canadian work incl. 12 months at 1.5×, 1 year foreign work, job offer at 1.5×, 1–2-year Canadian credential",
+  "IG-634": "Single, 29, master's, CLB 10, 2 years Canadian work incl. 12 months at 2×, 3+ year Canadian credential — as narrated: no foreign work, no certificate, no job offer"
+};
+
+function engineOutput(profile) {
+  var r = CRS.scoreProfile(profile);
+  return { A: r.A.total, B: r.B.total, C: r.C.total, D: r.D.total, total: r.total };
+}
+
+function main() {
+  var failures = [];
+  var baked = CASES.map(function (c) {
+    var id = c[0], source = c[1], note = c[2], profile = c[3], expected = c[4];
+    if (!SUMMARIES[id]) failures.push(id + ": missing summary");
+    var got = engineOutput(profile);
+    var matches = ["A", "B", "C", "D", "total"].every(function (k) { return got[k] === expected[k]; });
+    if (!matches) failures.push(id + ": engine " + JSON.stringify(got) + " != expected " + JSON.stringify(expected));
+    var entry = {
+      id: id,
+      source: source,
+      summary: SUMMARIES[id] || "",
+      note: note,
+      profile: profile,
+      expected: expected
+    };
+    if (KNOWN_MISMATCH[id]) {
+      entry.published = KNOWN_MISMATCH[id].published;
+      entry.mismatchReason = KNOWN_MISMATCH[id].reason;
+    }
+    return entry;
+  });
+
+  if (failures.length) {
+    console.error("build_verification: FAILED\n" + failures.join("\n"));
+    process.exit(1);
+  }
+
+  var data = {
+    bakedAt: new Date().toISOString().slice(0, 10),
+    grid: "IRCC CRS criteria in force since November 3, 2026 (maximum 1,270)",
+    criteriaUrl: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html",
+    criteriaVerified: "December 15, 2026",
+    cases: baked
+  };
+
+  fs.writeFileSync(OUT,
+    "/* Baked verification cases — generated by tools/build_verification.js\n" +
+    " * from tests/cases.js. Do not edit by hand; re-run the build script. */\n" +
+    "window.CRS_VERIFICATION = " + JSON.stringify(data, null, 1) + ";\n",
+    "utf8");
+  console.log("wrote " + OUT + ": " + baked.length + " cases, all reproduce their expected figures");
+}
+
+main();

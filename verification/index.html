@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Verify This CRS Calculator — 15 Published Cases, Reproduced Live</title>
+<meta name="description" content="Every CRS score on this site comes from an engine checked against 15 published results from IRCC's official tool and two independent calculators. This page re-runs those cases live in your browser: inputs, published figures and engine output, side by side — including the one documented source error.">
+<link rel="canonical" href="https://crsestimator.com/verification/">
+<meta property="og:title" content="How We Verify This CRS Calculator — 15 Published Cases, Reproduced Live">
+<meta property="og:description" content="Inputs, published figures and live engine output for all 15 ground-truth cases — 14 exact matches and one documented source error, disclosed in full.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crsestimator.com/verification/">
+<meta property="og:site_name" content="CRS Estimator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How We Verify This CRS Calculator — 15 Published Cases">
+<meta name="twitter:description" content="Inputs, published figures and live engine output for all 15 ground-truth cases — 14 exact matches and one documented source error.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "How We Verify This CRS Calculator — 15 Published Cases, Reproduced Live", "url": "https://crsestimator.com/verification/", "description": "Public, reproducible verification of the CRS Estimator scoring engine against 15 published ground-truth cases from IRCC's official tool and two independent calculators.", "isPartOf": {"@type": "WebSite", "name": "CRS Estimator", "url": "https://crsestimator.com/"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../"><svg width="27" height="27" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="12" fill="#22304a"/><rect x="12" y="40" width="9" height="12" fill="#ffffff"/><rect x="27" y="30" width="9" height="22" fill="#ffffff"/><rect x="42" y="18" width="9" height="34" fill="#d80621"/></svg>CRS <span>Estimator</span></a>
+    <nav class="main">
+      <a href="../">Calculator</a>
+      <a href="../express-entry-draws/">Draws</a>
+      <a href="../high-wage-occupations/">High-wage jobs</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="./" aria-current="page">Verification</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head">
+  <h1>How We Verify This Calculator — 15 Published Cases, Reproduced Live on This Page</h1>
+  <p>Most CRS calculators ask you to trust a claim (“tested against the official tool”). This page is the test itself: it runs the same scoring engine the <a href="../">calculator</a> uses, in your browser, against 15 documented profiles whose results were published by IRCC's official tool or by independent calculators — and shows the inputs, the published figures, and the engine's live output side by side.</p>
+  <p class="small" id="verif-meta">Loading verification data…</p>
+</div>
+
+<noscript><div class="noscript-note">The live check on this page runs the scoring engine with JavaScript, so it cannot run without it. The same cases can be run from the command line with <strong>node tests/cases.js</strong> in the site's source repository, and the method is summarised on the <a href="../about/">About page</a>.</div></noscript>
+
+<section class="card">
+  <h2>The live result</h2>
+  <p id="verif-summary" aria-live="polite">Running the 15 cases through the scoring engine…</p>
+  <ul class="tight">
+    <li><strong>Built from the source.</strong> Every points table in the engine was transcribed from IRCC's official page, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html" rel="noopener">“Express Entry: Comprehensive Ranking System (CRS) criteria”</a>, for the grid in force since November 3, 2026 (maximum 1,270).</li>
+    <li><strong>Compared against published results, not our own expectations.</strong> The expected figures below are the subtotals those sources published. Where a source's one-line description omitted an input that its own published subtotals require, the case note in the test suite says so explicitly — those inferences are flagged, not hidden.</li>
+    <li><strong>One exception, disclosed in full.</strong> Case IG-634's published transferability subtotal (100) is arithmetically impossible from its narrated inputs under IRCC's own tables. We publish the case anyway, with the reasoning — see the note below the table.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>All 15 cases — inputs, expected figures, live engine output</h2>
+  <p class="small">Sections: <strong>A</strong> core human capital · <strong>B</strong> spouse factors · <strong>C</strong> skill transferability · <strong>D</strong> additional points. “Expected” is the validated figure for the stated inputs; for IG-634 the originally published figure is shown separately because it differs.</p>
+  <div class="table-scroll">
+  <table class="draws">
+    <thead><tr><th>Case &amp; source</th><th>Profile (summary)</th><th>Expected A · B · C · D · Total</th><th>Engine output (live)</th><th>Result</th></tr></thead>
+    <tbody id="verif-body"></tbody>
+  </table>
+  </div>
+  <p class="small">Profile summaries are condensed from the full case notes in the test suite, which flag every inferred input. The engine output column is computed when this page loads — it is not a stored screenshot or a typed-in claim.</p>
+</section>
+
+<section class="card">
+  <h2>The IG-634 case — the one published figure we do not reproduce</h2>
+  <p>IG-634 documents an official-tool run narrated in an RCIC walkthrough (November 3, 2026): single, 29, master's, CLB 10 in all abilities, 2 years of Canadian work including 12 months in a high-wage occupation, a 3+ year Canadian credential — and, as narrated, <strong>no foreign work experience and no certificate of qualification</strong>. The narration reports transferability (section C) of 100 and a total of 634.</p>
+  <p>Under IRCC's criteria, section C's education group is capped at 50 points, and the only other routes into section C are foreign work experience and a certificate of qualification — both absent from the narration. The narrated inputs therefore cannot produce a section C above 50, and the engine (like both independent calculators' printed tables) produces 50, for a total of 584. Restoring the evidently omitted input — 3 or more years of foreign work — reproduces the published 634 exactly. We classify this as an error in the source's narration, not in the scoring rules, and we keep the case in the suite so the disagreement stays visible rather than being quietly dropped.</p>
+</section>
+
+<section class="card">
+  <h2>What else was checked</h2>
+  <ul class="tight">
+    <li><strong>Table-by-table diff.</strong> Every points table in the engine (age, education, both language tables and caps, Labour Market Integration work-length and high-wage tiers, job-offer points, spouse factors, transferability groups and caps, additional points) was compared cell by cell against IRCC's criteria page and against the tables printed by two independent calculators. No cell disagrees.</li>
+    <li><strong>Internal consistency.</strong> The engine was run over 6,000 generated profiles: no section ever exceeds its cap, no total exceeds 1,270, and both theoretical maximum profiles (with and without a spouse) score exactly 1,270.</li>
+    <li><strong>Coverage.</strong> The 15 cases exercise the Labour Market Integration route choice in both directions, all three high-wage tiers (1.3× / 1.5× / 2×), the French bonus at both 25 and 50 points, the second-language cap, the section C and D caps (including the 600-point provincial nomination cap), spouse variants including a spouse with no language test, and the certificate-of-qualification language bands.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>What this verification does not prove — and the one open interpretation</h2>
+  <ul class="tight">
+    <li><strong>Reconstructed cases are weaker evidence.</strong> For several published table rows, only a one-line description was published; the profile was fitted so the engine reproduces the four published subtotals, with each inference flagged in the case note. The fully specified cases (RL-EX1, RL-T09, PC-EX1) and the factor-level breakdown case (FB-576) carry the most weight — and all of them match exactly.</li>
+    <li><strong>One interpretation remains open.</strong> IRCC's text on the high-wage bonus can be read two ways for profiles that mix wage tiers (for example, 6 months at ≥2× plus 6 months at ≥1.5×). We implement the cumulative reading — higher-tier months count toward the lower tiers' 12-month totals — which matches the criteria wording and the official tool's question phrasing. No published case distinguishes the two readings, so we flag it rather than claim it as settled.</li>
+    <li><strong>The official tool governs.</strong> This page shows our engine agrees with every reproducible published result we could find. It does not make this site official: only IRCC's tool at canada.ca produces the score tied to your real profile.</li>
+  </ul>
+  <p><a class="btn" href="../">Open the CRS calculator</a></p>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="../">Calculator</a>
+      <a href="../express-entry-draws/">Express Entry draws</a>
+      <a href="../high-wage-occupations/">High-wage occupations</a>
+      <a href="../how-to-improve-crs-score/">Improve your score</a>
+      <a href="../crs-calculator-guide/">How CRS works</a>
+      <a href="./">Verification</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
+    </nav>
+    <p>CRS Estimator is an independent, privately operated informational website. It is not affiliated with, endorsed by, or connected to the Government of Canada or IRCC. Scores are unofficial estimates, not immigration advice. Case data: published outputs of IRCC's official CRS tool and independent calculators, as cited per case.</p>
+  </div>
+</footer>
+<script src="../engine/crs.js"></script>
+<script src="../assets/verification.js"></script>
+<script src="../assets/verification-page.js"></script>
+<script src="../assets/consent.js"></script>
+</body>
+</html>

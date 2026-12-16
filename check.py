@@ -32,6 +32,7 @@ PAGES = [
     ("index.html", "/"),
     ("express-entry-draws/index.html", "/express-entry-draws/"),
     ("high-wage-occupations/index.html", "/high-wage-occupations/"),
+    ("verification/index.html", "/verification/"),
     ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
     ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
     ("about/index.html", "/about/"),
@@ -139,6 +140,32 @@ def main():
             except (ValueError, KeyError):
                 ok = False
         check(ok, "occupation data parses: 186 unique NOCs, tiers 31/89/66")
+
+    # 7c. baked verification data (queue item d): exactly the 15 ground-truth
+    #     cases from tests/cases.js, each reproducing its expected figures
+    #     under the real engine; IG-634 additionally carries its published
+    #     (source-error) figures.
+    ver_js = ROOT / "assets" / "verification.js"
+    check(ver_js.is_file(), "baked verification data exists: assets/verification.js")
+    if ver_js.is_file():
+        text = ver_js.read_text(encoding="utf-8")
+        m = re.search(r"window\.CRS_VERIFICATION = (\{.*\});\s*$", text, re.S)
+        ok = False
+        if m:
+            try:
+                data = json.loads(m.group(1))
+                cases = data["cases"]
+                ids = [c["id"] for c in cases]
+                ig = [c for c in cases if c["id"] == "IG-634"]
+                ok = (len(cases) == 15 and len(set(ids)) == 15
+                      and len(ig) == 1 and ig[0].get("published", {}).get("total") == 634
+                      and ig[0]["expected"]["total"] == 584
+                      and all(set(c["expected"]) == {"A", "B", "C", "D", "total"}
+                              and c["profile"] and c["summary"] for c in cases))
+                print(f"       verification cases: {len(cases)}")
+            except (ValueError, KeyError, TypeError):
+                ok = False
+        check(ok, "verification data parses: 15 unique cases, IG-634 published 634 vs expected 584")
 
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
