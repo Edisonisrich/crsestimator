@@ -66,18 +66,24 @@ def main() -> int:
         return 1
 
     def slim(r):
+        d = r["drawDate"]
         return {
             "number": num(r["drawNumber"]),
-            "date": r["drawDate"],
+            "date": d,
             "dateFull": r.get("drawDateFull", r["drawDate"]),
             "name": r["drawName"],
             "category": category_of(r["drawName"]),
             "invitations": num(r.get("drawSize")),
             "crs": num(r.get("drawCRS")),
             "cutOff": (r.get("drawCutOff") or "").strip() or None,
+            # CRS grid changed on 2026-11-03: max 1,200 before, 1,270 from
+            # that date (see BUILD.md / COMPETITORS.md). Label per draw so
+            # the full-history table can show old/new-system tags.
+            "system": "new" if d >= "2026-11-03" else "old",
         }
 
     recent = [slim(r) for r in rounds[:RECENT_COUNT]]
+    all_draws = [slim(r) for r in rounds]
 
     latest_by_category = []
     seen = set()
@@ -110,6 +116,7 @@ def main() -> int:
         "bakedAt": date.today().isoformat(),
         "latestDraw": slim(latest),
         "recentDraws": recent,
+        "allDraws": all_draws,
         "latestByCategory": latest_by_category,
         "pool": pool,
     }
@@ -123,6 +130,7 @@ def main() -> int:
     )
     print(f"wrote {OUT}: latest draw #{data['latestDraw']['number']} "
           f"({data['latestDraw']['date']}), {len(recent)} recent draws, "
+          f"{len(all_draws)} total draws, "
           f"{len(latest_by_category)} categories, pool total "
           f"{pool['total'] if pool else 'n/a'}")
     return 0

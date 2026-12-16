@@ -55,10 +55,26 @@
 </section>
 
 <section class="card">
-  <h2>Recent draws</h2>
+  <h2>All draws — full history since 2015</h2>
+  <p class="small">Every Express Entry round published by IRCC, newest first. Filter by category or by scoring system — the CRS grid changed on November 3, 2026 (maximum 1,200 points before that date, 1,270 from that date), and each row is labelled accordingly. Filters are reflected in the page URL, so a filtered view can be shared or bookmarked.</p>
+  <div class="draw-filters">
+    <div>
+      <label class="fl" for="filter-category">Category</label>
+      <select id="filter-category" name="category"><option value="">All categories</option></select>
+    </div>
+    <div>
+      <label class="fl" for="filter-system">Scoring system</label>
+      <select id="filter-system" name="system">
+        <option value="">Both systems</option>
+        <option value="new">New system · /1,270 (from Nov 3, 2026)</option>
+        <option value="old">Old system · /1,200 (before Nov 3, 2026)</option>
+      </select>
+    </div>
+  </div>
+  <p class="small" id="draws-count" aria-live="polite"></p>
   <div class="table-scroll">
   <table class="draws">
-    <thead><tr><th>Date</th><th>Round</th><th>Category</th><th>Invitations</th><th>CRS cutoff</th><th>Tie-breaking rule (UTC)</th></tr></thead>
+    <thead><tr><th>Date</th><th>Round</th><th>Category</th><th>System</th><th>Invitations</th><th>CRS cutoff</th><th>Tie-breaking rule (UTC)</th></tr></thead>
     <tbody id="draws-body"></tbody>
   </table>
   </div>

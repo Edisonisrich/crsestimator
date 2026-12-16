@@ -154,3 +154,10 @@ ul.tight li{margin:6px 0}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
+
+/* draws full-history filters (queue item a, 2026-12-16) */
+.draw-filters{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin:16px 0 4px}
+@media(max-width:640px){.draw-filters{grid-template-columns:1fr}}
+.sys-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sys-new{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #eccdd2}
+.sys-old{background:#eef1f6;color:var(--muted);border:1px solid var(--line)}
