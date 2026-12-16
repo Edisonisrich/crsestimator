@@ -1,5 +1,22 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 14:25 CST — Competitor queue (c) COMPLETE
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data — no new draw, no rebuild for draws.
+- Item: (c) searchable high-wage occupation list (186 occupations) — COMPETITORS.md §4 gap 2 / §6 item 3, BUILD.md item 8(c)
+- Source: IRCC official high-wage occupations page (canada.ca …/check-score/high-wage.html), fetched live this run; its 3 tables parse to exactly 31 (≥2×) + 89 (≥1.5×) + 66 (≥1.3×) = 186 distinct NOC codes — cross-checked against multiple independent reproductions of the same IRCC list found in search (all report 31/89/66).
+- Changes (commit 078e4d3):
+  - `tools/build_occupations.py` (new): parses the IRCC page's three tables into `assets/occupations.js`; hard-fails unless the parse yields exactly 31/89/66 = 186 unique NOCs, so a changed IRCC page cannot silently bake a partial list. Points per tier baked from the CRS criteria: experience (12+ mo) +70/+40/+20, job offer 100/70/50.
+  - `high-wage-occupations/index.html` (new): explanation + points table, search box (NOC code or title), tier filter, live count, full 186-row table; search/filter state reflected in the URL (`?q=` / `?tier=`) for sharing, mirroring the draws page.
+  - Calculator linkage (both ways): each row's “Calculate with this offer →” opens the calculator with `?f-offer=<tier>` preselected (calculator already reads f-offer from its URL); calculator section 4, the CRS guide and the improve guide now link to the list; nav/footer links added on calculator, draws, guide and improve pages.
+  - `check.py`: new page added to PAGES (sitemap now 7 URLs) + new check that baked occupation data parses to 186 unique NOCs with tiers 31/89/66.
+- Verification: `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS; Node DOM-stub smoke: 186 rows initially, search “engineer” → 20 rows, tier 2× → 31 rows, URL sync and f-offer link present. Live: https://crsestimator.com/high-wage-occupations/ 200 with new heading, live occupations.js contains 186 entries, homepage serves the new links, live sitemap includes the new URL.
+- IndexNow: submitted https://crsestimator.com/high-wage-occupations/ — api.indexnow.org 200, Bing 200, Yandex 200.
+- Bing: site verified; crawl/pages/traffic APIs all returned empty arrays again (site launched 2026-12-15) — recorded as “no data yet”, not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next queue item: (d) public verification page.
+
 ## 2026-12-16 12:25 CST — Competitor queue (a) COMPLETE
 - Item: (a) draws page full history + category filters + old/new-system labels + shareable URL
 - Source: COMPETITORS.md §6 item 1 / §4 gap 1, BUILD.md item 8(a)
