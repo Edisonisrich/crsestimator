@@ -33,6 +33,7 @@ PAGES = [
     ("express-entry-draws/index.html", "/express-entry-draws/"),
     ("high-wage-occupations/index.html", "/high-wage-occupations/"),
     ("verification/index.html", "/verification/"),
+    ("french-language-draws/index.html", "/french-language-draws/"),
     ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
     ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
     ("about/index.html", "/about/"),
@@ -174,6 +175,17 @@ def main():
     for phrase in ['id="old-vs-new"', "1,200 vs 1,270", "Old grid", "New grid",
                    "scores exactly the same under both grids"]:
         check(phrase in guide_html, f"guide old-vs-new section contains: {phrase!r}")
+
+    # 7e. French-category guide (COMPETITORS.md §6 item 6): the page carries
+    #     the NCLC 7 requirement, the latest French draw figures baked from
+    #     the draw data, and both IRCC conversion tables' NCLC 7 rows.
+    fr_html = (ROOT / "french-language-draws" / "index.html").read_text(encoding="utf-8")
+    for phrase in ["NCLC 7 or higher in every French ability",
+                   "Équivalence ancien score",
+                   "207–232", "249–279", "310–348",
+                   "453–498", "458–502",
+                   "French-Language%20proficiency"]:
+        check(phrase in fr_html, f"french guide contains: {phrase!r}")
 
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
