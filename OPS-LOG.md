@@ -1,5 +1,20 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 19:25 CST — §6 item 8 STARTED — Phase 2 Australia dual-system skeleton (step 1)
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
+- Item: §6 item 8 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8) — Phase 2 Australia tool, step 1 of the staged plan in `AU-PHASE2-SPEC.md`: dual-system engine skeleton. Hard deadline stands: live before the 2027-04-02 SkillSelect EOI wave.
+- Research (live this run): the new Schedule 6D (F2026L01742, registered 2026-12-15, applies to 189/190/491 applications lodged from 2027-07-01) was cross-checked across five independent reproductions (Visa Plan, Visaology, Delta, RACC, No Worries Migration) — age/English/employment/education/partner/nomination figures agree. Confirmed still unpublished: the priority-skills occupation instrument (reg 2.29) and the state-group assignments (reg 2.30) — both are modelled as explicit conditional inputs, not guessed lists. Pass mark stays 65 (LIN 19/210).
+- Changes (this commit):
+  - `australia/au-points.js` (new, staging — not linked from the live site, not in sitemap): `scoreCurrent`/`scoreNew`/`scoreBoth` with per-part breakdowns; removed items (specialist education, Professional Year) score only under the current table; regional study excluded for 189 under the new table; new partner degree×English matrix; nomination = stateGroup × 5.
+  - `australia/tests.js` (new): 4 hand-computed cases — **4/4 PASS**. Case AU-2 caught a real input-encoding inconsistency in the current-table partner item; fixed in the engine before commit.
+  - `AU-PHASE2-SPEC.md` (new): both tables, sources, the three not-yet-knowable items, and the remaining staged steps (page skeleton → worked-example validation → placement gate → go-live before 2027-04-02).
+- Verification: `node australia/tests.js` 4/4 PASS; `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS. No live pages changed, so no IndexNow this run.
+- Bing: site verified; pages/crawl/traffic APIs returned empty arrays again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 step 2 — calculator page skeleton (staging, noindex) with both totals + per-part diff; PNP Alberta pilot stays queued behind Phase 2 per the item-7 verdict.
+
 ## 2026-12-16 17:25 CST — §6 item 6 COMPLETE — French-language draws guide
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), matching baked data (460 rounds) — no new draw, no rebuild.
 - Item: §6 item 6 (COMPETITORS.md §4 gap 5 / §6 item 6) — French-category guide page, English-written per spec.
