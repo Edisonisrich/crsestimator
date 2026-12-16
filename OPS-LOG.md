@@ -1,5 +1,19 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 16:25 CST — §6 item 5 COMPLETE — 1,200 vs 1,270 takeover section
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data (460 rounds) — no new draw, no rebuild.
+- Item: §6 item 5 (COMPETITORS.md §4 gap 6 / §6 item 5) — after queue (a)–(d) finished last run, this is the next §6 priority.
+- Changes (commit e6f7cf4):
+  - `crs-calculator-guide/index.html`: new dedicated section `#old-vs-new` — “1,200 vs 1,270: what actually changed on November 3, 2026” comparison table (maximum total, Section A maxima 500/460 → 570/530, standalone Canadian experience max 80/70 replaced by LMI max 150/140 with experience-or-job-offer route choice, high-wage points new, B/C/D caps unchanged at 40/100/600), plus the comparability note: a profile with no Canadian experience and no qualifying job offer scores exactly the same under both grids, and pre-Nov-3 draws are labelled old-system on the tracker so cutoffs are not compared across grids.
+  - `check.py`: new check 7d asserting the section and its key phrases stay on the guide page.
+- Verification: `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS. Live: https://crsestimator.com/crs-calculator-guide/ 200 and serves the new section heading.
+- IndexNow: submitted https://crsestimator.com/crs-calculator-guide/ — api.indexnow.org 200, Bing 200, Yandex 200.
+- Bing: site verified; traffic/pages/crawl APIs all returned empty arrays again (site launched 2026-12-15) — recorded as “no data yet”, not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next §6 items: 6 French-category guide; 7 PNP draws feasibility assessment; then Phase 2 Australia dual-system tool (hard deadline: live before 2027-04).
+
 ## 2026-12-16 15:25 CST — Competitor queue (d) COMPLETE — queue finished
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data (460 rounds) — no new draw, no rebuild for draws.
 - Item: (d) public verification page — COMPETITORS.md §4 gap 4 / §6 item 4, BUILD.md item 8(d). **This completes the four-item competitor attack queue (a)–(d).**
