@@ -94,3 +94,15 @@
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
 - Next queue item: (c) searchable high-wage occupation list (186 occupations).
+
+## 2026-12-16 18:25 CST — §6 item 7 COMPLETE — PNP draws feasibility assessment
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data (460 rounds) — no new draw, no rebuild.
+- Item: §6 item 7 (COMPETITORS.md §4 gap 3 / §6 item 7) — PNP draws feasibility assessment. **This completes the §6 competitor attack queue items 1–7; only item 8 (Phase 2 Australia) remains.**
+- Deliverable: `PNP-FEASIBILITY.md` — per-province official-source audit checked live this run (official pages fetched directly + tracker cross-checks).
+- Verdict: **Do NOT build all-province PNP coverage.** No provincial JSON feed exists — 8–10 bespoke scrapers; score grids are mutually incomparable (AAIP ~50–72, BC up to 200, Manitoba ~800+, Ontario new grid 75–97), inviting cross-grid comparison errors; schemas churn silently (Ontario closed streams June 2026, new grid Aug 2026). **Pilot = Alberta only** (single clean HTML table, Table 10, ~101 draws in 2026, latest Dec 1 min 57 / 480 invitations; low parse cost, weekly refresh, est. one ops-loop item to build), and only after the Phase 2 Australia skeleton is underway. BC = pilot #2 candidate (page fetch unreliable this run — incomplete transfer; "<5" censored counts, wage rounds with no score). Manitoba deferred (one WordPress post per draw, score often unpublished), Saskatchewan skipped (no scheduled EOI draws, last selection 2024-09-12 in PDF), remaining provinces/Quebec skipped.
+- Verification: `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS. No site pages changed, so no live-page verification or IndexNow this run (assessment is a repo document, not a published page).
+- Bing: site verified; pages/crawl APIs returned empty arrays again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 — Phase 2 Australia dual-system tool (hard deadline: live before 2027-04); PNP Alberta pilot queued behind it.
