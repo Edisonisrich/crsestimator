@@ -1,5 +1,22 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 15:25 CST — Competitor queue (d) COMPLETE — queue finished
+- Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data (460 rounds) — no new draw, no rebuild for draws.
+- Item: (d) public verification page — COMPETITORS.md §4 gap 4 / §6 item 4, BUILD.md item 8(d). **This completes the four-item competitor attack queue (a)–(d).**
+- Changes (commit c46e102):
+  - `tools/build_verification.js` (new): bakes `assets/verification.js` from `tests/cases.js` (profiles, sources, notes, expected figures come straight from the test suite so the public page cannot drift from it; the script hard-fails if any case stops reproducing its expected figures). Human-readable profile summaries live only in this script.
+  - `verification/index.html` (new): method, live-result summary, all-15-cases table (profile summary, expected A·B·C·D·Total, engine output computed live, result), full IG-634 disclosure section, table-diff + 6,000-profile consistency summary, and an explicit “what this does not prove” section (reconstruction caveat + the one open cumulative-tier interpretation).
+  - `assets/verification-page.js` (new): runs the real engine (`engine/crs.js`) in the visitor's browser against the baked cases — nothing on the page is a pre-computed claim; a broken engine would show as mismatches.
+  - Links: homepage accuracy paragraph + nav/footer, About validation section + nav/footer, and footers of draws / occupations / improve / guide pages now link to /verification/.
+  - `check.py`: new page added to PAGES (sitemap now 8 URLs) + new check that baked verification data parses to 15 unique cases with IG-634 published 634 vs expected 584.
+- Verification: `node tests/cases.js` 15/15 PASS; `python3 check.py` all PASS; Node DOM-stub smoke: 15 rows rendered, summary reads “15 of 15 cases reproduce the validated expected figures; 73 of 75 originally published figures match”. Live: https://crsestimator.com/verification/ 200 with new title, live verification.js serves the baked cases, live sitemap includes the new URL, homepage serves the new links.
+- IndexNow: submitted https://crsestimator.com/verification/ and https://crsestimator.com/ — api.indexnow.org 200, Bing 200, Yandex 200.
+- Bing: site verified; crawl/pages/traffic APIs all returned empty arrays again (site launched 2026-12-15) — recorded as “no data yet”, not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: queue (a)–(d) all complete — per BUILD.md item 8, next priorities are the remaining §6 items (5: 1,200 vs 1,270 takeover section; 6: French-category guide; 7: PNP draws feasibility) and Phase 2 Australia dual-system tool (hard deadline: live before 2027-04), otherwise BUILD.md Launch TODO small fixes.
+
 ## 2026-12-16 14:25 CST — Competitor queue (c) COMPLETE
 - Draw check: IRCC feed latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367; feed Last-Modified 2026-12-14), matching baked data — no new draw, no rebuild for draws.
 - Item: (c) searchable high-wage occupation list (186 occupations) — COMPETITORS.md §4 gap 2 / §6 item 3, BUILD.md item 8(c)
