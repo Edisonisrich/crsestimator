@@ -7,17 +7,28 @@ window.CRS_DRAWS = {
  "licence": "Open Government Licence – Canada",
  "bakedAt": "2026-12-16",
  "latestDraw": {
-  "number": 459,
-  "date": "2026-12-14",
-  "dateFull": "December 14, 2026",
-  "name": "Skilled Military Recruits, 2026-Version 1",
-  "category": "Skilled Military Recruits",
-  "invitations": 2,
-  "crs": 367,
-  "cutOff": "August 08, 2026 at 17:04:31 UTC",
+  "number": 460,
+  "date": "2026-12-16",
+  "dateFull": "December 16, 2026",
+  "name": "French-Language proficiency 2026-Version 2",
+  "category": "French-Language proficiency",
+  "invitations": 3000,
+  "crs": 424,
+  "cutOff": "November 30, 2026 at 16:33:44 UTC",
   "system": "new"
  },
  "recentDraws": [
+  {
+   "number": 460,
+   "date": "2026-12-16",
+   "dateFull": "December 16, 2026",
+   "name": "French-Language proficiency 2026-Version 2",
+   "category": "French-Language proficiency",
+   "invitations": 3000,
+   "crs": 424,
+   "cutOff": "November 30, 2026 at 16:33:44 UTC",
+   "system": "new"
+  },
   {
    "number": 459,
    "date": "2026-12-14",
@@ -281,20 +292,20 @@ window.CRS_DRAWS = {
    "crs": 523,
    "cutOff": "August 17, 2026 at 22:09:00 UTC",
    "system": "old"
-  },
-  {
-   "number": 435,
-   "date": "2026-08-17",
-   "dateFull": "August 17, 2026",
-   "name": "Provincial Nominee Program",
-   "category": "Provincial Nominee Program",
-   "invitations": 442,
-   "crs": 760,
-   "cutOff": "August 07, 2026 at 18:01:56 UTC",
-   "system": "old"
   }
  ],
  "allDraws": [
+  {
+   "number": 460,
+   "date": "2026-12-16",
+   "dateFull": "December 16, 2026",
+   "name": "French-Language proficiency 2026-Version 2",
+   "category": "French-Language proficiency",
+   "invitations": 3000,
+   "crs": 424,
+   "cutOff": "November 30, 2026 at 16:33:44 UTC",
+   "system": "new"
+  },
   {
    "number": 459,
    "date": "2026-12-14",
@@ -5358,6 +5369,17 @@ window.CRS_DRAWS = {
  ],
  "latestByCategory": [
   {
+   "number": 460,
+   "date": "2026-12-16",
+   "dateFull": "December 16, 2026",
+   "name": "French-Language proficiency 2026-Version 2",
+   "category": "French-Language proficiency",
+   "invitations": 3000,
+   "crs": 424,
+   "cutOff": "November 30, 2026 at 16:33:44 UTC",
+   "system": "new"
+  },
+  {
    "number": 459,
    "date": "2026-12-14",
    "dateFull": "December 14, 2026",
@@ -5399,17 +5421,6 @@ window.CRS_DRAWS = {
    "invitations": 600,
    "crs": 547,
    "cutOff": "December 02, 2025 at 16:52:51 UTC",
-   "system": "new"
-  },
-  {
-   "number": 455,
-   "date": "2026-11-25",
-   "dateFull": "November 25, 2026",
-   "name": "French-Language proficiency 2026-Version 2",
-   "category": "French-Language proficiency",
-   "invitations": 6000,
-   "crs": 401,
-   "cutOff": "September 12, 2026 at 21:59:55 UTC",
    "system": "new"
   },
   {
