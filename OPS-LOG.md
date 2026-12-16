@@ -1,5 +1,18 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-16 23:25 CST — NEW DRAW #460 published
+- Draw check: IRCC feed fetched live this run (HTTP 200) — **new draw #460 (2026-12-16, French-Language proficiency 2026-Version 2, cutoff 424, 3,000 invitations)**, 461 rounds total; baked data was #459 — rebuild triggered.
+- Changes (commit 8ec0d9a):
+  - `assets/draws.js`: regenerated via `tools/build_draws.py --feed` from the live feed — latest #460, 461 total draws, pool total 234,258 (bands sum exactly, otherBands 0; pool asOn unchanged).
+  - `french-language-draws/index.html`: guide figures that the new draw made stale were updated in the same commit — latest French round now #460 Dec 16 (424 · 3,000 invitations), 2026 French rounds 13 → 14, invitations 66,500 → 69,500, CEC gap wording ~150 → ~125 points (CEC #458 still 550).
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` 14/14 PASS; `python3 check.py` all PASS. Live: https://crsestimator.com/assets/draws.js serves #460, draws page 200, French guide serves the new #460 line.
+- IndexNow: submitted draws page + French guide — api.indexnow.org 200, Bing 200, Yandex 200.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Next: §6 item 8 step 5 go-live gate remains deadline-driven (before 2027-04-02), not urgent this week; interim runs watch for the reg 2.29 / reg 2.30 instruments and new draws.
+
 ## 2026-12-16 22:25 CST — §6 item 8 step 4 DONE — Australia placement decision gate
 - Draw check: IRCC feed fetched live this run (HTTP 200) — latest still #459 (2026-12-14, Skilled Military Recruits, cutoff 367), 460 rounds total, matching baked data — no new draw, no rebuild.
 - Item: §6 item 8 step 4 (COMPETITORS.md §5 / §6 item 8, BUILD.md item 8; plan in `AU-PHASE2-SPEC.md`) — placement decision gate.
