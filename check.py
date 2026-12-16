@@ -31,6 +31,7 @@ LASTMOD = "2026-12-15"
 PAGES = [
     ("index.html", "/"),
     ("express-entry-draws/index.html", "/express-entry-draws/"),
+    ("high-wage-occupations/index.html", "/high-wage-occupations/"),
     ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
     ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
     ("about/index.html", "/about/"),
@@ -116,6 +117,28 @@ def main():
             except (ValueError, KeyError):
                 ok = False
         check(ok, "draw data parses with a latest draw")
+
+    # 7b. baked high-wage occupation data (queue item c): exactly the 186
+    #     IRCC occupations, split 31 / 89 / 66 across the three tiers.
+    occ_js = ROOT / "assets" / "occupations.js"
+    check(occ_js.is_file(), "baked occupation data exists: assets/occupations.js")
+    if occ_js.is_file():
+        text = occ_js.read_text(encoding="utf-8")
+        m = re.search(r"window\.CRS_OCCUPATIONS = (\{.*\});\s*$", text, re.S)
+        ok = False
+        if m:
+            try:
+                data = json.loads(m.group(1))
+                occs = data["occupations"]
+                tiers = {}
+                for o in occs:
+                    tiers[o["tier"]] = tiers.get(o["tier"], 0) + 1
+                ok = (len(occs) == 186 and tiers == {"2x": 31, "1.5x": 89, "1.3x": 66}
+                      and len({o["noc"] for o in occs}) == 186)
+                print(f"       occupations: {len(occs)}, tiers {tiers}")
+            except (ValueError, KeyError):
+                ok = False
+        check(ok, "occupation data parses: 186 unique NOCs, tiers 31/89/66")
 
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
