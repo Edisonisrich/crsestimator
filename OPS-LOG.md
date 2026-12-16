@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-17 01:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: direct curl to IRCC feed timed out again (exit 28); verified via browser fetch of the official feed — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #460.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results current as of 2026-12-16 (auskingvisa, widen) confirm neither list has been published and no such instrument was registered after F2026L01742. Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-17 00:25 CST — Quiet check: no new draw; AU instruments still unpublished
 - Draw check: direct curl to IRCC feed timed out (exit 28, as in earlier runs); verified via browser fetch of the official feed — latest still #460 (2026-12-16, French-Language proficiency, cutoff 424, 3,000 invitations), matching baked data (461 rounds) — no new draw, no rebuild. Live draws.js serves #460; draws page 200.
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — confirmed across multiple sources current as of 2026-12-16 (aussiemigrationguide, genuineanalysis, widen, iExcel all state no such instrument exists yet). Go-live gate (step 5) remains deadline-driven before 2027-04-02, not urgent this week; conditional wording on the staging page stays correct.
