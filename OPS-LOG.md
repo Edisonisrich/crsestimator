@@ -430,3 +430,12 @@
 - GSC: skipped per rule (device Chrome only, no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 04:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (462 rounds) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — sources current as of 2026-12-15/16 (auskingvisa: priority skills occupation list and state groupings "have not been published", checked every instrument registered after 2026-12-13; visaalliance: both "still to come", set later by separate instrument) confirm neither list has been published. Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
