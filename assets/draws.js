@@ -5,19 +5,30 @@ window.CRS_DRAWS = {
  "source": "https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json",
  "sourcePage": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
  "licence": "Open Government Licence – Canada",
- "bakedAt": "2026-12-16",
+ "bakedAt": "2026-12-17",
  "latestDraw": {
-  "number": 460,
-  "date": "2026-12-16",
-  "dateFull": "December 16, 2026",
-  "name": "French-Language proficiency 2026-Version 2",
-  "category": "French-Language proficiency",
-  "invitations": 3000,
-  "crs": 424,
-  "cutOff": "November 30, 2026 at 16:33:44 UTC",
+  "number": 461,
+  "date": "2026-12-17",
+  "dateFull": "December 17, 2026",
+  "name": "Researchers with Canadian Work Experience, 2026-Version 2",
+  "category": "Researchers with Canadian Work Experience",
+  "invitations": 500,
+  "crs": 518,
+  "cutOff": "October 6, 2026 at 16:31:49 UTC",
   "system": "new"
  },
  "recentDraws": [
+  {
+   "number": 461,
+   "date": "2026-12-17",
+   "dateFull": "December 17, 2026",
+   "name": "Researchers with Canadian Work Experience, 2026-Version 2",
+   "category": "Researchers with Canadian Work Experience",
+   "invitations": 500,
+   "crs": 518,
+   "cutOff": "October 6, 2026 at 16:31:49 UTC",
+   "system": "new"
+  },
   {
    "number": 460,
    "date": "2026-12-16",
@@ -281,20 +292,20 @@ window.CRS_DRAWS = {
    "crs": 382,
    "cutOff": "March 1, 2026 at 18:34:05 UTC",
    "system": "old"
-  },
-  {
-   "number": 436,
-   "date": "2026-08-18",
-   "dateFull": "August 18, 2026",
-   "name": "Canadian Experience Class",
-   "category": "Canadian Experience Class",
-   "invitations": 1000,
-   "crs": 523,
-   "cutOff": "August 17, 2026 at 22:09:00 UTC",
-   "system": "old"
   }
  ],
  "allDraws": [
+  {
+   "number": 461,
+   "date": "2026-12-17",
+   "dateFull": "December 17, 2026",
+   "name": "Researchers with Canadian Work Experience, 2026-Version 2",
+   "category": "Researchers with Canadian Work Experience",
+   "invitations": 500,
+   "crs": 518,
+   "cutOff": "October 6, 2026 at 16:31:49 UTC",
+   "system": "new"
+  },
   {
    "number": 460,
    "date": "2026-12-16",
@@ -5368,6 +5379,17 @@ window.CRS_DRAWS = {
   }
  ],
  "latestByCategory": [
+  {
+   "number": 461,
+   "date": "2026-12-17",
+   "dateFull": "December 17, 2026",
+   "name": "Researchers with Canadian Work Experience, 2026-Version 2",
+   "category": "Researchers with Canadian Work Experience",
+   "invitations": 500,
+   "crs": 518,
+   "cutOff": "October 6, 2026 at 16:31:49 UTC",
+   "system": "new"
+  },
   {
    "number": 460,
    "date": "2026-12-16",
