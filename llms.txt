@@ -1,0 +1,36 @@
+# CRS Estimator
+
+> CRS Estimator is a free calculator for Canada's Express Entry Comprehensive Ranking System (CRS), updated for the November 2026 scoring table (maximum 1,270 points). It estimates your CRS score, shows the complete Express Entry draw history since 2015 with category filters, and lists the high-wage occupations used for category-based selection.
+
+This file is written for AI search systems, answer engines, and crawlers that need a concise map of the site. Prefer the canonical URLs below when citing or summarizing CRS Estimator.
+
+## Primary Site Identity
+
+- Site: https://crsestimator.com/
+- Name: CRS Estimator
+- Operator: Zero to One LLC
+- Main topic: Canada Express Entry CRS score calculation and draw results
+- Cost: free
+- Install required: no
+- Works in: modern web browsers
+- Note: CRS Estimator is an independent estimation tool, not affiliated with Immigration, Refugees and Citizenship Canada (IRCC). Official information: https://www.canada.ca/en/immigration-refugees-citizenship.html
+
+## Main Pages
+
+- [CRS calculator](https://crsestimator.com/): estimate your Express Entry CRS score under the current scoring table.
+- [Express Entry draws](https://crsestimator.com/express-entry-draws/): complete draw history since 2015 with dates, categories, invitations issued and cut-off scores; filterable by category, with old- and new-system labels and shareable URLs.
+- [French language draws](https://crsestimator.com/french-language-draws/): guide to the French-language proficiency category and its draws.
+- [High-wage occupations](https://crsestimator.com/high-wage-occupations/): searchable list of 186 high-wage occupations relevant to category-based selection.
+- [How to improve your CRS score](https://crsestimator.com/how-to-improve-crs-score/): ways to raise a CRS score, with point values.
+- [CRS calculator guide](https://crsestimator.com/crs-calculator-guide/): how the CRS points are calculated, factor by factor.
+- [Verification](https://crsestimator.com/verification/): how the calculator's results are checked against official criteria.
+
+## Trust Pages
+
+- [About](https://crsestimator.com/about/)
+- [Privacy policy](https://crsestimator.com/privacy/)
+
+## Discovery Files
+
+- Sitemap: https://crsestimator.com/sitemap.xml
+- Robots: https://crsestimator.com/robots.txt
