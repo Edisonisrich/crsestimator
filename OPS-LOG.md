@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 07:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (racc crawled 2h ago: priority occupations and state groups "have not been released yet"; genuineanalysis crawled 4h ago: priority item "has no criteria yet", reg 2.29/2.30 instruments not made; iexcelgroup crawled 2h ago: priority instrument "has not yet been published"; globalmigrations crawled 3h ago: both instruments "have not been made"; deltaimmigration crawled 19h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 03:25 CST — Quiet check: no new draw; AU instruments still unpublished
 - Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 3h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13, none setting either list; aussiemigrationguide crawled 2h ago: both depend on instruments that "have not been made yet", priority "No such instrument exists yet"; deltaimmigration crawled 15h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
