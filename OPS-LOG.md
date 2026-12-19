@@ -1,5 +1,177 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-19 14:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (genuineanalysis crawled 3h ago: priority item "has no criteria yet", neither instrument made; deltaimmigration crawled 2h ago: priority instrument "has not been released yet", state groups instrument still to come; auskingvisa crawled 2h ago: checked every instrument registered after 2026-12-13, none setting either list; iexcelgroup crawled 1h ago: priority instrument "has not yet been published"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 11:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: direct curl to IRCC feed timed out (HTTP 000, as in some earlier runs); verified via browser fetch of the official feed (crawled <1 min before check) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (visaplan crawled 3h ago: both listed under "not yet set", priority instrument "has not been made"; globalmigrations crawled 2h ago: both instruments "have not been made"; genuineanalysis crawled <1h ago: priority item "has no criteria yet"; auskingvisa crawled <1h ago: priority list and state groupings "have not been published"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 10:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 4h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13, none setting either list; sivavisa crawled 1d ago: priority instrument "has not been published yet"; iexcelgroup crawled 1d ago: priority instrument "has not yet been published"; genuineanalysis crawled 4h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 09:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 3h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13, none setting either list; iexcelgroup crawled <1h ago: priority instrument "has not yet been published"; deltaimmigration crawled 16h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 08:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (visaplan crawled just now: both listed under "not yet set", priority instrument "has not been made"; scholarhub crawled 1d ago: priority list "has not been made", state instrument "has not been made"; deltaimmigration crawled 15h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 07:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: direct curl to IRCC feed timed out (HTTP 000, as in some earlier runs); verified via browser fetch of the official feed (crawled <1 min before check) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (southernstone crawled 2h ago: groups "have not been announced yet", priority list "has not been published yet"; auskingvisa crawled 1h ago: checked every instrument registered after 2026-12-13, none setting either list; deltaimmigration crawled 14h ago: priority instrument "has not been released yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 06:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled <1h ago: priority list and state groupings "have not been published"; deltaimmigration crawled 13h ago: priority instrument "has not been released yet", state groups "have not been published yet"; racc updated 1d ago: priority occupations and state groups "have not been released yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 05:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (racc updated 1d ago: priority occupations and state groups "have not been released yet"; auskingvisa crawled 7h ago: priority list and state groupings "have not been published"; iexcelgroup crawled 1d ago: priority instrument "has not yet been published"; genuineanalysis crawled 16h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 04:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (iexcelgroup crawled 4h ago: priority instrument "has not yet been published"; genuineanalysis crawled 1d ago: priority item "has no criteria yet", neither instrument made; deltaimmigration crawled 11h ago: priority instrument "has not been released yet", state groups "have not been published yet"; widen crawled <1h ago: both listed under instruments still to come / not set yet). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 03:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (aussiemigrationguide crawled 19h ago: both depend on instruments that have not been made yet, priority "No such instrument exists yet", state "no groupings have been published"; visaplan crawled 4h ago: both listed under "not yet set"; deltaimmigration crawled 10h ago: priority instrument "has not been released yet", state groups "have not been published yet"; auskingvisa crawled 5h ago: priority list and state groupings "have not been published"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+
+## 2026-12-19 02:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (genuineanalysis crawled 1d ago: priority item "has no criteria yet"; visaalliance crawled 3h ago: both listed under "still to come / set later"; alclawyers updated 18h ago, crawled 2h ago: both still to be set by future instruments; deltaimmigration crawled 9h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 01:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 3h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13, none setting either list; visaplan crawled 2h ago: both listed under "not yet set"; iexcelgroup crawled 1h ago: priority instrument "has not yet been published"; genuineanalysis crawled 12h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 00:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 2h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13, none setting either list; visaplan crawled 1h ago: both listed under "not yet set"; iexcelgroup crawled <1h ago: priority instrument "has not yet been published"; genuineanalysis crawled 11h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 23:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (iexcelgroup crawled 3h ago: priority instrument "has not yet been published"; visaplan crawled <1h ago: both listed under "not yet set"; deltaimmigration crawled 6h ago: priority instrument "has not been released yet", state groups "have not been published yet"; auskingvisa crawled 1h ago: checked every instrument registered after 2026-12-13, none setting either list). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 22:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (iexcelgroup crawled 2h ago: priority instrument "has not yet been published"; visaplan crawled 4h ago: both listed under "not yet set"; deltaimmigration crawled 5h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 21:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (visaplan crawled 3h ago: both listed under "not yet set", priority instrument "has not been made"; genuineanalysis crawled 8h ago: priority item "has no criteria yet"; iexcelgroup crawled 1h ago: priority instrument "has not yet been published"; auskingvisa crawled 10h ago: checked every instrument registered after 2026-12-13, none setting either list). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 20:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (deltaimmigration crawled 3h ago: priority instrument "has not been released yet", state groups "have not been published yet"; visaplan crawled 2h ago: both listed under "not yet set"; genuineanalysis crawled 7h ago: priority item "has no criteria yet"; aussiemigrationguide crawled 12h ago: both instruments "have not been made"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 19:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: direct curl to IRCC feed timed out (exit 28); verified via browser fetch of the official feed (crawled <1 min before check) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (auskingvisa crawled 8h ago: priority list and state groupings "have not been published", checked every instrument registered after 2026-12-13; visaplan crawled 1h ago: both listed under "not yet set"; genuineanalysis crawled 6h ago: priority item "has no criteria yet"; deltaimmigration: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-18 18:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (widen updated 2 days ago, crawled <1h ago: both listed under "Instruments still to come"; visaplan crawled <1h ago: priority skills "not yet set", state groups "have not yet been set"; iexcelgroup crawled 3h ago: priority instrument "has not yet been published"; genuineanalysis crawled 5h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-18 17:25 CST — Quiet check: no new draw; AU instruments still unpublished
 - Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (genuineanalysis crawled 4h ago: priority item "has no criteria yet", neither instrument made on registration day; iexcelgroup crawled 2h ago: priority instrument "has not yet been published"; deltaimmigration crawled <1h ago: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
@@ -553,6 +725,24 @@
 - AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — sources current as of 2026-12-15/16 (auskingvisa: priority skills occupation list and state groupings "have not been published", checked every instrument registered after 2026-12-13; visaalliance: both "still to come", set later by separate instrument) confirm neither list has been published. Go-live gate (step 5) remains deadline-driven before 2027-04-02.
 - Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
 - Bing: site verified; pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 12:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (iexcelgroup crawled 3h ago: priority instrument "has not yet been published"; visaplan crawled 4h ago: both listed under "not yet set", priority instrument "has not been made"; globalmigrations crawled 3h ago: both instruments "have not been made"; genuineanalysis crawled 1h ago: priority item "has no criteria yet"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-19 13:25 CST — Quiet check: no new draw; AU instruments still unpublished
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild. Live draws page 200 and live draws.js serves #461.
+- AU watch (§6 item 8 interim duty): reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (genuineanalysis crawled 2h ago: priority item "has no criteria yet", neither instrument made; iexcelgroup crawled <1h ago: priority instrument "has not yet been published"; deltaimmigration crawled 1h ago: priority instrument "has not been released yet", state groups "have not been published yet"; migrationburo crawled just now: priority instrument "has not yet been made", state groupings "have not yet been published"). Go-live gate (step 5) remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again (site launched 2026-12-15) — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-18: InIndex 0, CrawledPages 0, Code2xx 1.
 - GSC: skipped per rule (device Chrome only, no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
