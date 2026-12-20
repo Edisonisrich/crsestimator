@@ -219,4 +219,10 @@ list below.
    改編 items (verification try-it samples on the homepage, static
    old/new worked comparison, pool-distribution weekly delta, AU
    side-by-side delta markers) are recorded in COMPETITORS.md §S2
-   and are not in this queue.
+   and are not in this queue. Of those: gap 5 (verification try-it
+   samples) — DONE 2026-12-20: `#try-it` section on index.html with
+   three published cases (RL-EX1 469, RL-EX2 412, FB-576 576) and
+   prefilled share links that reproduce them live, guarded by
+   `tests/try-it-samples.js` (3/3, parses the actual links and
+   re-runs the engine) and check.py §7k. Remaining 改編 backlog:
+   gaps 6–8.

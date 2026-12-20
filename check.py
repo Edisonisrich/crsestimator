@@ -271,6 +271,21 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7k. Try-it verification samples on the calculator page
+    #     (COMPETITORS.md §S2 gap 5, 改編): three published cases with
+    #     prefilled share links that reproduce them live, guarded by
+    #     tests that parse the actual links and re-run the engine.
+    for phrase in ['id="try-it"', "Check the engine yourself",
+                   "RL-EX1", "RL-EX2", "FB-576"]:
+        check(phrase in index_html, f"calculator try-it section contains: {phrase!r}")
+    proc = subprocess.run(["node", "tests/try-it-samples.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "try-it sample tests (node tests/try-it-samples.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "try-it sample links match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"
