@@ -206,6 +206,17 @@
       return "<div class=\"move\"><span>" + m.label + "</span><b>+" + fmt(m.delta) + "</b></div>";
     }).join("") : "<p class=\"small\">No single change improves this profile further — it is at or near the practical maximum for its factor combination.</p>";
 
+    // Per-skill marginal gains: +1 CLB/NCLC level in one first-language
+    // ability at a time, ranked high -> low (engine-computed, includes
+    // transferability knock-on effects).
+    var levelWord = p.firstLang.lang === "fr" ? "NCLC" : "CLB";
+    var gains = CRS.languageMarginalGains(p);
+    el("marginal-list").innerHTML = gains.length ? gains.map(function (g) {
+      var name = g.ability.charAt(0).toUpperCase() + g.ability.slice(1);
+      return "<div class=\"move\"><span>" + name + " " + levelWord + " " + g.from +
+             " → " + g.to + "</span><b>+" + fmt(g.delta) + "</b></div>";
+    }).join("") : "<p class=\"small\">Every first-language ability is already at " + levelWord + " 10 — no single-level language gain remains.</p>";
+
     try {
       var french7 = [p.firstLang, p.secondLang].some(function (e) {
         return e && e.lang === "fr" && ABILITIES.every(function (a) { return e.clb[a] >= 7; });

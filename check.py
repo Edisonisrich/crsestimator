@@ -253,6 +253,24 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7j. Per-skill marginal-gain table (COMPETITORS.md §S2 gap 4 /
+    #     BUILD.md item 9iv): the results render a ranked next-level table
+    #     computed by the engine's languageMarginalGains, and its tests pass.
+    check('id="marginal-list"' in index_html,
+          "calculator page contains the per-skill marginal-gain table")
+    check("languageMarginalGains" in engine_js,
+          "engine carries languageMarginalGains")
+    calc_js = (ROOT / "assets" / "calculator.js").read_text(encoding="utf-8")
+    check("languageMarginalGains" in calc_js,
+          "calculator UI renders marginal gains from the engine")
+    proc = subprocess.run(["node", "tests/marginal-gains.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "marginal-gain tests (node tests/marginal-gains.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "marginal-gain cases match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

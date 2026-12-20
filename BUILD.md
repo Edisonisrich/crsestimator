@@ -207,10 +207,15 @@ list below.
    the test selector now offers all five tests (French enables
    TEF/TCF), with per-test input ranges and defaults;
    `tests/language-conversions.js` covers 60 boundary cases (60/60),
-   guarded in check.py §7i; (iv) per-skill marginal-gain table in the
-   results: for each language ability, the total-score delta of +1
-   CLB/NCLC step, ranked high→low (VelaPrep's "next-level table";
-   our existing tryMove mechanism can compute this directly).
+   guarded in check.py §7i; (iv) ~~per-skill marginal-gain table in
+   the results~~ — DONE 2026-12-20: engine `CRS.languageMarginalGains`
+   re-scores the profile with one first-language ability raised a
+   single CLB/NCLC level (transferability knock-on included), ranked
+   high→low; rendered as the "Next level, skill by skill" table in
+   the results. `tests/marginal-gains.js` 3/3 (incl. the §S2 gap-4
+   worked example: Speaking 8→9 = +32 with 1 yr foreign work),
+   guarded in check.py §7j. Queue 9 is now complete; the 改編 items
+   in COMPETITORS.md §S2 (gaps 5–8) are the remaining backlog.
    改編 items (verification try-it samples on the homepage, static
    old/new worked comparison, pool-distribution weekly delta, AU
    side-by-side delta markers) are recorded in COMPETITORS.md §S2

@@ -449,10 +449,33 @@
     return r;
   }
 
+  /* --------------------------------- Per-skill marginal gains (next level)
+   * For each first-language ability below CLB/NCLC 10, the total-score
+   * delta of raising that one ability by exactly one level, everything
+   * else held constant — computed by re-scoring the cloned profile, so
+   * transferability and additional-points knock-on effects are included.
+   * Sorted high -> low (ties keep reading/writing/listening/speaking
+   * order). Abilities already at 10 are omitted. */
+  function languageMarginalGains(p) {
+    var base = scoreProfile(p).total;
+    var gains = [];
+    ABILITIES.forEach(function (a, idx) {
+      var cur = p.firstLang.clb[a] || 0;
+      if (cur >= 10) return;
+      var q = JSON.parse(JSON.stringify(p));
+      q.firstLang.clb[a] = cur + 1;
+      gains.push({ ability: a, order: idx, from: cur, to: cur + 1,
+                   delta: scoreProfile(q).total - base });
+    });
+    gains.sort(function (x, y) { return (y.delta - x.delta) || (x.order - y.order); });
+    return gains;
+  }
+
   var CRS = {
     ABILITIES: ABILITIES,
     EDU_LABELS: EDU_LABELS,
     scoreProfile: scoreProfile,
+    languageMarginalGains: languageMarginalGains,
     fsw67: fsw67,
     agePoints: agePoints,
     firstLangPointsPerAbility: firstLangPointsPerAbility,
