@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 14:55 CST — Competitor queue 9(ii) shipped: full points tables + worked examples on calculator page
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 1 / BUILD.md 9ii): added `#points-tables` section to index.html — full CRS tables (age, education incl. spouse-factor column, first/second language per ability, LMI length + high-wage/job-offer routes, transferability & additional-points summaries) plus four worked profiles scored by the real engine (Young graduate 404, Experienced professional 371, Canadian experience 502, French speaker 422). New `tests/worked-examples.js` reproduces all four (4/4); check.py §7h guards the section and totals.
+- Verification: `node tests/cases.js` 15/15 PASS; `node tests/worked-examples.js` 4/4 PASS; `node australia/tests.js` 14/14 PASS; `python3 check.py` all PASS. Live verification + IndexNow after push (recorded in commit follow-up below if needed).
+- Next in queue: 9(iii) PTE Core→CLB and TEF/TCF→NCLC raw-score conversion.
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked (BUILD.md queue section committed with this entry as it records 9i/9ii completion).
+
 ## 2026-12-20 13:55 CST — Quiet check: headers verified live; no new draw
 - Priority task (security headers): completed earlier today (commit 4f0b530). Re-verified this run: live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()); no CSP per fleet convention. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild, no IndexNow.

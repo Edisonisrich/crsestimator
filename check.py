@@ -218,6 +218,23 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7h. Points tables + worked examples on the calculator page
+    #     (COMPETITORS.md §S2 gap 1 / BUILD.md item 9ii): the page itself
+    #     carries the full CRS tables and four engine-scored profiles,
+    #     and the printed figures reproduce under the real engine.
+    for phrase in ['id="points-tables"', "Full CRS points tables",
+                   "Worked examples — scored by this site's engine",
+                   "<strong>404</strong>", "<strong>371</strong>",
+                   "<strong>502</strong>", "<strong>422</strong>"]:
+        check(phrase in index_html, f"calculator points tables contain: {phrase!r}")
+    proc = subprocess.run(["node", "tests/worked-examples.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "worked-example tests (node tests/worked-examples.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "worked examples match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

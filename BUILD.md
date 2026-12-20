@@ -176,3 +176,38 @@ list below.
    with PTE Core as the English test) are documented in
    `~/workspace/crs-prototype/VALIDATION.md` and covered by FAQ wording;
    revisit if IRCC's criteria page text changes.
+8. **Competitor teardown attack queue (2026-12-16, user-approved;
+   source: `COMPETITORS.md` in this repo)** — in order: (a) upgrade the
+   draws page to full history (back to 2015) with category filters,
+   old/new-system labels and shareable URLs — data is already in the
+   hourly bake pipeline, lowest risk, strongest SERP evidence;
+   (b) personalized chaining: one view combining the visitor's saved
+   score × pool rank × cut-off gap for their eligible categories;
+   (c) searchable high-wage occupation list (186 occupations);
+   (d) public verification page. NOTE: the "new-table speed" edge is
+   GONE (IRCC and 10+ tool sites caught up within six weeks) — do not
+   market on it. Phase 2 (Australia dual-system tool): AU law passed
+   2026-12-15, applies 2027-07-01, and Settlica has already shipped a
+   dual-system calculator — hard deadline: launch before the 2027-04
+   SkillSelect EOI wave, otherwise deprioritize.
+9. **Competitor-learning queue (2026-12-20, source: `COMPETITORS.md`
+   §S2 「本週競品對照（2026-12-20 續輪）」, verdict 學 items only)** —
+   in order: (i) ~~FSW 67-point eligibility grid~~ — DONE 2026-12-20
+   (commit b2e508d, FSW tests 6/6);
+   (ii) ~~full CRS points tables + engine-computed worked example
+   profiles on the calculator page itself~~ — DONE 2026-12-20:
+   `#points-tables` section on index.html (age / education / language /
+   LMI tables + transferability & additional-points summaries) with
+   four worked profiles (404 / 371 / 502 / 422) reproduced by
+   `tests/worked-examples.js` (4/4) and guarded in check.py §7h;
+   (iii) raw-score auto-conversion for all five accepted tests — add
+   PTE Core→CLB and TEF/TCF→NCLC tables (IRCC equivalency tables,
+   ≥2 boundary cases per test into `tests/`); today only IELTS GT and
+   CELPIP auto-convert; (iv) per-skill marginal-gain table in the
+   results: for each language ability, the total-score delta of +1
+   CLB/NCLC step, ranked high→low (VelaPrep's "next-level table";
+   our existing tryMove mechanism can compute this directly).
+   改編 items (verification try-it samples on the homepage, static
+   old/new worked comparison, pool-distribution weekly delta, AU
+   side-by-side delta markers) are recorded in COMPETITORS.md §S2
+   and are not in this queue.
