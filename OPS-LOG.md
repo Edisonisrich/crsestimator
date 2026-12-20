@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 15:55 CST — Competitor queue 9(iv) shipped: per-skill marginal-gain table (queue 9 complete)
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 4 / BUILD.md 9iv): engine `CRS.languageMarginalGains` re-scores the profile with one first-language ability raised a single CLB/NCLC level (transferability knock-on included), ranked high→low; results render a "Next level, skill by skill" table (`#marginal-list`). New `tests/marginal-gains.js` 3/3 — incl. the §S2 gap-4 worked example reproduced exactly (Speaking 8→9 = +32 with bachelor's + 1 yr foreign work: +8 core, +12 education transferability, +12 foreign-work transferability); check.py §7j guards it. BUILD.md item 9 queue (i–iv) is now complete; remaining backlog is the §S2 改編 items (gaps 5–8).
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node tests/language-conversions.js` 60/60; `node tests/marginal-gains.js` 3/3; `node tests/fsw-cases.js` 6/6; `node tests/worked-examples.js` 4/4; `node australia/tests.js` 14/14.
+- Post-deploy verification (same run): commit ddb73e8 pushed via local git SSH; live https://crsestimator.com/ serves `id="marginal-list"`, live engine/crs.js and assets/calculator.js both contain languageMarginalGains; IndexNow submitted for https://crsestimator.com/ — api.indexnow.org 200, Bing 200, Yandex 200.
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 15:25 CST — Competitor queue 9(iii) shipped: PTE Core + TEF/TCF raw-score conversion
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
