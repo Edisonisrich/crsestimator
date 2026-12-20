@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 11:55 CST — Quiet check: security headers verified live again; no new draw
+- Priority task (security headers): completed earlier today (commit 4f0b530). Re-verified this run: live `curl -sI https://crsestimator.com/` and `https://crsestimator.com/express-entry-draws/` both return all five headers exactly as specified (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()); no CSP per fleet convention. Priority segment closed.
+- Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- AU watch: reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still **not made** — search results crawled this run (iexcelgroup crawled <1h ago: priority instrument "has not yet been published"; genuineanalysis crawled 4h ago: priority item "has no criteria yet", state groups not set; deltaimmigration: priority instrument "has not been released yet", state groups "have not been published yet"; globalmigrations crawled 3h ago: both instruments "have not been made"). Go-live gate remains deadline-driven before 2027-04-02.
+- Verification: `node tests/cases.js` **15/15 PASS**; `node australia/tests.js` **14/14 PASS**; `python3 check.py` all PASS. No content change, so no IndexNow this run.
+- Bing/GSC: no change since 11:25 run (Bing pages API still no data yet, InIndex 0 as of 2026-12-19 crawl stats — not treated as a milestone change); GSC skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 11:25 CST — Quiet check: security headers re-verified live; no new draw
 - Priority task (security headers): already completed in the 10:55 CST run (commit 4f0b530, `_headers` at repo root). Re-verified this run: live `curl -sI https://crsestimator.com/` and `https://crsestimator.com/express-entry-draws/` both return all five headers exactly as specified (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()). No CSP per fleet convention. Priority segment now closed.
 - Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild.
