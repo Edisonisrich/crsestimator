@@ -1,5 +1,15 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 17:55 CST — Competitor §S2 gap 8 (改編) shipped: AU timeline axis + was→now delta markers (§S2 backlog complete)
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/, https://crsestimator.com/express-entry-draws/ and https://crsestimator.com/australia/ all return the five headers (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy), no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 8, 改編 — staging only, launch gate unchanged): /australia/ gained the three-piece presentation set from AU-PHASE2-SPEC.md — (1) dual totals side by side (already present), (2) per-part Difference column now carries ▲/▼ markers with the signed delta and the page spells out the "was X → Y" reading, (3) new #au-timeline section: 15–16 Dec 2026 law/Stage 1, April 2027 SkillSelect EOI updates (open 2027-04-02), 1 Jul 2027 new test applies. check.py §7f guards the timeline phrases, arrow markers, noindex and not-in-sitemap status. With this, the §S2 改編 backlog (gaps 5–8) is complete; remaining work is the gated AU go-live (before 2027-04-02) only.
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node australia/tests.js` 14/14; pool-delta, old-vs-new 2/2, fsw 6/6, language-conversions 60/60, marginal-gains 3/3, try-it 3/3, worked-examples 4/4 all PASS; JS syntax OK.
+- Post-deploy verification (same run): commit 4346e05 pushed via local git SSH; live https://crsestimator.com/australia/ serves id="au-timeline", "Timeline: today vs 2027" and "EOI updates open 2027-04-02"; live au-page.js contains the ▲ marker. IndexNow not submitted: the changed page is a noindex staging page deliberately excluded from indexes until the go-live gate — submitting it would contradict that gate.
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 17:25 CST — Competitor §S2 gap 7 (改編) shipped: pool-distribution delta
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy), no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild for draw content.
