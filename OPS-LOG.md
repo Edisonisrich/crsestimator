@@ -1,5 +1,13 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 12:25 CST — Quiet check: headers verified live; no new draw
+- Priority task (security headers): completed earlier today (commit 4f0b530). Re-verified this run: live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()); no CSP per fleet convention. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild, no IndexNow.
+- Verification: `node tests/cases.js` 15/15 PASS; `node australia/tests.js` 14/14 PASS; `python3 check.py` all PASS.
+- Bing/GSC: no change since 11:55 run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 11:55 CST — Quiet check: security headers verified live again; no new draw
 - Priority task (security headers): completed earlier today (commit 4f0b530). Re-verified this run: live `curl -sI https://crsestimator.com/` and `https://crsestimator.com/express-entry-draws/` both return all five headers exactly as specified (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()); no CSP per fleet convention. Priority segment closed.
 - Draw check: IRCC feed fetched live this run via direct curl (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
