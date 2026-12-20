@@ -935,3 +935,14 @@
 - GSC: skipped per rule (device Chrome only, no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-20 10:55 CST — Security headers completed (priority task)
+- Priority task from user (approved 2026-12-20 in main chat): added Cloudflare Pages `_headers` at repo root (commit 4f0b530, pushed via local git SSH) applying fleet-wide: Strict-Transport-Security: max-age=31536000; includeSubDomains, X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN, Referrer-Policy: strict-origin-when-cross-origin, Permissions-Policy: camera=(), microphone=(), geolocation=(). No CSP per fleet convention.
+- Verification before push: `python3 check.py` all PASS; `node tests/cases.js` 15/15 PASS; `node australia/tests.js` 14/14 PASS.
+- Verification after deploy: live `curl -sI https://crsestimator.com/` and `curl -sI https://crsestimator.com/express-entry-draws/` both return all five headers exactly as specified.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (latest #461, 462 total) — no new draw, no rebuild.
+- Bing: site verified (https://crsestimator.com/ in verified list); pages API returned empty array again — recorded as "no data yet", not 0 indexed. Crawl stats latest 2026-12-19: InIndex 0, CrawledPages 0, Code2xx 1.
+- GSC: skipped per rule (device Chrome only, no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement. GA4/Adsterra session/revenue not read this run.
+- No IndexNow this run: header-only change, no content page changed.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
