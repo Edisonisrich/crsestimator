@@ -8,6 +8,7 @@
   - UI: test selector gains PTE Core / TEF Canada / TCF Canada options; the selector is no longer disabled for French — English enables IELTS/CELPIP/PTE, French enables TEF/TCF, both keep direct CLB/NCLC entry. Per-test input ranges and CLB-7-ish defaults on mode switch; TEF hint warns to use the ancien-score column, not the /699 score.
   - Tests: new `tests/language-conversions.js` — 60 boundary cases (≥4 per new-test ability, plus IELTS/CELPIP regression) **60/60 PASS**; check.py §7i guards the selector options, engine exports and the conversion tests.
 - Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node tests/fsw-cases.js` 6/6; `node tests/worked-examples.js` 4/4; `node australia/tests.js` 14/14; JS syntax checked.
+- Post-deploy verification (same run): commit 3623c61 pushed via local git SSH; live https://crsestimator.com/ serves the new test options (`value="pte"`, `value="tef"`, `value="tcf"`), live engine/crs.js contains languageConvert (3 refs) and live calculator.js contains TEST_CFG (3 refs); IndexNow submitted for https://crsestimator.com/ — api.indexnow.org 200, Bing 200, Yandex 200.
 - Next in queue: 9(iv) per-skill marginal-gain table.
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
 - Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
