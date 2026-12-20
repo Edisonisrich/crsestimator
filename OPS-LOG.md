@@ -1,5 +1,14 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 16:25 CST — Competitor §S2 gap 5 (改編) shipped: try-it verification samples on calculator page
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 5, 改編): added `#try-it` section to index.html — three published verification cases (RL-EX1 469, RL-EX2 412, FB-576 576) shown with published A·B·C·D·Total alongside prefilled share links that reproduce each case live in the calculator (existing share-link serialization, CLB direct-entry mode); full 15-case method linked to /verification/. New `tests/try-it-samples.js` parses the actual links from index.html, rebuilds each profile the way calculator.js readProfile() does, and re-runs the engine — 3/3 match published subtotals; check.py §7k guards the section and tests. Remaining 改編 backlog: gaps 6–8.
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node tests/language-conversions.js` 60/60; `node tests/marginal-gains.js` 3/3; `node tests/fsw-cases.js` 6/6; `node tests/worked-examples.js` 4/4; `node tests/try-it-samples.js` 3/3; `node australia/tests.js` 14/14.
+- Post-deploy verification (same run): commit 744002a pushed via local git SSH; live https://crsestimator.com/ serves `id="try-it"`, "Try RL-EX1" and "Try FB-576"; IndexNow submitted for https://crsestimator.com/ — api.indexnow.org 200, Bing 200, Yandex 200.
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 15:55 CST — Competitor queue 9(iv) shipped: per-skill marginal-gain table (queue 9 complete)
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
