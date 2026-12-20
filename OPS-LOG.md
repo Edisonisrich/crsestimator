@@ -997,3 +997,16 @@
 - Bing/GSC: no milestone change; GSC skipped per rule (no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-20 14:25 CST — Competitor-learning queue item 9(i) DONE: FSW 67-point module live
+- Priority segment (security headers) re-verified closed this run: live headers on / and /express-entry-draws/ both return all five (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy); no CSP per fleet convention.
+- Draw check: IRCC feed fetched live (HTTP 200) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data (latest #461) — no new draw, no rebuild.
+- Queue advance (BUILD.md item 9(i); COMPETITORS.md §S2 gap 2, verdict 學 — the round's top "learn" item): FSW 67-point selection grid shipped on the calculator page.
+  - Engine: `CRS.fsw67(profile, extras)` in engine/crs.js — language (first per-ability 6/5/4 for CLB 9+/8/7, second +4 if all ≥CLB 5), education (IRCC R78 table: PhD 25 / master-prof 23 / two+ 22 / bachelor 21 / 2yr 19 / 1yr 15 / secondary 5), experience (Canada+abroad years: 1→9, 2–3→11, 4–5→13, 6+→15), age (18–35→12, −1/yr to 46), arranged employment 10, adaptability capped 10 (spouse language 5, principal study 5, spouse study 5, principal CA work 10, spouse CA work 5, arranged 5, relative 5). Below-CLB-7 first language flagged as failing the FSW minimum regardless of total; pass = total ≥67 AND no below-7 ability. Sources: IRCC FSW page (retrieved live this run, updated 2026-11-18) + IRCC education operational bulletin (search-verified this run).
+  - UI: form section 7 with the four FSW-only questions (arranged employment ≥1yr offer, principal study in Canada, spouse study in Canada, qualifying relative — broader than the CRS sibling item); results card beside the CRS score with factor breakdown + pass/shortfall verdict; work years reuse the CRS answers at the low end of the picked ranges, disclosed on the page; share-link field list extended with the four new fields; FAQ + JSON-LD entry added; verified-against stamp updated to December 20, 2026.
+  - Tests: new tests/fsw-cases.js — 6 hand-computed cases (incl. adaptability cap, spouse/second-language, below-CLB-7 flag) **6/6 PASS**; check.py gained §7g guards (FSW fieldset/card phrases + FSW tests). Full verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node australia/tests.js` 14/14; JS syntax checked; every element id referenced by calculator.js exists in index.html.
+  - Remaining queue (BUILD.md item 9): (ii) full points tables + worked examples on the calculator page, (iii) PTE Core / TEF / TCF raw-score conversion, (iv) per-skill marginal-gain table.
+- IndexNow: homepage content changed — submitted https://crsestimator.com/ after live verification (see commit entry below).
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.

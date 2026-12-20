@@ -165,6 +165,31 @@
     if (r.D.pnp) sub("Provincial nomination", r.D.pnp);
     el("breakdown-body").innerHTML = rows.join("");
 
+    // FSW 67-point selection grid (a separate IRCC eligibility grid, not CRS).
+    var f = CRS.fsw67(p, {
+      arrangedEmployment: el("f-fsw-offer").checked,
+      principalStudyCanada: el("f-fsw-study").checked,
+      spouseStudyCanada: el("f-fsw-sp-study").checked,
+      relativeInCanada: el("f-fsw-relative").checked
+    });
+    el("fsw-total").innerHTML = fmt(f.total) + " <small>/ 100</small>";
+    var frows = [];
+    function fsub(label, value) {
+      frows.push("<tr class=\"sub\"><td>" + label + "</td><td>" + fmt(value) + "</td></tr>");
+    }
+    fsub("Language (first " + fmt(f.languageFirst) + " + second " + fmt(f.languageSecond) + ")", f.language);
+    fsub("Education", f.education);
+    fsub("Skilled work experience (" + fmt(f.workYears) + " yrs, Canada + abroad)", f.experience);
+    fsub("Age", f.age);
+    fsub("Arranged employment", f.arranged);
+    fsub("Adaptability", f.adaptability);
+    el("fsw-body").innerHTML = frows.join("");
+    el("fsw-verdict").innerHTML = f.firstLangBelow7
+      ? "<strong>Below the FSW minimum:</strong> the Federal Skilled Worker Program requires at least CLB/NCLC 7 in every first-language ability, whatever the total."
+      : f.pass
+        ? "<strong>Meets the 67-point pass mark</strong> on the answers given — you may qualify for the Federal Skilled Worker Program (other minimum requirements still apply)."
+        : "<strong>" + fmt(67 - f.total) + " points short</strong> of the 67-point pass mark on the answers given.";
+
     // Comparison with the latest real cutoffs (baked IRCC draw data).
     var cmp = [];
     if (window.CRS_DRAWS) {
@@ -241,7 +266,8 @@
     "f-sl-enable", "f-sl-reading", "f-sl-writing", "f-sl-listening", "f-sl-speaking",
     "f-canexp", "f-hw2", "f-hw15", "f-hw13", "f-offer", "f-foreign",
     "f-cert", "f-sibling", "f-cancred", "f-pnp",
-    "f-sp-edu", "f-sp-reading", "f-sp-writing", "f-sp-listening", "f-sp-speaking", "f-sp-canexp"];
+    "f-sp-edu", "f-sp-reading", "f-sp-writing", "f-sp-listening", "f-sp-speaking", "f-sp-canexp",
+    "f-fsw-offer", "f-fsw-study", "f-fsw-sp-study", "f-fsw-relative"];
 
   function applyQuery() {
     var q = new URLSearchParams(location.search);

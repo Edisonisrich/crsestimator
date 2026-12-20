@@ -203,6 +203,21 @@ def main():
             check(phrase in au_html, f"AU staging page contains: {phrase!r}")
         check("/australia/" not in sitemap, "AU staging page not in sitemap")
 
+    # 7g. FSW 67-point module (COMPETITORS.md §S2 gap 2 / BUILD.md item 9i):
+    #     the calculator page carries the extra-questions fieldset and the
+    #     results card, and the FSW ground-truth tests pass.
+    for phrase in ['id="f-fsw-offer"', 'id="f-fsw-study"', 'id="f-fsw-sp-study"',
+                   'id="f-fsw-relative"', 'id="fsw-total"', 'id="fsw-body"',
+                   "67-point selection grid"]:
+        check(phrase in index_html, f"calculator FSW module contains: {phrase!r}")
+    proc = subprocess.run(["node", "tests/fsw-cases.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "FSW tests (node tests/fsw-cases.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "FSW cases match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

@@ -26,7 +26,8 @@
 {"@type": "Question", "name": "What is the maximum CRS score in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "1,270 points. IRCC's November 3, 2026 revision restructured the grid: the old Canadian work experience factor was replaced by a Labour Market Integration factor worth up to 150 points, and high-wage job-offer points (50, 70 or 100) were restored without an LMIA requirement."}},
 {"@type": "Question", "name": "How accurate is this CRS calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The scoring engine was built directly from IRCC's published CRS criteria and validated against published outputs of IRCC's official tool and two independent calculators: 14 of 15 documented comparison cases match on every section subtotal. The single exception is a published case whose stated inputs cannot produce its stated result under IRCC's own tables (a source narration error). See the About page for the full validation summary."}},
 {"@type": "Question", "name": "Do I need an account or email to use this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no sign-up and no email field. The calculation runs entirely in your browser and your answers are never transmitted or stored on a server."}},
-{"@type": "Question", "name": "What changed in the November 2026 CRS revision?", "acceptedAnswer": {"@type": "Answer", "text": "Three things: the maximum total rose from 1,200 to 1,270; Canadian work experience now scores inside a new Labour Market Integration factor that also rewards work in high-wage occupations; and arranged employment in a high-wage occupation again earns 50, 70 or 100 points (at 1.3x, 1.5x or 2x the national median wage), with no LMIA required. You receive points for either the experience route or the job-offer route, whichever is higher — not both."}}
+{"@type": "Question", "name": "What changed in the November 2026 CRS revision?", "acceptedAnswer": {"@type": "Answer", "text": "Three things: the maximum total rose from 1,200 to 1,270; Canadian work experience now scores inside a new Labour Market Integration factor that also rewards work in high-wage occupations; and arranged employment in a high-wage occupation again earns 50, 70 or 100 points (at 1.3x, 1.5x or 2x the national median wage), with no LMIA required. You receive points for either the experience route or the job-offer route, whichever is higher — not both."}},
+{"@type": "Question", "name": "What is the FSW 67-point check, and how is it different from CRS?", "acceptedAnswer": {"@type": "Answer", "text": "CRS ranks candidates already in the Express Entry pool. The Federal Skilled Worker Program first applies its own selection grid out of 100 points — language up to 28, education 25, skilled work experience 15, age 12, arranged employment 10, adaptability 10 — and you generally need 67 or more to qualify to enter the pool. This calculator computes that grid from the same answers plus a few extra questions, and shows the factor-by-factor result next to your CRS score. It is an estimate, not an eligibility decision."}}
 ]}
 </script>
 </head>
@@ -51,7 +52,7 @@
 <div class="hero">
   <h1>CRS Calculator — Express Entry Points, 2026 Grid</h1>
   <p>Your Comprehensive Ranking System score out of <strong>1,270</strong>, calculated instantly with a full section-by-section breakdown — then compared against the latest real draw cutoffs, with the biggest improvement moves for your profile. No sign-up, no email. Your answers never leave your browser.</p>
-  <p><span class="stamp">Last verified against IRCC criteria: December 15, 2026</span></p>
+  <p><span class="stamp">Last verified against IRCC criteria: December 20, 2026</span></p>
 </div>
 
 <div class="disclaimer">
@@ -275,6 +276,22 @@
     </div>
     <p class="hint">Set your spouse's language levels to 0 if they have not taken a test.</p>
   </fieldset>
+
+  <fieldset>
+    <legend>7 · Federal Skilled Worker check (extra questions)</legend>
+    <p class="hint" style="margin-top:0">The FSW 67-point selection grid is separate from CRS: it decides whether you may enter the pool at all. Most of it is computed from your answers above (work years count Canada + abroad, at the low end of the ranges you picked). Four things it asks that CRS does not:</p>
+    <div class="grid">
+      <div>
+        <label class="check"><input type="checkbox" id="f-fsw-offer" name="f-fsw-offer"> I have a valid job offer of at least 1 year from a Canadian employer (FSW arranged employment, +10)</label>
+        <label class="check"><input type="checkbox" id="f-fsw-study" name="f-fsw-study"> I completed at least 2 academic years of full-time study in Canada (adaptability +5)</label>
+      </div>
+      <div>
+        <label class="check"><input type="checkbox" id="f-fsw-sp-study" name="f-fsw-sp-study"> My accompanying spouse completed at least 2 academic years of full-time study in Canada (+5)</label>
+        <label class="check"><input type="checkbox" id="f-fsw-relative" name="f-fsw-relative"> I or my spouse have a qualifying relative in Canada — parent, grandparent, child, grandchild, sibling, aunt/uncle or niece/nephew who is a citizen or PR aged 18+ (+5)</label>
+      </div>
+    </div>
+    <p class="hint">Adaptability is capped at 10 points in total; your own year or more of skilled work in Canada (section 4) already earns the full 10 on its own. This check does not promise eligibility — IRCC assesses the real application.</p>
+  </fieldset>
 </form>
 
 <aside class="results">
@@ -287,6 +304,17 @@
       <table class="breakdown"><tbody id="breakdown-body"></tbody></table>
       <p style="margin:14px 0 0"><button type="button" class="btn ghost small" id="copy-link-btn">Copy a link to this result</button></p>
       <p class="small">Calculated in your browser. Nothing is sent to a server.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="score-head">
+      <p class="kicker">FSW selection grid — can you enter the pool?</p>
+      <div class="score-big" id="fsw-total" aria-live="polite">—</div>
+    </div>
+    <div class="score-body">
+      <table class="breakdown"><tbody id="fsw-body"></tbody></table>
+      <p class="small" id="fsw-verdict"></p>
+      <p class="small">The Federal Skilled Worker Program's 67-point selection grid (out of 100), computed from the same answers. Different from CRS, which only ranks you once you are in the pool. Grid: <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers.html" rel="noopener">IRCC's FSW page at canada.ca</a>.</p>
     </div>
   </div>
   <div class="card">
@@ -321,6 +349,8 @@
   <p>No — there is no sign-up and no email field, and your answers never leave your browser.</p>
   <h3>What changed in November 2026?</h3>
   <p>Canadian work experience moved into a new Labour Market Integration factor (up to 150 points) that also rewards high-wage occupations, and job offers in high-wage occupations again earn 50/70/100 points without an LMIA. You score the higher of the experience route or the job-offer route, not both.</p>
+  <h3>What is the FSW 67-point check, and how is it different from CRS?</h3>
+  <p>CRS only ranks candidates who are already in the Express Entry pool. The Federal Skilled Worker Program first applies its own selection grid — language (up to 28), education (25), skilled work experience (15), age (12), arranged employment (10) and adaptability (10), out of 100 — and you generally need 67 or more to qualify to enter the pool at all. Section 7 of the form answers the few extra questions that grid asks, and the FSW card beside your CRS score shows the factor-by-factor result. It is an estimate, not an eligibility decision: minimum requirements (including CLB/NCLC 7 in every first-language ability) and IRCC's own assessment still apply.</p>
 </section>
 
 </main>

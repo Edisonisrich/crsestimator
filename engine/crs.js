@@ -313,10 +313,96 @@
     };
   }
 
+  /* ------------------------------------------- FSW 67-point selection grid
+   * Federal Skilled Worker Program selection factors (a DIFFERENT grid from
+   * CRS: 100 points, pass mark 67). Source: IRCC, "Express Entry: Federal
+   * Skilled Worker Program", Canada.ca (selection factors section), and
+   * IRCC operational bulletin "Federal skilled workers selection criteria:
+   * Education" for the education table. Retrieved 2026-12-20.
+   * extras = { arrangedEmployment, principalStudyCanada,
+   *            spouseStudyCanada, relativeInCanada } (booleans).
+   * Work years reuse the CRS profile fields: canExpYears + foreignExpYears
+   * (the UI's foreign ranges count at their low end: "1-2 years" = 1,
+   * "3 years or more" = 3). */
+  var FSW_EDU_POINTS = {
+    less_than_secondary: 0, secondary: 5, one_year: 15, two_year: 19,
+    bachelor: 21, two_or_more: 22, master_prof: 23, phd: 25
+  };
+
+  function fswAgePoints(age) {
+    age = parseInt(age, 10) || 0;
+    if (age < 18 || age >= 47) return 0;
+    if (age <= 35) return 12;
+    return 12 - (age - 35); // 36 -> 11 ... 46 -> 1
+  }
+
+  function fswFirstLangPoints(clb) {
+    var total = 0, below7 = false;
+    ABILITIES.forEach(function (a) {
+      var v = clb[a] || 0;
+      if (v >= 9) total += 6;
+      else if (v === 8) total += 5;
+      else if (v === 7) total += 4;
+      else below7 = true; // below CLB 7: 0 points AND fails the FSW minimum
+    });
+    return { points: total, below7: below7 };
+  }
+
+  function fswExperiencePoints(years) {
+    years = parseInt(years, 10) || 0;
+    if (years <= 0) return 0;
+    if (years === 1) return 9;
+    if (years <= 3) return 11;
+    if (years <= 5) return 13;
+    return 15;
+  }
+
+  function fsw67(p, extras) {
+    extras = extras || {};
+    var fl = fswFirstLangPoints(p.firstLang.clb);
+    var second = 0;
+    if (p.secondLang && ABILITIES.every(function (a) { return (p.secondLang.clb[a] || 0) >= 5; }))
+      second = 4;
+    var workYears = (parseInt(p.canExpYears, 10) || 0) + (parseInt(p.foreignExpYears, 10) || 0);
+    var arranged = extras.arrangedEmployment ? 10 : 0;
+
+    var adapt = { spouseLanguage: 0, principalStudy: 0, spouseStudy: 0,
+                  principalWork: 0, spouseWork: 0, arrangedEmployment: 0, relative: 0 };
+    if (p.spouseCounts && p.spouse &&
+        ABILITIES.every(function (a) { return (p.spouse.langClb[a] || 0) >= 4; }))
+      adapt.spouseLanguage = 5;
+    if (extras.principalStudyCanada) adapt.principalStudy = 5;
+    if (p.spouseCounts && extras.spouseStudyCanada) adapt.spouseStudy = 5;
+    if ((parseInt(p.canExpYears, 10) || 0) >= 1) adapt.principalWork = 10;
+    if (p.spouseCounts && p.spouse && (parseInt(p.spouse.canExpYears, 10) || 0) >= 1)
+      adapt.spouseWork = 5;
+    if (arranged) adapt.arrangedEmployment = 5;
+    if (extras.relativeInCanada) adapt.relative = 5;
+    var adaptRaw = adapt.spouseLanguage + adapt.principalStudy + adapt.spouseStudy +
+                   adapt.principalWork + adapt.spouseWork + adapt.arrangedEmployment +
+                   adapt.relative;
+    var adaptability = Math.min(adaptRaw, 10);
+
+    var r = {
+      languageFirst: fl.points, languageSecond: second,
+      language: fl.points + second,
+      education: FSW_EDU_POINTS[p.education] || 0,
+      experience: fswExperiencePoints(workYears), workYears: workYears,
+      age: fswAgePoints(p.age),
+      arranged: arranged,
+      adaptability: adaptability, adaptabilityParts: adapt,
+      firstLangBelow7: fl.below7
+    };
+    r.total = r.language + r.education + r.experience + r.age + r.arranged + r.adaptability;
+    r.pass = r.total >= 67 && !r.firstLangBelow7;
+    return r;
+  }
+
   var CRS = {
     ABILITIES: ABILITIES,
     EDU_LABELS: EDU_LABELS,
     scoreProfile: scoreProfile,
+    fsw67: fsw67,
     agePoints: agePoints,
     firstLangPointsPerAbility: firstLangPointsPerAbility,
     secondLangPointsPerAbility: secondLangPointsPerAbility,
