@@ -1010,3 +1010,4 @@
 - Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
 - Pre-existing dirty state left untouched: BUILD.md modified, README.md deleted, COMPETITORS.md untracked.
+- Post-deploy verification (same run): commit b2e508d pushed via local git SSH; live https://crsestimator.com/ serves the FSW fieldset + results card and live engine/crs.js contains fsw67; IndexNow submitted for https://crsestimator.com/ — Bing 200, Yandex 202.
