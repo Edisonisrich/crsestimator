@@ -5,7 +5,7 @@ window.CRS_DRAWS = {
  "source": "https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json",
  "sourcePage": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
  "licence": "Open Government Licence – Canada",
- "bakedAt": "2026-12-17",
+ "bakedAt": "2026-12-20",
  "latestDraw": {
   "number": 461,
   "date": "2026-12-17",
@@ -5707,6 +5707,73 @@ window.CRS_DRAWS = {
    {
     "label": "0–300",
     "count": 7042
+   }
+  ],
+  "otherBands": 0
+ },
+ "previousPool": {
+  "asOn": "December 6, 2026",
+  "total": 235802,
+  "bands": [
+   {
+    "label": "601–1200",
+    "count": 779
+   },
+   {
+    "label": "501–600",
+    "count": 46437
+   },
+   {
+    "label": "491–500",
+    "count": 11233
+   },
+   {
+    "label": "481–490",
+    "count": 12618
+   },
+   {
+    "label": "471–480",
+    "count": 15352
+   },
+   {
+    "label": "461–470",
+    "count": 14302
+   },
+   {
+    "label": "451–460",
+    "count": 12932
+   },
+   {
+    "label": "441–450",
+    "count": 11828
+   },
+   {
+    "label": "431–440",
+    "count": 11329
+   },
+   {
+    "label": "421–430",
+    "count": 10270
+   },
+   {
+    "label": "411–420",
+    "count": 9932
+   },
+   {
+    "label": "401–410",
+    "count": 9817
+   },
+   {
+    "label": "351–400",
+    "count": 45586
+   },
+   {
+    "label": "301–350",
+    "count": 16290
+   },
+   {
+    "label": "0–300",
+    "count": 7097
    }
   ],
   "otherBands": 0

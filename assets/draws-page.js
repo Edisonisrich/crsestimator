@@ -93,16 +93,36 @@
     }
     render();
 
-    // Pool distribution from the latest round.
+    // Pool distribution from the latest round, with per-band change
+    // since the previous published distribution (COMPETITORS.md §S2
+    // gap 7, 改編 — deltas only, no historical chart).
     if (D.pool) {
       var max = Math.max.apply(null, D.pool.bands.map(function (b) { return b.count || 0; }));
+      var prevByLabel = {};
+      if (D.previousPool && D.previousPool.bands) {
+        D.previousPool.bands.forEach(function (b) { prevByLabel[b.label] = b.count; });
+      }
+      function deltaHtml(cur, prev) {
+        if (prev == null || cur == null) return "<span class=\"delta\"></span>";
+        var d = cur - prev;
+        if (d === 0) return "<span class=\"delta\">±0</span>";
+        return "<span class=\"delta\">" + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) + "</span>";
+      }
+      var totalDelta = "";
+      if (D.previousPool) {
+        var td = D.pool.total - D.previousPool.total;
+        totalDelta = " Change since the previous published distribution (" +
+          D.previousPool.asOn + ", " + fmt(D.previousPool.total) + " candidates): " +
+          (td === 0 ? "no change" : (td > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(td))) + ".";
+      }
       el("pool-meta").textContent = "Pool distribution as of " + D.pool.asOn +
-        " — " + fmt(D.pool.total) + " candidates in the pool.";
+        " — " + fmt(D.pool.total) + " candidates in the pool." + totalDelta;
       el("pool-bars").innerHTML = D.pool.bands.map(function (b) {
         var pct = max ? Math.round((b.count || 0) / max * 100) : 0;
         return "<div class=\"poolbar\"><span class=\"lbl\">" + esc(b.label) + "</span>" +
           "<span class=\"bar\" aria-hidden=\"true\"><span class=\"fill\" style=\"display:block;width:" + pct + "%\"></span></span>" +
-          "<span class=\"n\">" + fmt(b.count) + "</span></div>";
+          "<span class=\"n\">" + fmt(b.count) + "</span>" +
+          deltaHtml(b.count, prevByLabel[b.label]) + "</div>";
       }).join("");
     }
 

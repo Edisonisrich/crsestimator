@@ -231,5 +231,15 @@ list below.
    control 404 under both grids) and the homepage FAQ (HTML + JSON-LD)
    carries the same example, guarded by `tests/old-vs-new.js` (2/2,
    old total derived by replacing LMI with the pre-2026 standalone
-   Canadian work table) and check.py §7l. Remaining 改編 backlog:
-   gaps 7–8.
+   Canadian work table) and check.py §7l. Gap 7 (pool-distribution
+   delta) — DONE 2026-12-20: `tools/build_draws.py` now also bakes
+   `previousPool` (the previous distinct IRCC distribution — IRCC
+   repeats one distribution across several rounds, so it is the first
+   earlier round with a different distribution date); the draws page
+   renders the total change in the pool header line and a per-band
+   ▲/▼ delta beside each bar (current Dec 13, 2026: 234,258 vs
+   Dec 6, 2026: 235,802, −1,544), guarded by `tests/pool-delta.js`
+   (deltas reconcile: band deltas + otherBands delta = total delta)
+   and check.py §7m. Remaining 改編 backlog: gap 8 only (AU
+   side-by-side delta markers — presentation spec for the gated
+   /australia/ launch, no schedule change).

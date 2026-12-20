@@ -304,6 +304,28 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7m. Pool-distribution delta (COMPETITORS.md §S2 gap 7, 改編):
+    #     build_draws.py bakes previousPool (the previous distinct IRCC
+    #     distribution) alongside pool, and the draws page renders the
+    #     per-band change; tests/pool-delta.js verifies the baked deltas
+    #     reconcile with the published totals.
+    draws_page_js = (ROOT / "assets" / "draws-page.js").read_text(encoding="utf-8")
+    for phrase in ["previousPool", "deltaHtml", "previous published distribution"]:
+        check(phrase in draws_page_js, f"draws page pool delta contains: {phrase!r}")
+    draws_html = (ROOT / "express-entry-draws" / "index.html").read_text(encoding="utf-8")
+    check("change since the previous published distribution" in draws_html,
+          "draws page explains the pool delta figures")
+    build_draws = (ROOT / "tools" / "build_draws.py").read_text(encoding="utf-8")
+    check("previousPool" in build_draws and "pool_of" in build_draws,
+          "build_draws.py bakes previousPool")
+    proc = subprocess.run(["node", "tests/pool-delta.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "pool-delta tests (node tests/pool-delta.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "pool-delta cases match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

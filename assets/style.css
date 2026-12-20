@@ -130,6 +130,7 @@ table.draws tbody tr:nth-child(even){background:#fafbfc}
 .poolbar .bar{flex:1;background:#e7ebf2;border-radius:6px;height:14px;overflow:hidden}
 .poolbar .fill{height:100%;background:var(--navy);border-radius:6px;transition:width .45s ease}
 .poolbar .n{width:66px;font-variant-numeric:tabular-nums}
+.poolbar .delta{width:84px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;white-space:nowrap}
 
 /* consent */
 .consent-bar{position:fixed;left:16px;right:16px;bottom:16px;max-width:720px;margin:0 auto;background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px calc(16px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 10px 34px rgba(0,0,0,.28)}

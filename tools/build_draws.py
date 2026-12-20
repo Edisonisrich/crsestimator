@@ -101,14 +101,14 @@ def main() -> int:
             seen.add(s["category"])
             latest_by_category.append(s)
 
-    latest = rounds[0]
-    pool = None
-    total = num(latest.get("dd18"))
-    if total:
-        bands = [{"label": label, "count": num(latest.get(key))} for label, key in POOL_BANDS]
+    def pool_of(r):
+        total = num(r.get("dd18"))
+        if not total:
+            return None
+        bands = [{"label": label, "count": num(r.get(key))} for label, key in POOL_BANDS]
         band_sum = sum(b["count"] or 0 for b in bands)
-        pool = {
-            "asOn": latest.get("drawDistributionAsOn"),
+        return {
+            "asOn": r.get("drawDistributionAsOn"),
             "total": total,
             "bands": bands,
             # The finest bands above sum to the published total; any
@@ -116,6 +116,19 @@ def main() -> int:
             # always reconcile with the official total.
             "otherBands": total - band_sum,
         }
+
+    latest = rounds[0]
+    pool = pool_of(latest)
+    # Previous distinct pool snapshot (COMPETITORS.md §S2 gap 7, 改編):
+    # IRCC repeats the same distribution across several rounds, so the
+    # previous snapshot is the first earlier round whose distribution
+    # date differs. The draws page renders per-band deltas against it.
+    previous_pool = None
+    if pool:
+        for r in rounds[1:]:
+            if r.get("drawDistributionAsOn") != pool["asOn"]:
+                previous_pool = pool_of(r)
+                break
 
     data = {
         "source": FEED_URL,
@@ -127,6 +140,7 @@ def main() -> int:
         "allDraws": all_draws,
         "latestByCategory": latest_by_category,
         "pool": pool,
+        "previousPool": previous_pool,
     }
 
     OUT.write_text(
@@ -140,7 +154,9 @@ def main() -> int:
           f"({data['latestDraw']['date']}), {len(recent)} recent draws, "
           f"{len(all_draws)} total draws, "
           f"{len(latest_by_category)} categories, pool total "
-          f"{pool['total'] if pool else 'n/a'}")
+          f"{pool['total'] if pool else 'n/a'}, previous pool "
+          f"{previous_pool['total'] if previous_pool else 'n/a'} "
+          f"({previous_pool['asOn'] if previous_pool else 'n/a'})")
     return 0
 
 
