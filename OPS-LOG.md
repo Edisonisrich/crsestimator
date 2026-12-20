@@ -1,5 +1,15 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 18:25 CST — Quiet check: headers verified live; no new draw; competitor backlog complete
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return the five headers (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy), no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild, no IndexNow.
+- Queue status: COMPETITORS.md §S2 gaps 1–8 and BUILD.md queue 9 (i–iv) are all complete as of the 17:55 run; remaining work is the gated AU go-live only (before 2027-04-02). No new competitor item to advance this run.
+- AU watch: reg 2.29 (priority skills) and reg 2.30 (state groups) instruments still not made — search results crawled this run (aussiemigrationguide crawled 8h ago: both depend on instruments that "have not been made yet", priority "No such instrument exists yet"; genuineanalysis crawled 1h ago: priority item "has no criteria yet"; deltaimmigration: priority instrument "has not been released yet", state groups "have not been published yet"). Go-live gate remains deadline-driven before 2027-04-02.
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node australia/tests.js` 14/14; fsw 6/6, language-conversions 60/60, marginal-gains 3/3, try-it 3/3, worked-examples 4/4, old-vs-new 2/2, pool-delta all PASS.
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 17:55 CST — Competitor §S2 gap 8 (改編) shipped: AU timeline axis + was→now delta markers (§S2 backlog complete)
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/, https://crsestimator.com/express-entry-draws/ and https://crsestimator.com/australia/ all return the five headers (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy), no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
