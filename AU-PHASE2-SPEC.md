@@ -41,3 +41,13 @@ Cross-checked this run across five independent reproductions of the new Schedule
 3. ~~Validation pass: reproduce published worked examples from ≥2 independent AU sources as additional test cases (the fleet's ground-truth discipline, cf. the CRS 15).~~ **DONE 2026-12-16 (ops loop 21:25 run)** — 10 cases from Settlica (5), CCL Ready (2) and A2Z NAATI (3) added to `australia/tests.js`; 14/14 PASS after fixing the partner-"competent" matrix bug the Settlica S2 case exposed.
 4. ~~Placement decision gate (needs a user-visible decision only if it costs money): section on crsestimator.com vs its own domain/subdomain. No domain purchase without explicit approval.~~ **DONE 2026-12-16 (ops loop 22:25 run)** — decision in `AU-PLACEMENT-DECISION.md`: section at `/australia/` (zero cost, only option that keeps the 2027-04-02 deadline work to the go-live gate alone); subdomain rejected; own domain deferred behind explicit traffic/tracker triggers and still requires explicit user approval.
 5. Go-live gate: publish + sitemap + IndexNow **before 2027-04-02**; after 2027-07-01, evaluate an invitation-rounds tracker (AU draws analogue — the unoccupied position identified in COMPETITORS.md §5).
+
+## Presentation spec (COMPETITORS.md §S2 gap 8, 改編) — DONE 2026-12-20 (staging only)
+
+Three-piece presentation set, verified on the staging page this run; the go-live gate above is unchanged (no sitemap entry, noindex kept, no launch before the gate):
+
+1. **Dual totals side by side** — one form → current and new totals plus a per-part table with Current / New / Difference columns (already in place from step 2).
+2. **Per-part change markers** — the Difference column carries ▲/▼ arrows with the signed delta, coloured via the existing `diff-up` / `diff-down` classes; the timeline section spells out the reading as "was X → Y".
+3. **Timeline axis** — `#au-timeline` section with the three dated stages: 15–16 Dec 2026 (regulations registered / Stage 1 commenced), April 2027 (SkillSelect EOI updates open 2027-04-02), 1 Jul 2027 (new test applies to applications lodged from that date).
+
+Guarded by `check.py` §7f (timeline phrases + arrow markers + noindex/sitemap checks).

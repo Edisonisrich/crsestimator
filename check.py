@@ -201,6 +201,16 @@ def main():
                        "No state or territory has been assigned to a group yet",
                        "not directly comparable"]:
             check(phrase in au_html, f"AU staging page contains: {phrase!r}")
+        # §S2 gap 8 (改編): timeline axis + was X → Y presentation on the
+        # staging page; launch gate and noindex status unchanged.
+        for phrase in ['id="au-timeline"', "Timeline: today vs 2027",
+                       "EOI updates open 2027-04-02",
+                       "1 July 2027 — the new test applies",
+                       "was X &rarr; Y"]:
+            check(phrase in au_html, f"AU timeline/presentation contains: {phrase!r}")
+        au_js = (ROOT / "australia" / "au-page.js").read_text(encoding="utf-8")
+        check("▲ +" in au_js and "▼ " in au_js,
+              "AU diff markers carry up/down arrows (au-page.js)")
         check("/australia/" not in sitemap, "AU staging page not in sitemap")
 
     # 7g. FSW 67-point module (COMPETITORS.md §S2 gap 2 / BUILD.md item 9i):

@@ -240,6 +240,11 @@ list below.
    ▲/▼ delta beside each bar (current Dec 13, 2026: 234,258 vs
    Dec 6, 2026: 235,802, −1,544), guarded by `tests/pool-delta.js`
    (deltas reconcile: band deltas + otherBands delta = total delta)
-   and check.py §7m. Remaining 改編 backlog: gap 8 only (AU
-   side-by-side delta markers — presentation spec for the gated
-   /australia/ launch, no schedule change).
+   and check.py §7m. Gap 8 (AU presentation, 改編) — DONE
+   2026-12-20 (staging only): `#au-timeline` three-stage axis
+   (Dec 2026 law / Apr 2027 EOI updates / 1 Jul 2027 new test) plus
+   ▲/▼ markers in the AU per-part Difference column and the
+   "was X → Y" reading note, recorded in AU-PHASE2-SPEC.md and
+   guarded by check.py §7f; the /australia/ go-live gate (before
+   2027-04-02, noindex + not in sitemap until then) is unchanged.
+   The §S2 改編 backlog (gaps 5–8) is now complete.

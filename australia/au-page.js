@@ -51,7 +51,7 @@
   }
 
   function fmt(n) { return n.toLocaleString("en-AU"); }
-  function fmtDiff(n) { return (n > 0 ? "+" : "") + fmt(n); }
+  function fmtDiff(n) { return (n > 0 ? "▲ +" : n < 0 ? "▼ " : "") + fmt(n); }
 
   function render() {
     var both = window.AU_POINTS.scoreBoth(profile());
