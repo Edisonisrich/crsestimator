@@ -235,6 +235,24 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7i. Raw-score conversion for all five accepted tests
+    #     (COMPETITORS.md §S2 gap 3 / BUILD.md item 9iii): the test
+    #     selector offers PTE Core, TEF Canada and TCF Canada alongside
+    #     IELTS/CELPIP, the engine carries the conversion tables, and
+    #     the boundary-case conversion tests pass.
+    for phrase in ['value="pte"', 'value="tef"', 'value="tcf"']:
+        check(phrase in index_html, f"calculator test selector contains: {phrase!r}")
+    engine_js = (ROOT / "engine" / "crs.js").read_text(encoding="utf-8")
+    check("languageConvert" in engine_js and "LANG_THRESHOLDS" in engine_js,
+          "engine carries languageConvert + LANG_THRESHOLDS")
+    proc = subprocess.run(["node", "tests/language-conversions.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "language conversion tests (node tests/language-conversions.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "conversion cases match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"

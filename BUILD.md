@@ -200,10 +200,14 @@ list below.
    LMI tables + transferability & additional-points summaries) with
    four worked profiles (404 / 371 / 502 / 422) reproduced by
    `tests/worked-examples.js` (4/4) and guarded in check.py §7h;
-   (iii) raw-score auto-conversion for all five accepted tests — add
-   PTE Core→CLB and TEF/TCF→NCLC tables (IRCC equivalency tables,
-   ≥2 boundary cases per test into `tests/`); today only IELTS GT and
-   CELPIP auto-convert; (iv) per-skill marginal-gain table in the
+   (iii) ~~raw-score auto-conversion for all five accepted tests~~ —
+   DONE 2026-12-20: conversion moved into the engine as
+   `CRS.languageConvert` + `LANG_THRESHOLDS` (IELTS GT, CELPIP,
+   PTE Core→CLB, TEF Canada ancien-score→NCLC, TCF Canada→NCLC);
+   the test selector now offers all five tests (French enables
+   TEF/TCF), with per-test input ranges and defaults;
+   `tests/language-conversions.js` covers 60 boundary cases (60/60),
+   guarded in check.py §7i; (iv) per-skill marginal-gain table in the
    results: for each language ability, the total-score delta of +1
    CLB/NCLC step, ranked high→low (VelaPrep's "next-level table";
    our existing tryMove mechanism can compute this directly).

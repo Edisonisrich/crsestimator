@@ -40,6 +40,57 @@
 
   var ABILITIES = ["reading", "writing", "listening", "speaking"];
 
+  /* ------------------------------------------- Language test conversion
+   * Raw test scores -> CLB (English) / NCLC (French), per IRCC's published
+   * language-test equivalency tables ("Express Entry: Language test
+   * results", canada.ca; TEF/TCF rows cross-checked against this site's
+   * french-language-draws guide, PTE Core rows against Pearson's PTE Core
+   * Score Guide as reproduced on IRCC's page — all re-verified 2026-12-20).
+   * Each table gives the MINIMUM raw score per CLB/NCLC level, per ability.
+   * TEF Canada uses the "Équivalence ancien score" column (the only column
+   * Express Entry reads — NOT the score out of 699). TCF Canada listening
+   * and reading are out of 699; writing and speaking are out of 20. */
+  var LANG_THRESHOLDS = {
+    ielts: { // IELTS General Training band scores
+      reading:   { 10: 8.0, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.0, 5: 4.0, 4: 3.5 },
+      writing:   { 10: 7.5, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.0 },
+      listening: { 10: 8.5, 9: 8.0, 8: 7.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.5 },
+      speaking:  { 10: 7.5, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.0 }
+    },
+    pte: { // PTE Core, scores 10-90
+      reading:   { 10: 88, 9: 78, 8: 69, 7: 60, 6: 51, 5: 42, 4: 33, 3: 24 },
+      writing:   { 10: 90, 9: 88, 8: 79, 7: 69, 6: 60, 5: 51, 4: 41, 3: 32 },
+      listening: { 10: 89, 9: 82, 8: 71, 7: 60, 6: 50, 5: 39, 4: 28, 3: 18 },
+      speaking:  { 10: 89, 9: 84, 8: 76, 7: 68, 6: 59, 5: 51, 4: 42, 3: 34 }
+    },
+    tef: { // TEF Canada, Équivalence ancien score (R /300, L /360, W+S /450)
+      reading:   { 10: 263, 9: 248, 8: 233, 7: 207, 6: 181, 5: 151, 4: 121 },
+      writing:   { 10: 393, 9: 371, 8: 349, 7: 310, 6: 271, 5: 226, 4: 181 },
+      listening: { 10: 316, 9: 298, 8: 280, 7: 249, 6: 217, 5: 181, 4: 145 },
+      speaking:  { 10: 393, 9: 371, 8: 349, 7: 310, 6: 271, 5: 226, 4: 181 }
+    },
+    tcf: { // TCF Canada (R+L /699, W+S /20)
+      reading:   { 10: 549, 9: 524, 8: 499, 7: 453, 6: 406, 5: 375, 4: 342 },
+      writing:   { 10: 16, 9: 14, 8: 12, 7: 10, 6: 7, 5: 6, 4: 4 },
+      listening: { 10: 549, 9: 523, 8: 503, 7: 458, 6: 398, 5: 369, 4: 331 },
+      speaking:  { 10: 16, 9: 14, 8: 12, 7: 10, 6: 7, 5: 6, 4: 4 }
+    }
+  };
+  /* Convert one ability's raw score to CLB/NCLC. Returns 0 when the score
+   * is below the lowest published level (IELTS keeps its historical floor
+   * of 3, matching the pre-2026-12-20 UI behaviour). CELPIP-General levels
+   * map 1:1 onto CLB, capped at 10. Unknown tests return the score clamped
+   * to 0-10 (the "I know my CLB/NCLC" direct-entry mode). */
+  function languageConvert(test, ability, score) {
+    if (test === "celpip") return score >= 10 ? 10 : Math.max(0, Math.floor(score));
+    var t = LANG_THRESHOLDS[test];
+    if (!t || !t[ability]) return Math.max(0, Math.min(10, Math.round(score)));
+    var levels = Object.keys(t[ability]).map(Number).sort(function (a, b) { return b - a; });
+    for (var i = 0; i < levels.length; i++)
+      if (score >= t[ability][levels[i]]) return levels[i];
+    return test === "ielts" ? 3 : 0;
+  }
+
   /* ------------------------------------------------------ A. Core: age
    * IRCC criteria page, Age table. [withSpouse, withoutSpouse] */
   var AGE_POINTS = {
@@ -407,7 +458,9 @@
     firstLangPointsPerAbility: firstLangPointsPerAbility,
     secondLangPointsPerAbility: secondLangPointsPerAbility,
     lmiLengthPoints: lmiLengthPoints,
-    lmiHighWageBonus: lmiHighWageBonus
+    lmiHighWageBonus: lmiHighWageBonus,
+    languageConvert: languageConvert,
+    LANG_THRESHOLDS: LANG_THRESHOLDS
   };
 
   global.CRS = CRS;

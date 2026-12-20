@@ -10,20 +10,10 @@
   var EDU_ORDER = ["less_than_secondary", "secondary", "one_year", "two_year",
                    "bachelor", "two_or_more", "master_prof", "phd"];
 
-  /* IELTS General Training -> CLB thresholds (minimum band score per CLB
-     level), per IRCC's published language-test equivalence table. */
-  var IELTS = {
-    reading:   { 10: 8.0, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.0, 5: 4.0, 4: 3.5 },
-    writing:   { 10: 7.5, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.0 },
-    listening: { 10: 8.5, 9: 8.0, 8: 7.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.5 },
-    speaking:  { 10: 7.5, 9: 7.0, 8: 6.5, 7: 6.0, 6: 5.5, 5: 5.0, 4: 4.0 }
-  };
-  function ieltsToClb(ability, score) {
-    var t = IELTS[ability];
-    for (var clb = 10; clb >= 4; clb--) if (score >= t[clb]) return clb;
-    return 3;
-  }
-  function celpipToClb(score) { return score >= 10 ? 10 : Math.max(0, Math.floor(score)); }
+  /* Raw-score -> CLB/NCLC conversion lives in the engine
+     (CRS.languageConvert, engine/crs.js) so the UI and the conversion
+     tests share one source: IELTS GT, CELPIP, PTE Core, TEF Canada
+     (ancien score) and TCF Canada. */
 
   function el(id) { return document.getElementById(id); }
   function num(id, fallback) {
@@ -36,10 +26,7 @@
     var mode = el("f-fl-test").value;
     var out = {};
     ABILITIES.forEach(function (a) {
-      var raw = num("f-fl-" + a, 0);
-      if (mode === "ielts") out[a] = ieltsToClb(a, raw);
-      else if (mode === "celpip") out[a] = celpipToClb(raw);
-      else out[a] = Math.max(0, Math.min(10, Math.round(raw)));
+      out[a] = CRS.languageConvert(mode, a, num("f-fl-" + a, 0));
     });
     return out;
   }
@@ -237,27 +224,52 @@
   }
 
   /* ---- form behaviour -------------------------------------------------- */
+  /* Per-mode input ranges and sensible defaults (a CLB/NCLC 7-ish profile),
+     keyed by ability where the test's scales differ per ability. */
+  var TEST_CFG = {
+    ielts:  { step: 0.5, max: { reading: 9, writing: 9, listening: 9, speaking: 9 },
+              def: { reading: 7, writing: 7, listening: 7, speaking: 7 } },
+    celpip: { step: 1, max: { reading: 12, writing: 12, listening: 12, speaking: 12 },
+              def: { reading: 8, writing: 8, listening: 8, speaking: 8 } },
+    pte:    { step: 1, max: { reading: 90, writing: 90, listening: 90, speaking: 90 },
+              def: { reading: 60, writing: 69, listening: 60, speaking: 68 } },
+    tef:    { step: 1, max: { reading: 300, writing: 450, listening: 360, speaking: 450 },
+              def: { reading: 207, writing: 310, listening: 249, speaking: 310 } },
+    tcf:    { step: 1, max: { reading: 699, writing: 20, listening: 699, speaking: 20 },
+              def: { reading: 453, writing: 10, listening: 458, speaking: 10 } },
+    clb:    { step: 1, max: { reading: 10, writing: 10, listening: 10, speaking: 10 },
+              def: { reading: 8, writing: 8, listening: 8, speaking: 8 } }
+  };
+  var TEST_HINTS = {
+    ielts: "Enter your IELTS General Training band scores; we convert them to CLB using IRCC's table.",
+    celpip: "Enter your CELPIP-General levels; they map directly to CLB.",
+    pte: "Enter your PTE Core scores (10–90 per ability); we convert them to CLB using IRCC's table.",
+    tef: "Enter your TEF Canada scores from the “Équivalence ancien score” column only (reading /300, listening /360, writing and speaking /450) — IRCC does not read the score out of 699. We convert them to NCLC.",
+    tcf: "Enter your TCF Canada scores (reading and listening /699, writing and speaking /20); we convert them to NCLC using IRCC's table.",
+    clb: "Enter your CLB / NCLC level (0–10) for each ability."
+  };
+  var prevMode = null;
   function syncConditional() {
     var spouse = el("f-status").value === "spouse";
     el("spouse-fields").style.display = spouse ? "" : "none";
     el("sl-fields").style.display = el("f-sl-enable").checked ? "" : "none";
     var fr = el("f-fl-lang").value === "fr";
     var testSel = el("f-fl-test");
-    if (fr && testSel.value !== "clb") testSel.value = "clb";
-    testSel.disabled = fr;
+    var valid = fr ? ["tef", "tcf", "clb"] : ["ielts", "celpip", "pte", "clb"];
+    for (var i = 0; i < testSel.options.length; i++)
+      testSel.options[i].disabled = valid.indexOf(testSel.options[i].value) < 0;
+    var forced = valid.indexOf(testSel.value) < 0;
+    if (forced) testSel.value = fr ? "tef" : "ielts";
     var mode = testSel.value;
-    var cfg = mode === "ielts" ? { min: 0, max: 9, step: 0.5, def: 7 }
-            : mode === "celpip" ? { min: 0, max: 12, step: 1, def: 8 }
-            : { min: 0, max: 10, step: 1, def: 8 };
+    var cfg = TEST_CFG[mode] || TEST_CFG.clb;
+    var switched = forced || (prevMode !== null && prevMode !== mode);
     ABILITIES.forEach(function (a) {
       var input = el("f-fl-" + a);
-      input.min = cfg.min; input.max = cfg.max; input.step = cfg.step;
+      input.min = 0; input.max = cfg.max[a]; input.step = cfg.step;
+      if (switched) input.value = cfg.def[a];
     });
-    el("fl-test-hint").textContent = fr
-      ? "Enter your NCLC level for each ability. TEF/TCF scores convert to NCLC using IRCC's table — see the guide."
-      : mode === "ielts" ? "Enter your IELTS General Training band scores; we convert them to CLB."
-      : mode === "celpip" ? "Enter your CELPIP-General levels; they map directly to CLB."
-      : "Enter your CLB level (0–10) for each ability.";
+    prevMode = mode;
+    el("fl-test-hint").textContent = TEST_HINTS[mode] || TEST_HINTS.clb;
     el("sl-lang-label").textContent = fr ? "English" : "French";
   }
 

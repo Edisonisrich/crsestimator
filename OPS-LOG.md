@@ -1,5 +1,17 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 15:25 CST — Competitor queue 9(iii) shipped: PTE Core + TEF/TCF raw-score conversion
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 3 / BUILD.md 9iii): all five accepted tests now auto-convert from raw scores.
+  - Engine: `CRS.languageConvert(test, ability, score)` + `LANG_THRESHOLDS` in engine/crs.js — IELTS GT and CELPIP moved in from the UI (behaviour unchanged, regression cases included), PTE Core→CLB added (thresholds cross-checked across IRCC's page as reproduced by Pearson's PTE Core Score Guide and multiple 2026 sources), TEF Canada→NCLC added using the "Équivalence ancien score" column only, TCF Canada→NCLC added (R/L /699, W/S /20). TEF/TCF thresholds match this site's own french-language-draws guide tables exactly.
+  - UI: test selector gains PTE Core / TEF Canada / TCF Canada options; the selector is no longer disabled for French — English enables IELTS/CELPIP/PTE, French enables TEF/TCF, both keep direct CLB/NCLC entry. Per-test input ranges and CLB-7-ish defaults on mode switch; TEF hint warns to use the ancien-score column, not the /699 score.
+  - Tests: new `tests/language-conversions.js` — 60 boundary cases (≥4 per new-test ability, plus IELTS/CELPIP regression) **60/60 PASS**; check.py §7i guards the selector options, engine exports and the conversion tests.
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node tests/fsw-cases.js` 6/6; `node tests/worked-examples.js` 4/4; `node australia/tests.js` 14/14; JS syntax checked.
+- Next in queue: 9(iv) per-skill marginal-gain table.
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 14:55 CST — Competitor queue 9(ii) shipped: full points tables + worked examples on calculator page
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
