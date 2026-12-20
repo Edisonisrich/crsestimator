@@ -1,5 +1,15 @@
 # CRS Estimator — Ops Log
 
+## 2026-12-20 16:55 CST — Competitor §S2 gap 6 (改編) shipped: old-vs-new worked comparison
+- Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ return all five (HSTS, nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy), no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
+- Queue advance (COMPETITORS.md §S2 gap 6, 改編 — no full old engine, static engine-scored comparison instead): guide `#old-vs-new` gained a "One profile, both grids" worked example and the homepage FAQ (HTML + JSON-LD) carries the same example. Profile: age 30, bachelor's, CLB 9 all abilities, 3 yrs foreign work, 2 yrs Canadian experience all at ≥2× median wage — old grid 502 (A 402, Canadian work 53) → new grid 572 (A 472, LMI 123 = 53 + 70 bonus); control profile with no Canadian experience scores 404 under both grids. New `tests/old-vs-new.js` recomputes both totals from the engine (old = LMI replaced by the pre-2026 standalone Canadian work length table) — 2/2 PASS; check.py §7l guards guide + FAQ phrases and the test.
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node tests/old-vs-new.js` 2/2; `node tests/fsw-cases.js` 6/6; `node tests/worked-examples.js` 4/4; `node tests/language-conversions.js` 60/60; `node tests/marginal-gains.js` 3/3; `node tests/try-it-samples.js` 3/3; `node australia/tests.js` 14/14.
+- Post-deploy verification (same run): commit 862fbd8 pushed via local git SSH; live guide serves "One profile, both grids" and live homepage serves the new FAQ question; IndexNow submitted for https://crsestimator.com/ and https://crsestimator.com/crs-calculator-guide/ — api.indexnow.org 200, Bing 200, Yandex 200. Remaining 改編 backlog: gaps 7–8.
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-20 16:25 CST — Competitor §S2 gap 5 (改編) shipped: try-it verification samples on calculator page
 - Priority task (security headers): already completed (commit 4f0b530); re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return all five, no CSP. Priority segment closed.
 - Draw check: IRCC feed fetched live (HTTP 200, 462 rounds) — latest still #461 (2026-12-17, Researchers, cutoff 518, 500 invitations), matching baked data — no new draw, no rebuild.
