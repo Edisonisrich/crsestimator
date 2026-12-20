@@ -224,5 +224,12 @@ list below.
    three published cases (RL-EX1 469, RL-EX2 412, FB-576 576) and
    prefilled share links that reproduce them live, guarded by
    `tests/try-it-samples.js` (3/3, parses the actual links and
-   re-runs the engine) and check.py §7k. Remaining 改編 backlog:
-   gaps 6–8.
+   re-runs the engine) and check.py §7k. Gap 6 (static old/new
+   worked comparison) — DONE 2026-12-20: guide `#old-vs-new` gained
+   a "One profile, both grids" worked example (Canadian high-wage
+   experience profile: old 502 → new 572, +70; no-Canadian-experience
+   control 404 under both grids) and the homepage FAQ (HTML + JSON-LD)
+   carries the same example, guarded by `tests/old-vs-new.js` (2/2,
+   old total derived by replacing LMI with the pre-2026 standalone
+   Canadian work table) and check.py §7l. Remaining 改編 backlog:
+   gaps 7–8.

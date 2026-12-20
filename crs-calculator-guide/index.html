@@ -125,6 +125,17 @@
     </tbody>
   </table>
   <p>That is why an old-grid score is not directly comparable with a new-grid score: the same profile can gain up to 70 points under the new grid — but only if its Canadian experience or job offer sits in a <a href="../high-wage-occupations/">listed high-wage occupation</a>. A profile with no Canadian experience and no qualifying job offer scores exactly the same under both grids. Draws held before November 3, 2026 were scored under the old grid; on the <a href="../express-entry-draws/">draw tracker</a> every round is labelled “Old system · /1,200” or “New system · /1,270” so cutoffs are never compared across grids by mistake.</p>
+  <h3>One profile, both grids (worked example)</h3>
+  <p>Take a 30-year-old with a bachelor's degree, CLB 9 in every English ability, three years of foreign skilled work and two years of Canadian experience — all 24 of those Canadian months in an occupation paying at least twice the national median wage, no spouse. Scored with this site's engine on December 20, 2026:</p>
+  <table class="breakdown">
+    <tbody>
+      <tr class="section"><td></td><td>Old grid · /1,200</td><td>New grid · /1,270</td></tr>
+      <tr class="sub"><td>Section A (age 105 + education 120 + language 124 + Canadian factor)</td><td>402 (Canadian work experience 53)</td><td>472 (Labour Market Integration 123 = 53 length + 70 high-wage bonus)</td></tr>
+      <tr class="sub"><td>Section C (skill transferability)</td><td>100</td><td>100 — unchanged</td></tr>
+      <tr class="sub"><td><strong>Total</strong></td><td><strong>502</strong></td><td><strong>572 (+70)</strong></td></tr>
+    </tbody>
+  </table>
+  <p>The control case matters just as much: a 28-year-old graduate with the same degree and language scores but <em>no</em> Canadian experience scores <strong>404 under both grids</strong> — the revision only pays profiles whose Canadian experience or job offer is in a listed high-wage occupation. Both figures are reproduced by an automated test against the scoring engine (<code>tests/old-vs-new.js</code>), so the printed numbers cannot drift from the calculator.</p>
   <p><a class="btn" href="../">Calculate your score on the 1,270 grid</a></p>
 </section>
 

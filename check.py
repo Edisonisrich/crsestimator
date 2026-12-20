@@ -286,6 +286,24 @@ def main():
     if tail:
         print("       " + tail[0])
 
+    # 7l. Old-vs-new worked comparison (COMPETITORS.md §S2 gap 6, 改編):
+    #     one engine-scored typical profile shown under both grids in the
+    #     guide's #old-vs-new section and the homepage FAQ, guarded by
+    #     tests that recompute both totals from the engine.
+    guide_html = (ROOT / "crs-calculator-guide" / "index.html").read_text(encoding="utf-8")
+    for phrase in ["One profile, both grids", "502", "572 (+70)", "404 under both grids"]:
+        check(phrase in guide_html, f"guide old-vs-new worked example contains: {phrase!r}")
+    for phrase in ["How much did the November 2026 change add to a real score?",
+                   "502 on the old 1,200 grid and 572 on the new 1,270 grid"]:
+        check(phrase in index_html, f"calculator FAQ old-vs-new example contains: {phrase!r}")
+    proc = subprocess.run(["node", "tests/old-vs-new.js"], cwd=ROOT,
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "old-vs-new tests (node tests/old-vs-new.js)",
+          (proc.stdout + proc.stderr)[-400:])
+    tail = [ln for ln in proc.stdout.splitlines() if "old-vs-new cases match" in ln]
+    if tail:
+        print("       " + tail[0])
+
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
     consent_js = ROOT / "assets" / "consent.js"
