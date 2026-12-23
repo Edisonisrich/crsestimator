@@ -1,3 +1,23 @@
+## 2026-12-23 11:55 CST — Quiet check: headers verified live; no new draw (feed via browser crawl)
+- Benefit check: intended work this run is draw freshness + header verification only — evidence chain is direct (stale draw data or missing headers would block trust/traffic). All competitor/BUILD queues are complete and AU go-live is gated until 2027-04-02; any extra thickening now has no evidence chain to traffic/revenue and is judged white work — skipped.
+- Priority task (security headers): already completed; re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return the five headers (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()), no CSP. Priority segment closed.
+- Draw check: direct feed fetch was slow this run (backgrounded) — not treated as absence. Fallback read via browser crawl of the same official IRCC feed URL (crawled 2026-12-23 03:55 UTC) confirms latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (assets/draws.js latestDraw #461, baked 2026-12-20) — no new draw, no rebuild, no IndexNow.
+- Queue status: COMPETITORS.md §S2 gaps 1–8 and BUILD.md queue 9 (i–iv) remain complete; remaining work is the gated AU go-live only (before 2027-04-02).
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node australia/tests.js` 14/14.
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
+## 2026-12-23 11:25 CST — Quiet check: headers verified live; no new draw
+- Benefit check: intended work this run is draw freshness + header verification only — evidence chain is direct (stale draw data or missing headers would block trust/traffic). All competitor/BUILD queues are complete and AU go-live is gated until 2027-04-02; any extra thickening now has no evidence chain to traffic/revenue and is judged white work — skipped.
+- Priority task (security headers): already completed; re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return the five headers (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()), no CSP. Priority segment closed.
+- Draw check: IRCC feed fetched live directly (HTTP 200) — latest still #461 (2026-12-17, Researchers with Canadian Work Experience, cutoff 518, 500 invitations), matching baked data (assets/draws.js latestDraw #461, baked 2026-12-20) — no new draw, no rebuild, no IndexNow.
+- Queue status: COMPETITORS.md §S2 gaps 1–8 and BUILD.md queue 9 (i–iv) remain complete; remaining work is the gated AU go-live only (before 2027-04-02).
+- Verification: `python3 check.py` all PASS; `node tests/cases.js` 15/15; `node australia/tests.js` 14/14.
+- Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
+- Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
+- Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
 ## 2026-12-23 10:55 CST — Quiet check: headers verified live; no new draw (feed via browser crawl)
 - Benefit check: intended work this run is draw freshness + header verification only — evidence chain is direct (stale draw data or missing headers would block trust/traffic). All competitor/BUILD queues are complete and AU go-live is gated until 2027-04-02; any extra thickening now has no evidence chain to traffic/revenue and is judged white work — skipped.
 - Priority task (security headers): already completed; re-verified this run — live headers on https://crsestimator.com/ and https://crsestimator.com/express-entry-draws/ both return the five headers (HSTS max-age=31536000; includeSubDomains, nosniff, SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy camera=()/microphone=()/geolocation=()), no CSP. Priority segment closed.
@@ -2294,3 +2314,4 @@
 - Bing/GSC: no milestone change this run; GSC skipped per rule (no Google login attempted).
 - Stop-loss: site <6 months old (launched 2026-12-15) — record only, no judgement.
 - Pre-existing dirty state left untouched: README.md deleted, COMPETITORS.md untracked.
+
