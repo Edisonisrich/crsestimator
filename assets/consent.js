@@ -12,17 +12,16 @@
 
    LAUNCH STATE: GA4 (property 570027964, measurement ID below) and the
    Adsterra Social Bar (website 6282909, placement 32878760) are wired.
-   - WA_TOKEN is a TODO constant: leave it "" until the Cloudflare Web
-     Analytics site exists for this domain. While it is "", loadWA() is
-     a no-op; once set, the WA beacon follows the same regional rules
-     (never on legal pages). */
+   - WA_TOKEN is set (Cloudflare Web Analytics site for crsestimator.com,
+     created 2026-12-15, verified via API 2026-12-23); the WA beacon
+     follows the same regional rules (never on legal pages). */
 (function () {
   "use strict";
   var KEY = "crsestimator-consent-v2";
   var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
   var GA4_ID = "G-WPZV3GFZV5";
   var AD_NETWORK_SRC = "https://bauval.org/14/cde811f4ad22efe8fe6cb3f4ff560302";
-  var WA_TOKEN = ""; // TODO(launch): Cloudflare Web Analytics token for crsestimator.com
+  var WA_TOKEN = "bd35829193744a929b4012c71d5a8914"; // TODO(launch): Cloudflare Web Analytics token for crsestimator.com
   var OPT_OUT = ["US", "CA", "JP", "SG", "HK", "AU", "NZ"];
   var EU_ADS_DEFAULT = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB"];
   var LEGAL = /^\/(privacy|about)(\/|$)/.test(location.pathname);
