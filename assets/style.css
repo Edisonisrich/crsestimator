@@ -165,3 +165,25 @@ ul.tight li{margin:6px 0}
 
 /* personalised score x pool x category view (queue item b, 2026-12-16) */
 .personal-score{font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* motion polish layer (2026-12-23): reveal-on-scroll, hover/press
+   feedback and the score pulse driven by assets/motion.js. The hidden
+   pre-reveal state applies only under html.motion, a class motion.js
+   adds solely when the visitor has NOT asked for reduced motion, so
+   no-JS and reduced-motion visitors always see the settled page. */
+@media (prefers-reduced-motion: no-preference){
+  html.motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}
+  html.motion .reveal.inview{opacity:1;transform:none}
+  .score-pulse{animation:score-pulse .3s ease}
+}
+@keyframes score-pulse{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.btn{transition:background-color .15s ease,border-color .15s ease,transform .12s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(140,29,47,.22)}
+.btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.cat-card{transition:transform .18s ease,box-shadow .18s ease,border-top-color .18s ease}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(18,26,43,.12);border-top-color:var(--accent)}
+.card{transition:box-shadow .2s ease}
+table.draws tbody tr{transition:background-color .12s ease}
+table.draws tbody tr:hover{background:#eef1f6}
+.move{transition:background-color .12s ease}
+.move:hover{background:#fafbfc}
