@@ -36,6 +36,7 @@ PAGES = [
     ("french-language-draws/index.html", "/french-language-draws/"),
     ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
     ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
+    ("good-crs-score/index.html", "/good-crs-score/"),
     ("about/index.html", "/about/"),
     ("privacy/index.html", "/privacy/"),
 ]
@@ -335,6 +336,16 @@ def main():
     tail = [ln for ln in proc.stdout.splitlines() if "pool-delta cases match" in ln]
     if tail:
         print("       " + tail[0])
+
+    # 7n. Good-score guide (fan-out audit 2026-12-28 gap 2): the page
+    #     carries the last-12-months cut-off ranges by category computed
+    #     from the baked draw data (window ending at draw #461), the
+    #     score-band verdicts, and the pool-distribution context.
+    good_html = (ROOT / "good-crs-score" / "index.html").read_text(encoding="utf-8")
+    for phrase in ['id="good-score-table"', "507–550", "382–435", "467–475",
+                   "234,258 candidates", "44,801 scored 501 or more",
+                   "draw #461 (December 17, 2026)"]:
+        check(phrase in good_html, f"good-score guide contains: {phrase!r}")
 
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
