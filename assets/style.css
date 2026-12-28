@@ -55,6 +55,7 @@ nav.main a[aria-current]{color:var(--accent-dark);background:var(--accent-soft)}
 .stamp{display:inline-block;background:var(--accent-soft);border:1px solid #eccdd2;border-radius:999px;padding:5px 15px;font-size:13px;font-weight:700;color:var(--accent-dark)}
 .disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:15px 19px;font-size:14.5px;margin:20px 0}
 .disclaimer strong{color:var(--warn-ink)}
+.trust-strip{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:2px 0 0}
 .small{font-size:13.5px;color:var(--muted)}
 .noscript-note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:14px 18px;font-size:14.5px;margin:18px 0}
 
