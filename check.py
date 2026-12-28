@@ -37,6 +37,7 @@ PAGES = [
     ("how-to-improve-crs-score/index.html", "/how-to-improve-crs-score/"),
     ("crs-calculator-guide/index.html", "/crs-calculator-guide/"),
     ("good-crs-score/index.html", "/good-crs-score/"),
+    ("best-crs-calculator/index.html", "/best-crs-calculator/"),
     ("about/index.html", "/about/"),
     ("privacy/index.html", "/privacy/"),
 ]
@@ -346,6 +347,15 @@ def main():
                    "234,258 candidates", "44,801 scored 501 or more",
                    "draw #461 (December 17, 2026)"]:
         check(phrase in good_html, f"good-score guide contains: {phrase!r}")
+
+    # 7o. Calculator comparison (fan-out audit 2026-12-28 gap 1): the
+    #     page carries the six-tool fact table checked 2026-12-29, the
+    #     old-rules finding for CRSCalculate, and no self-ranking.
+    comp_html = (ROOT / "best-crs-calculator" / "index.html").read_text(encoding="utf-8")
+    for phrase in ['id="comparison-table"', "December 29, 2026",
+                   "1,200-point grand total", "24/24 IRCC test cases",
+                   "all 14 totals matched", "Rule Set 2026.3"]:
+        check(phrase in comp_html, f"comparison page contains: {phrase!r}")
 
     # 8. consent wiring: GA4 + Adsterra Social Bar connected, WA loader
     #    present, everything consent-gated and blocked on legal pages.
